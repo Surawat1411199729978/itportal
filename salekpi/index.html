@@ -500,6 +500,47 @@ html:has(#sheet.cm-popup.on){overflow:hidden}
   .cm-entry-grid>.f:nth-child(2){border-left:1px solid var(--line)}
   .cm-entry-grid:not(.cm-recipient-grid)>.f:last-child{grid-column:1/-1}
 }
+
+/* เอกสารดาวน์โหลด */
+.sd-section{margin-top:28px}
+.sd-section h2{margin:0 0 10px;font-size:22px}
+.sd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sd-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:16px;min-width:0;box-shadow:var(--sh)}
+.sd-card strong{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.sd-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px}
+.sd-form .sd-mark{color:#a65b00;background:#fff0da}
+.sd-book .sd-mark{color:#aa3251;background:#fce6ec}
+.sd-total,.sd-summary{color:var(--sub);font-size:14px}
+.sd-total b{color:var(--ink);font-size:29px;line-height:1;font-variant-numeric:tabular-nums}
+.sd-navline,.sd-listbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.sd-navline a{color:var(--acc-ink);font-size:14px;font-weight:600;line-height:2}
+.sd-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:11px;background:var(--fill)}
+.sd-segments button{min-height:44px;padding:5px;border:1px solid transparent;border-radius:8px;color:var(--sub);font-size:15px;font-weight:600}
+.sd-segments button[aria-pressed=true]{background:var(--card);border-color:var(--line);color:var(--ink)}
+.sd-segments span{color:var(--sub);font-variant-numeric:tabular-nums}
+.sd-search,.sd-filter-fields,.sd-listbar>div{display:flex;align-items:center;gap:8px;min-width:0}
+.sd-search label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--sub)}
+.sd-search input{width:100%;min-width:0;min-height:44px;border:0;background:transparent;font-size:16px}
+.sd-search input:focus{outline:0}
+.sd-search label:focus-within,.sd-card:focus-visible,.sd-segments button:focus-visible,.sd-icon-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sd-search .cmbtn,.sd-filter-fields .cmbtn,.sd-listbar .cmbtn{flex:none}
+.sd-filter-fields{flex-wrap:wrap;margin:8px 0}
+.sd-filter-fields[hidden]{display:none}
+.sd-filter-fields select,.sd-listbar select{min-height:44px;max-width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:15px}
+.sd-listbar{margin-top:14px;color:var(--sub);font-size:14px}
+.sd-list{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:hidden}
+.sd-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px}
+.sd-file+.sd-file{border-top:1px solid var(--line)}
+.sd-type{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--fill);color:var(--ink);font-weight:700;font-size:12px}
+.sd-type-sheet{background:#dff4e8;color:#176938}.sd-type-word{background:#e0eeff;color:#175999}.sd-type-pdf{background:#fce5e3;color:#a13930}
+.sd-file-info{min-width:0}
+.sd-file-info a,.sd-file-info strong{color:var(--ink);font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.sd-file-info small{display:block;margin-top:3px;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.sd-file-actions{display:flex;gap:6px}
+.sd-icon-btn{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:9px;color:var(--acc-ink)}
+.sd-icon-btn:disabled{opacity:.5}
+.sd-more{width:100%;margin-top:10px}
+@media(max-width:450px){.sd-file{grid-template-columns:auto minmax(0,1fr);gap:7px 10px}.sd-file-actions{grid-column:2}.sd-card{padding:12px}.sd-card strong{font-size:15px}}
 </style>
 </head>
 <body>
@@ -544,7 +585,9 @@ const DEMO=new URLSearchParams(location.search).has('demo');
 const CFG={clientId:"73241ae0-9aa1-49fe-b2c7-caa2449a0091",tenantId:"410b700e-bb2a-46d2-b4c0-449aec007d0e",siteUrl:"https://unboffice.sharepoint.com/sites/ITPortal"};
 const SCOPES=['User.Read','Sites.ReadWrite.All'];
 const MODS={};const HOME=[];
-let msal=null,account=null,siteId='',lists={},isIT=true,me='',mode='loading',view=location.hash==='#meet'?'meet':location.hash==='#jd'?'jd':location.hash==='#req'?'req':location.hash==='#cmail'?'cm':'salekpi',errMsg='';
+const SK_HASH={meet:'#meet',jd:'#jd',req:'#req',cm:'#cmail',downloads:'#downloads',forms:'#forms',docs:'#docs'};
+const skView=()=>Object.keys(SK_HASH).find(key=>SK_HASH[key]===location.hash)||'salekpi';
+let msal=null,account=null,siteId='',lists={},isIT=true,me='',mode='loading',view=skView(),errMsg='';
 const DATA={};
 const ico=()=>'';
 let RP_LOGO='';
@@ -583,6 +626,13 @@ const store={
 };
 async function ensureSale(){if(!DATA.salekpi)DATA.salekpi=(await store.load('salekpi'))||null;return DATA.salekpi}
 function setHeader(){
+  const title=view==='downloads'?'เอกสารดาวน์โหลด':SD_LIBS[view]?.title;
+  if(title){
+    $('title').textContent=title;$('sub').textContent='';document.title=title+' · Sale Center';
+    $('back').style.display='none';$('tools').innerHTML=`<h1>${esc(title)}</h1>`;
+    if(window.skNavSync)skNavSync();
+    return;
+  }
   const mt=view==='meet',jd=view==='jd',rq=view==='req',cm=view==='cm';$('title').textContent=mt?'นัดหมายการประชุม':jd?'ใบกำหนดหน้าที่งาน':rq?'ใบคำขอพัฒนาระบบ':cm?'เมล':'KPI Sale Center';$('sub').textContent=mt?'FM-QMS-06-04 · แผนก Sale Center':jd?'FM-HRM-01-02 · แผนก Sale Center':rq?'FM-ITM-01-16 · ใบคำขอพัฒนาระบบ':cm?'เมลความต้องการ · แผนก Sale Center':'FM-QMS-01-03 · แผนก Sale Center';document.title=(mt?'นัดหมายการประชุม':jd?'JD Sale Center':rq?'ใบคำขอพัฒนาระบบ':cm?'เมล':'KPI Sale Center')+' · UNB';
   $('back').style.display='none';$('tools').innerHTML=(mt?meetTools():jd?jdTools():rq?rqTools():cm?cmTools():saleTools());if(window.skNavSync)skNavSync();
 }
@@ -592,6 +642,8 @@ function render(){
   if(mode==='loading'){M.innerHTML='<div class="center"><div class="spin"></div></div>';return}
   if(mode==='signin'){M.innerHTML='<div class="center"><h2>เข้าสู่ระบบด้วยบัญชีบริษัท</h2><div>ใช้อีเมลและรหัสผ่าน Microsoft 365</div><button class="cta" id="login">เข้าสู่ระบบ Microsoft 365</button></div>';$('login').onclick=()=>msal.loginRedirect({scopes:SCOPES});return}
   if(mode==='err'){M.innerHTML=`<div class="center"><h2>เชื่อมต่อไม่สำเร็จ</h2><div style="font-size:14px">${esc(errMsg)}</div><button class="cta" id="retry">ลองใหม่</button></div>`;$('retry').onclick=()=>location.reload();return}
+  if(view==='downloads'){renderDownloads();return}
+  if(SD_LIBS[view]){renderDocumentList(view);return}
   view==='meet'?renderMeet():view==='jd'?renderJD():view==='req'?renderReq():view==='cm'?renderCm():renderSale();
 }
 async function boot(){
@@ -1326,6 +1378,222 @@ async function cmPost(st,gr){
     att.map(a=>`<attachment id="${a.id}"></attachment>`).join('');
   if(DEMO)return;await cmFetch(`/chats/${encodeURIComponent(gr.id)}/messages`,['ChatMessage.Send'],{method:'POST',json:{body:{contentType:'html',content:html},attachments:att}})}
 
+/* ===== เอกสารดาวน์โหลด: ใช้คลัง SharePoint เดียวกับ IT Portal ===== */
+const SD_LIBS={
+  forms:{list:'Form Format',title:'Form Format',desc:'แบบฟอร์มสำหรับดาวน์โหลด',icon:'form'},
+  docs:{list:'Support Documents',title:'Support Document',desc:'คู่มือและเอกสารช่วยเหลือ',icon:'book'}
+};
+const SD_SEGS=['แผนก IT','โปรแกรมเมอร์'];
+const SD_ICONS={
+  form:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+  book:'<path d="M12 5v16M12 5C9 2.5 5 2.5 2 4v16c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1V4c-3-1.5-7-1.5-10 1Z"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+  share:'<path d="M12 15V3m-4 4 4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/>',
+  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>'
+};
+const sdIcon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SD_ICONS[name]}</svg>`;
+const SD_DATA={forms:{},docs:{}};
+const SD_FILTERS={};
+const sdSafeLink=value=>{
+  try{const url=new URL(value);return url.protocol==='https:'?url.href:''}catch(_){return ''}
+};
+const sdSegment=file=>file.path[0]===SD_SEGS[1]?SD_SEGS[1]:SD_SEGS[0];
+const sdFolder=(key,file)=>(key==='forms'&&SD_SEGS.includes(file.path[0])?file.path.slice(1):file.path).join(' / ')||'ทั่วไป';
+const sdPortal=key=>'../'+(DEMO?'?demo':'')+'#'+key;
+const sdCount=n=>n.toLocaleString('th');
+const sdAvailable=key=>DEMO||Boolean(lists[SD_LIBS[key].list]);
+
+async function sdLoad(key,force=false){
+  const state=SD_DATA[key];
+  if(!sdAvailable(key)||state.loading||(!force&&(state.files||state.error)))return;
+  state.loading=true;
+  state.error='';
+  try{
+    if(DEMO){state.files=[];return}
+    const list=encodeURIComponent(lists[SD_LIBS[key].list]);
+    const drive=(await g(`/sites/${siteId}/lists/${list}/drive?$select=id`)).id;
+    const folders=[{item:'root',path:[]}],files=new Map(),seen=new Set();
+    for(const {item,path} of folders){
+      let next=`/drives/${encodeURIComponent(drive)}/${item}/children?$select=id,name,size,file,folder,lastModifiedDateTime,webUrl&$top=200`;
+      while(next){
+        let page;
+        try{page=await g(next)}catch(e){if(e.status===403&&item!=='root')break;throw e}
+        for(const child of page.value){
+          if(child.folder&&!(item==='root'&&child.name==='Forms')&&!seen.has(child.id)){
+            seen.add(child.id);
+            folders.push({item:'items/'+encodeURIComponent(child.id),path:[...path,child.name]});
+          }else if(child.file){
+            const ext=(child.name.match(/\.([a-z0-9]+)$/i)?.[1]||'').toLowerCase();
+            files.set(child.id,{id:child.id,name:child.name,ext,path,size:child.size||0,mod:child.lastModifiedDateTime||'',web:sdSafeLink(child.webUrl)});
+          }
+        }
+        next=page['@odata.nextLink'];
+      }
+    }
+    Object.assign(state,{drive,files:[...files.values()]});
+  }catch(e){
+    state.error=e.status===403?'บัญชีนี้ไม่มีสิทธิ์เปิดคลังเอกสาร':'โหลดรายการเอกสารไม่สำเร็จ';
+    if(e.status===403){state.files=null;state.drive=null}
+  }finally{
+    state.loading=false;
+    if($('sd_cards'))sdPaintCards();
+    if(view===key)renderDocumentList(key);
+  }
+}
+
+function sdNavigate(link,key){
+  link.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    e.preventDefault();
+    SKNAV.go(key);
+  };
+}
+function sdPaintCards(){
+  const host=$('sd_cards');
+  const focused=host.contains(document.activeElement)?document.activeElement.dataset.sdView:'';
+  host.innerHTML=Object.entries(SD_LIBS).map(([key,lib])=>{
+    const {files,error}=SD_DATA[key];
+    const summary=key==='forms'&&files?SD_SEGS.map(seg=>seg+' '+sdCount(files.filter(f=>sdSegment(f)===seg).length)).join(' · '):lib.desc;
+    const count=files?`<span class="sd-total"><b>${sdCount(files.length)}</b> ไฟล์</span>`:
+      `<span class="sd-summary">${error||(sdAvailable(key)?'กำลังโหลดรายการ…':'ไม่พบคลังหรือไม่มีสิทธิ์เข้าถึง')}</span>`;
+    return `<a class="sd-card sd-${lib.icon}" href="./${SK_HASH[key]}" data-sd-view="${key}">
+      <span class="sd-mark">${sdIcon(lib.icon)}</span><strong>${lib.title}</strong>${count}<span class="sd-summary">${summary}</span>
+    </a>`;
+  }).join('');
+  host.querySelectorAll('[data-sd-view]').forEach(link=>{
+    sdNavigate(link,link.dataset.sdView);
+    if(link.dataset.sdView===focused)link.focus({preventScroll:true});
+  });
+}
+function sdMountCards(){
+  Object.keys(SD_LIBS).forEach(key=>sdLoad(key));
+  sdPaintCards();
+}
+function renderDownloads(){
+  $('main').innerHTML='<div class="sd-cards" id="sd_cards"></div>';
+  sdMountCards();
+}
+
+const sdSearchText=text=>cmSearchText(text).replace(/-/g,'');
+const sdNameSort=(a,b)=>a.localeCompare(b,'th',{numeric:true,sensitivity:'base'});
+function sdFileBadge(ext){
+  if(['xls','xlsx','xlsm','xlsb','csv'].includes(ext))return ['sheet','XLS'];
+  if(['doc','docx','docm'].includes(ext))return ['word','DOC'];
+  return [ext==='pdf'?'pdf':'other',ext.slice(0,4).toUpperCase()||'FILE'];
+}
+function sdFileCard(file,folder){
+  const [color,label]=sdFileBadge(file.ext);
+  const size=file.size<1024?file.size+' B':cmKB(file.size);
+  return `<article class="sd-file"><span class="sd-type sd-type-${color}" aria-hidden="true">${esc(label)}</span>
+    <div class="sd-file-info">${file.web?`<a href="${esc(file.web)}" target="_blank" rel="noopener">${esc(file.name)}</a>`:`<strong>${esc(file.name)}</strong>`}
+      <small>${esc(folder)} · ${size}${file.mod?' · '+esc(thDate(file.mod.slice(0,10))):''}</small></div>
+    <div class="sd-file-actions">
+      ${file.web?`<button type="button" class="sd-icon-btn" data-sd-share="${esc(file.id)}" aria-label="แชร์ลิงก์ ${esc(file.name)}" title="แชร์ลิงก์">${sdIcon('share')}</button>`:''}
+      <button type="button" class="sd-icon-btn" data-sd-download="${esc(file.id)}" aria-label="ดาวน์โหลด ${esc(file.name)}" title="ดาวน์โหลด">${sdIcon('download')}</button>
+    </div></article>`;
+}
+async function sdShare(file){
+  if(navigator.share&&(!navigator.canShare||navigator.canShare({title:file.name,url:file.web}))){
+    try{await navigator.share({title:file.name,url:file.web});return}catch(e){if(e.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(file.web);toast('คัดลอกลิงก์ SharePoint แล้ว')}
+  catch(_){toast('แชร์ลิงก์ไม่สำเร็จ ให้เปิดชื่อไฟล์ใน SharePoint')}
+}
+async function sdDownload(key,file,button){
+  button.disabled=true;
+  try{
+    const drive=encodeURIComponent(SD_DATA[key].drive);
+    const item=await g(`/drives/${drive}/items/${encodeURIComponent(file.id)}`);
+    const url=sdSafeLink(item['@microsoft.graph.downloadUrl']);
+    if(!url)throw new Error('ไม่พบลิงก์ดาวน์โหลด');
+    const link=document.createElement('a');
+    link.href=url;link.download=file.name;link.rel='noopener';
+    document.body.append(link);link.click();link.remove();
+  }catch(e){toast(e.status===403?'ไม่มีสิทธิ์ดาวน์โหลดไฟล์นี้':'ดาวน์โหลดไม่สำเร็จ')}
+  finally{button.disabled=false}
+}
+function renderDocumentList(key){
+  const data=SD_DATA[key],main=$('main');
+  const state=SD_FILTERS[key]||(SD_FILTERS[key]={q:'',seg:SD_SEGS[0],folder:'',ext:'',sort:'name',limit:60,filters:false});
+  const controls=`<div class="sd-navline"><a class="sd-link" id="sd_back" href="./#downloads">‹ เอกสารดาวน์โหลด</a>
+    <a class="sd-link" href="${sdPortal(key)}" target="_blank" rel="noopener">เปิดใน IT Portal ↗</a></div>`;
+  if(!data.files){
+    const message=!sdAvailable(key)?'ไม่พบคลังเอกสารหรือบัญชีนี้ไม่มีสิทธิ์เข้าถึง':data.error||'กำลังโหลดเอกสาร…';
+    main.innerHTML=`${controls}<div class="empty" role="status">${message}${data.error?'<div><button type="button" class="cmbtn" id="sd_reload">ลองอีกครั้ง</button></div>':''}</div>`;
+    sdNavigate($('sd_back'),'downloads');
+    if($('sd_reload'))$('sd_reload').onclick=()=>{sdLoad(key,true);renderDocumentList(key)};
+    sdLoad(key);
+    return;
+  }
+  const focused=main.contains(document.activeElement)?document.activeElement.id:'';
+  const selection=focused==='sd_q'?[$('sd_q').selectionStart,$('sd_q').selectionEnd]:null;
+  const files=data.files;
+  const group=key==='forms'?files.filter(file=>sdSegment(file)===state.seg):files;
+  const folders=[...new Set(group.map(file=>sdFolder(key,file)))].sort(sdNameSort);
+  const types=[...new Set(group.map(file=>file.ext).filter(Boolean))].sort(sdNameSort);
+  const options=(values,placeholder,upper=false)=>`<option value="">${placeholder}</option>`+values.map(value=>`<option value="${esc(value)}">${esc(upper?value.toUpperCase():value)}</option>`).join('');
+  if(!folders.includes(state.folder))state.folder='';
+  if(!types.includes(state.ext))state.ext='';
+  main.innerHTML=`${controls}${key==='forms'?`<div class="sd-segments" role="group" aria-label="หมวด Form Format">
+    ${SD_SEGS.map(seg=>`<button type="button" data-sd-seg="${seg}" aria-pressed="${state.seg===seg}">${seg} <span>${sdCount(files.filter(file=>sdSegment(file)===seg).length)}</span></button>`).join('')}</div>`:''}
+    <div class="sd-search"><label>${sdIcon('search')}<input type="search" id="sd_q" aria-label="ค้นหาเอกสาร" placeholder="ค้นหาชื่อ รหัส หรือหมวด" value="${esc(state.q)}"></label>
+      <button type="button" class="cmbtn" id="sd_filters" aria-controls="sd_filter_fields" aria-expanded="${state.filters}">ตัวกรอง</button></div>
+    <div class="sd-filter-fields" id="sd_filter_fields" ${state.filters?'':'hidden'}>
+      <select id="sd_folder" aria-label="กรองหมวด">${options(folders,'ทุกหมวด')}</select>
+      <select id="sd_type" aria-label="กรองชนิดไฟล์">${options(types,'ทุกชนิดไฟล์',true)}</select>
+      <button type="button" class="cmbtn" id="sd_reset">ล้างตัวกรอง</button>
+    </div>
+    <div class="sd-listbar"><span id="sd_count" role="status"></span><div>
+      <select id="sd_sort" aria-label="เรียงเอกสาร"><option value="name">ชื่อ ก–ฮ</option><option value="recent">อัปเดตล่าสุด</option></select>
+      <button type="button" class="cmbtn" id="sd_reload" ${data.loading?'disabled':''}>${data.loading?'กำลังโหลด…':'รีเฟรช'}</button></div></div>
+    ${data.error?`<div class="vpnote" role="status">${data.error}</div>`:''}<div id="sd_results"></div>`;
+  const paint=()=>{
+    const query=sdSearchText(state.q).trim().split(/\s+/).filter(Boolean);
+    const results=group.filter(file=>{
+      const folder=sdFolder(key,file),search=sdSearchText(file.name+' '+folder);
+      return (!state.folder||folder===state.folder)&&(!state.ext||file.ext===state.ext)&&query.every(word=>search.includes(word));
+    }).sort((a,b)=>(state.sort==='recent'?b.mod.localeCompare(a.mod):0)||sdNameSort(a.name,b.name));
+    $('sd_count').textContent=sdCount(results.length)+' รายการ';
+    $('sd_filters').textContent='ตัวกรอง'+(state.folder||state.ext?' ('+(Number(Boolean(state.folder))+Number(Boolean(state.ext)))+')':'');
+    $('sd_results').innerHTML=results.length?`<div class="sd-list">${results.slice(0,state.limit).map(file=>sdFileCard(file,sdFolder(key,file))).join('')}</div>
+      ${results.length>state.limit?'<button type="button" class="cmbtn sd-more" id="sd_more">แสดงเพิ่มเติม</button>':''}`:
+      (group.length?'<div class="empty">ไม่พบเอกสารที่ตรงกับตัวกรอง</div>':'<div class="empty">ยังไม่มีเอกสารในหมวดนี้</div>');
+    if($('sd_more'))$('sd_more').onclick=()=>{
+      const old=state.limit;state.limit+=60;paint();
+      $('sd_results').querySelectorAll('[data-sd-download]')[old]?.focus();
+    };
+  };
+  sdNavigate($('sd_back'),'downloads');
+  main.querySelectorAll('[data-sd-seg]').forEach(button=>button.onclick=()=>{
+    state.seg=button.dataset.sdSeg;state.folder=state.ext='';state.limit=60;
+    renderDocumentList(key);
+    [...main.querySelectorAll('[data-sd-seg]')].find(b=>b.dataset.sdSeg===state.seg)?.focus({preventScroll:true});
+  });
+  $('sd_filters').onclick=()=>{
+    state.filters=!state.filters;$('sd_filter_fields').hidden=!state.filters;
+    $('sd_filters').setAttribute('aria-expanded',state.filters);
+  };
+  $('sd_reset').onclick=()=>{state.folder=state.ext='';$('sd_folder').value=$('sd_type').value='';state.limit=60;paint()};
+  $('sd_q').oninput=e=>{state.q=e.target.value;state.limit=60;paint()};
+  for(const [id,k] of [['sd_folder','folder'],['sd_type','ext'],['sd_sort','sort']]){
+    $(id).value=state[k];$(id).onchange=e=>{state[k]=e.target.value;state.limit=60;paint()};
+  }
+  $('sd_reload').onclick=()=>{sdLoad(key,true);renderDocumentList(key)};
+  $('sd_results').onclick=e=>{
+    const button=e.target.closest('[data-sd-share],[data-sd-download]');
+    if(!button)return;
+    const file=files.find(entry=>entry.id===(button.dataset.sdShare||button.dataset.sdDownload));
+    if(!file)return;
+    if(button.hasAttribute('data-sd-share'))sdShare(file);
+    else sdDownload(key,file,button);
+  };
+  paint();
+  if(focused){
+    $(focused)?.focus({preventScroll:true});
+    if(selection)$('sd_q').setSelectionRange(...selection);
+  }
+}
+
 /* ===== KPI แผนก Sale Center (FM-QMS-01-03 · list 'Sale KPI' · นับจำนวนครั้ง ผ่านเมื่อ ≤ เป้า) ===== */
 MODS.salekpi={kind:'salekpi',list:'Sale KPI',title:'KPI Sale Center',icon:['chart','#ff9f0a'],desc:'ตัวชี้วัด · FM-QMS-01-03 · Sale Center',titleOf:r=>r.type==='cmread'?'cmread '+(r.user||''):r.type==='cm'?('CM '+(r.sum&&r.sum.cust||r.from||'')+' '+(r.sum&&r.sum.title||r.subject||'')).trim():r.type==='cmcfg'?'cmcfg':r.type==='req'?((r.no||'REQ')+' '+(r.job||'')).trim():r.type==='jd'?'JD-'+(r.code||'')+'-'+(r.title||''):r.type==='mt'?'MT-'+(r.date||''):r.type==='m'?'M-'+r.ym:r.type==='cfg'?'cfg':'CA-'+(r.date||''),fields:[],filters:[],sorts:[['x','']],search:[]};
 const SL_DEF=[
@@ -1358,7 +1626,9 @@ function renderSale(){const M=$('main');
     return `<div class="kpcard" data-kp="${k}"><div class="h"><div><b>KPI ${k} · ${d.name}</b><small>เป้าหมาย ≤ ${d.target} ครั้ง/เดือน</small></div><div><div class="kpbig ${avg==null?'':avg<=d.target?'ok':'ng'}">${avg==null?'<span class="kpna">ยังไม่มีผล</span>':avg.toFixed(1)}</div><div class="kpsub">${avg==null?'':`<span class="st ${avg<=d.target?'ok':'ng'}">${avg<=d.target?'ผ่านเป้า':'เกินเป้า'}</span>`}เฉลี่ยครั้ง/เดือน · รวม ${sum}</div></div></div>
     <div class="kpchart">${slSvg(v,d.target,...slDim())}</div><div class="kpm">${v.map((x,i)=>`<button data-sm="${k}:${i}" class="${x==null?'':x<=d.target?'ok':'ng'} ${kpYm(SL_Y,i)===cur?'cur':''}"><small>${KP_MON[i]}</small><b${x==null?' class="na"':''}>${x==null?'–':x}</b></button>`).join('')}</div></div>`};
   M.innerHTML=`${isIT?`<button class="mtcta" id="sl_now">${ico('chart','#ff9f0a')}<span><b>บันทึกผล KPI เดือน${TH_FULL[+cur.slice(5)-1]}</b><small>กรอกจำนวนครั้งที่ผิดพลาดของทั้ง 2 KPI</small></span>${CHEV}</button>`:''}
-  ${card(1)}${card(2)}<div class="toolbar" style="margin-top:16px"><span class="cnt">FM-QMS-01-03 · Sale Center</span><span class="tl"><button class="sortsel" id="sl_rep">รายงาน</button>${isIT?'<button class="sortsel" id="sl_imp">นำเข้า Excel</button>':''}</span></div>`;
+  ${card(1)}${card(2)}<div class="toolbar" style="margin-top:16px"><span class="cnt">FM-QMS-01-03 · Sale Center</span><span class="tl"><button class="sortsel" id="sl_rep">รายงาน</button>${isIT?'<button class="sortsel" id="sl_imp">นำเข้า Excel</button>':''}</span></div>
+  ${Object.keys(SD_LIBS).some(sdAvailable)?'<section class="sd-section"><h2>เอกสารดาวน์โหลด</h2><div class="sd-cards" id="sd_cards"></div></section>':''}`;
+  if($('sd_cards'))sdMountCards();
   if($('sl_now'))$('sl_now').onclick=()=>saleMonth(cur);
   $('sl_rep').onclick=()=>saleReport();if($('sl_imp'))$('sl_imp').onclick=()=>saleImport();
   M.querySelectorAll('[data-sm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[k,i]=b.dataset.sm.split(':');saleMonth(kpYm(SL_Y,+i),+k)});
@@ -2114,8 +2384,6 @@ function rqEdit(r,draft){const isNew=!r||!r._id;const m=draft||JSON.parse(JSON.s
 
 
 /* ===== routing: hash <-> view, Back/Forward ===== */
-const SK_HASH={meet:'#meet',jd:'#jd',req:'#req',cm:'#cmail'};
-const skView=()=>({'#meet':'meet','#jd':'jd','#req':'req','#cmail':'cm'})[location.hash]||'salekpi';
 let skDirty=false;
 window.SKNAV={current:()=>view,go:k=>{if(view===k){scrollTo(0,0);return}history.pushState(null,'',SK_HASH[k]||(location.pathname+location.search));view=k;render();scrollTo(0,0)}};
 $('sheet').addEventListener('input',()=>{skDirty=true});
@@ -2125,7 +2393,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-28.21';
+const SK_BUILD='2026-11-29.22';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -2141,6 +2409,7 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
  so:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
  meet:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
  jd:'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+ files:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 10v6m-2-2 2 2 2-2"/>',
  portal:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
  more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
@@ -2150,7 +2419,8 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
 const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[k]}</svg>`;
 const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'เมลความต้องการ',s:'เมล',ic:'mail',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
- {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2}];
+ {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
+ {k:'downloads',href:'./#downloads',t:'เอกสารดาวน์โหลด',s:'เอกสาร',ic:'files',g:2}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
@@ -2190,7 +2460,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(isOpen()){
 side.addEventListener('keydown',e=>{if(e.key!=='Tab'||!isOpen())return;const F=[...side.querySelectorAll('a,button')].filter(x=>x.offsetParent);const f=F[0],l=F[F.length-1];
   if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}});
 const cur=()=>window.SKNAV&&SKNAV.current?SKNAV.current():'so';
-function sync(){const c=cur();document.body.dataset.nvpage=c;document.querySelectorAll('[data-nv]').forEach(a=>{if(a.dataset.nv===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+function sync(){const key=cur(),c=SD_LIBS[key]?'downloads':key;document.body.dataset.nvpage=key;document.querySelectorAll('[data-nv]').forEach(a=>{if(a.dataset.nv===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const inMore=M.some(m=>m.g===2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!a)return;const k=a.dataset.nv;hideTip();
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
