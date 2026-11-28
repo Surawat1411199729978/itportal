@@ -97,7 +97,6 @@ main{padding:8px 16px calc(var(--safe-b) + 40px);max-width:720px;margin:0 auto}
 .sheet .kv,.sheet .group,.sheet .opts,.sheet .formg{background:var(--card)}
 @media (prefers-color-scheme:dark){.sheet .kv,.sheet .group,.sheet .opts,.sheet .formg{background:#2c2c2e}}
 .sheet.on{transform:none}
-.grab{width:36px;height:5px;border-radius:9px;background:rgba(127,127,127,.4);margin:0 auto 10px}
 .shh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .shh .x{color:var(--acc);font-size:17px}
 .shh .x.b{font-weight:600}
@@ -280,7 +279,6 @@ main{padding-left:20px;padding-right:20px}.hin{padding:0 20px}
 .rqreq{color:var(--bad)!important}
 /* sheet + toast */
 html .sheet{background:var(--sheet)!important;border-radius:16px 16px 0 0!important;box-shadow:0 -8px 30px rgba(43,40,32,.12)}
-.grab{background:var(--line2)!important}
 .scrim.on{background:rgba(35,38,40,.32)}
 .toast{background:var(--ink)!important;color:#fff!important;border-radius:var(--r2)!important;font-weight:500!important;box-shadow:0 6px 20px rgba(43,40,32,.18)!important}
 .fmprev{border-radius:var(--r2)!important;border:1px solid var(--line)!important}
@@ -460,40 +458,6 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 }
 .sheet:not(.on){box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.nvit,.nvtab,.nvit .nvl,.nvgh{transition:none!important}html.nvanim .nvside,html.nvanim body.hasnav,html.nvanim body.hasnav .sheet,.nvside,.nvside.open{transition:none!important}}
-/* Keep the mail dialog inside the visible viewport, including above the on-screen keyboard. */
-#sheet.cm-popup{
-  --popup-padding:clamp(14px,2.2vw,24px);
-  --popup-top-gap:24px;--popup-bottom-gap:24px;
-  left:calc(var(--popup-left,0px) + var(--popup-width,100vw) / 2)!important;
-  right:auto;bottom:auto;
-  top:calc(var(--popup-top,0px) + (var(--popup-height,100vh) + var(--popup-top-gap) - var(--popup-bottom-gap)) / 2);
-  width:min(940px,calc(var(--popup-width,100vw) - 48px));
-  height:min(820px,calc(var(--popup-height,100vh) - var(--popup-top-gap) - var(--popup-bottom-gap)));
-  max-width:none;max-height:none;margin:0;
-  padding:0 var(--popup-padding) 18px;
-  transform:translate(-50%,-50%);transition:none!important;
-  border:1px solid var(--line);border-radius:16px!important;
-  box-shadow:0 20px 64px rgba(35,38,40,.25);
-  overscroll-behavior:contain;
-}
-#sheet.cm-popup:not(.on){visibility:hidden;pointer-events:none}
-html:has(#sheet.cm-popup.on){overflow:hidden}
-#sheet.cm-popup>.shh,#sheet.cm-popup>.cm-editor-head{
-  top:0;margin-inline:calc(-1 * var(--popup-padding));padding-inline:var(--popup-padding);
-}
-#sheet.cm-popup>.shh{padding-block:6px}
-#sheet.cm-popup.cm-popup-compact>.cm-editor-head{padding-bottom:4px}
-#sheet.cm-popup.cm-popup-compact .cm-editor-head .shh{margin-bottom:2px;padding-block:0}
-#sheet.cm-popup.cm-popup-compact .cm-editor-tabs{padding-block:2px}
-#sheet.cm-popup input:not([type=checkbox]),#sheet.cm-popup textarea{font-size:max(16px,1em)}
-@media (max-width:720px){
-  #sheet.cm-popup{
-    --popup-top-gap:max(8px,env(safe-area-inset-top));
-    --popup-bottom-gap:max(8px,env(safe-area-inset-bottom));
-    width:calc(var(--popup-width,100vw) - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)));
-    left:calc(var(--popup-left,0px) + (var(--popup-width,100vw) + max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right))) / 2)!important;
-  }
-}
 @media (min-width:721px){
   .cm-entry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,30%)}
   .cm-entry-grid.cm-recipient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -542,6 +506,8 @@ html:has(#sheet.cm-popup.on){overflow:hidden}
 .sd-more{width:100%;margin-top:10px}
 @media(max-width:450px){.sd-file{grid-template-columns:auto minmax(0,1fr);gap:7px 10px}.sd-file-actions{grid-column:2}.sd-card{padding:12px}.sd-card strong{font-size:15px}}
 </style>
+<link rel="stylesheet" href="./popup.css?v=2026-11-29.23">
+<script src="./popup.js?v=2026-11-29.23"></script>
 </head>
 <body>
 <header id="hdr"><div class="hin">
@@ -551,7 +517,7 @@ html:has(#sheet.cm-popup.on){overflow:hidden}
   <div id="tools"></div>
 </div></header>
 <main id="main"><div class="center"><div class="spin"></div></div></main>
-<div class="scrim" id="scrim"></div><div class="sheet" id="sheet"></div><div class="toast" id="toast"></div>
+<div class="scrim" id="scrim"></div><div class="sheet sale-popup" id="sheet" role="dialog"></div><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -563,16 +529,16 @@ const kpYm=(y,i)=>y+'-'+String(i+1).padStart(2,'0');
 const thDate=s=>{if(!s)return '';const [y,m,d]=String(s).split('-').map(Number);if(!y)return esc(s);return `${d?d+' ':''}${m?TH_M[m-1]+' ':''}${y+543}`};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
 const shh=(l,t,r)=>`<div class="shh">${l||'<span style="width:60px"></span>'}<span class="tt">${t||''}</span>${r||'<span style="width:60px"></span>'}</div>`;
-function openSheet(html,mailPopup=false){
+function openSheet(html,fill=false){
   const sheet=$('sheet');
   if(!sheet.classList.contains('on'))skDirty=false;
-  sheet.classList.toggle('cm-popup',mailPopup);
-  if(!mailPopup)sheet.classList.remove('cm-popup-compact');
-  sheet.innerHTML=(mailPopup?'':'<div class="grab"></div>')+html;
+  sheet.classList.toggle('sale-popup-fill',fill);
+  sheet.innerHTML=html;
+  sheet.setAttribute('aria-label',sheet.querySelector('.shh .tt')?.textContent||'รายละเอียด');
   sheet.classList.add('on');
   $('scrim').classList.add('on');
   sheet.scrollTop=0;
-  if(mailPopup)cmFitPopup();
+  SalePopup.fit();
 }
 function closeSheet(){skDirty=false;$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
 const nowIso=()=>new Date().toISOString();
@@ -801,7 +767,7 @@ const cmSearchText=s=>String(s||'').normalize('NFC').toLowerCase();
 function cmChooseSender(options,total,focusSearch){
   const dialog=document.createElement('dialog');
   dialog.id='cm_sender_dialog';
-  dialog.className='cm-sender-dialog';
+  dialog.className='cm-sender-dialog sale-popup';
   dialog.setAttribute('aria-labelledby','cm_sender_title');
   dialog.innerHTML=`<div class="cm-sender-head">
       <div><h2 id="cm_sender_title">เลือกผู้ส่ง</h2><button type="button" class="x" id="cm_sender_close" ${focusSearch?'':'autofocus'}>ปิด</button></div>
@@ -852,6 +818,7 @@ function cmChooseSender(options,total,focusSearch){
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   paint();
+  SalePopup.fit();
   dialog.showModal();
 }
 
@@ -1028,36 +995,6 @@ function cmSettings(){const C=JSON.parse(JSON.stringify(cmCfg()));C.sname=C.snam
 async function cmSaveTxt(C){if(DEMO)return;const d=await rpDriveId();await cmFetch(`/drives/${d}/root:/${encodeURIComponent(CM_DIR)}/_senders.txt:/content`,SCOPES,{method:'PUT',headers:{'Content-Type':'text/plain'},body:C.senders.join('\n')+'\n'})}
 
 /* ---- one email ---- */
-function cmFitPopup(keepFieldVisible=false){
-  const sheet=$('sheet');
-  if(!sheet.classList.contains('cm-popup')||!sheet.classList.contains('on'))return;
-  const vp=window.visualViewport;
-  const height=vp?.height||window.innerHeight;
-  sheet.classList.toggle('cm-popup-compact',height<420);
-  sheet.style.setProperty('--popup-height',height+'px');
-  sheet.style.setProperty('--popup-width',(vp?.width||window.innerWidth)+'px');
-  sheet.style.setProperty('--popup-top',(vp?.offsetTop||0)+'px');
-  sheet.style.setProperty('--popup-left',(vp?.offsetLeft||0)+'px');
-  const field=document.activeElement;
-  if(!keepFieldVisible||!sheet.contains(field)||!field.matches('input,textarea,select'))return;
-  const bounds=sheet.getBoundingClientRect();
-  const header=sheet.firstElementChild.getBoundingClientRect();
-  const top=Math.max(bounds.top,header.bottom)+8,bottom=bounds.bottom-8;
-  const fieldRect=field.getBoundingClientRect();
-  if(fieldRect.top<top)sheet.scrollTop+=fieldRect.top-top;
-  else if(fieldRect.bottom>bottom)sheet.scrollTop+=Math.min(fieldRect.top-top,fieldRect.bottom-bottom);
-}
-let CM_POPUP_FRAME=0;
-function cmPopupResize(){
-  if(!$('sheet').matches('.cm-popup.on')||CM_POPUP_FRAME)return;
-  CM_POPUP_FRAME=requestAnimationFrame(()=>{
-    CM_POPUP_FRAME=0;
-    cmFitPopup(true);
-  });
-}
-window.addEventListener('resize',cmPopupResize);
-window.visualViewport?.addEventListener('resize',cmPopupResize);
-window.visualViewport?.addEventListener('scroll',cmPopupResize);
 const openMailPopup=html=>openSheet(html,true);
 
 async function cmFiles(id){if(CM_F[id])return CM_F[id];
@@ -2393,7 +2330,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.22';
+const SK_BUILD='2026-11-29.23';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});

@@ -1,0 +1,88 @@
+/* Keep workflow dialogs within the visual viewport, including above the keyboard. */
+:is(#sheet,#viewer,#cm_sender_dialog).sale-popup{
+  --popup-pad:clamp(14px,2.2vw,24px);
+  --popup-gap-top:24px;
+  --popup-gap-bottom:24px;
+  --popup-gap-left:24px;
+  --popup-gap-right:24px;
+  --popup-max-width:940px;
+  --popup-max-height:820px;
+  position:fixed;
+  top:calc(var(--popup-top,0px) + (var(--popup-height,100vh) + var(--popup-gap-top) - var(--popup-gap-bottom)) / 2);
+  left:calc(var(--popup-left,0px) + (var(--popup-width,100vw) + var(--popup-gap-left) - var(--popup-gap-right)) / 2)!important;
+  right:auto;
+  bottom:auto;
+  width:min(var(--popup-max-width),calc(var(--popup-width,100vw) - var(--popup-gap-left) - var(--popup-gap-right)));
+  max-width:none;
+  max-height:min(var(--popup-max-height),calc(var(--popup-height,100vh) - var(--popup-gap-top) - var(--popup-gap-bottom)));
+  margin:0;
+  transform:translate(-50%,-50%);
+  transition:none!important;
+  border:1px solid var(--line);
+  border-radius:16px!important;
+  box-shadow:0 20px 64px rgba(35,38,40,.25);
+  overscroll-behavior:contain;
+}
+#sheet.sale-popup{
+  padding:0 var(--popup-pad) 18px;
+  overflow:auto;
+  scrollbar-gutter:stable;
+}
+:is(#sheet,#viewer).sale-popup-fill{height:min(var(--popup-max-height),calc(var(--popup-height,100vh) - var(--popup-gap-top) - var(--popup-gap-bottom)))}
+#sheet.sale-popup:not(.on){visibility:hidden;pointer-events:none}
+html:has(.sale-popup.on){overflow:hidden}
+
+#sheet.sale-popup>:is(.shh,.cm-editor-head,.so-popup-head){
+  position:sticky;
+  top:0;
+  z-index:4;
+  margin-inline:calc(-1 * var(--popup-pad));
+  padding-inline:var(--popup-pad);
+}
+#sheet.sale-popup>.shh{padding-block:6px}
+#sheet.sale-popup input:not([type=checkbox],[type=radio]),#sheet.sale-popup textarea{
+  font-size:max(16px,1em);
+  scroll-margin-block:8px;
+}
+html[data-popup-compact] #sheet.sale-popup>.cm-editor-head{padding-bottom:4px}
+html[data-popup-compact] #sheet.sale-popup .cm-editor-head .shh{margin-bottom:2px;padding-block:0}
+html[data-popup-compact] #sheet.sale-popup .cm-editor-tabs{padding-block:2px}
+
+#cm_sender_dialog.sale-popup{--popup-max-width:480px}
+#cm_sender_dialog.sale-popup .cm-sender-list{max-height:min(420px,max(60px,calc(var(--popup-height,100vh) - 160px)))}
+
+#sheet.sale-popup>.so-popup-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:54px;
+  padding-block:5px;
+  margin-bottom:10px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+#sheet.sale-popup .so-popup-head h2{flex:1;min-width:0;font-size:clamp(15px,2.5vw,19px);margin:0;overflow-wrap:anywhere}
+.so-popup-close{min-height:44px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.so-popup-head .btn{min-height:44px;padding:6px 12px;margin:0;white-space:nowrap}
+.so-popup-head :is(.btn,.so-popup-close):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+body:has(>#viewer.sale-popup.on)::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  z-index:59;
+}
+#viewer.sale-popup{--popup-max-width:1040px;--popup-max-height:960px;overflow:hidden}
+#viewer.sale-popup .viewer-h{padding:8px 12px}
+#viewer.sale-popup .viewer-h :is(button,a){min-height:44px;display:flex;align-items:center;white-space:nowrap}
+#viewer.sale-popup .viewer-b{min-height:0;overscroll-behavior:contain}
+
+@media(max-width:720px){
+  :is(#sheet,#viewer,#cm_sender_dialog).sale-popup{
+    --popup-gap-top:max(8px,env(safe-area-inset-top));
+    --popup-gap-bottom:max(8px,env(safe-area-inset-bottom));
+    --popup-gap-left:max(8px,env(safe-area-inset-left));
+    --popup-gap-right:max(8px,env(safe-area-inset-right));
+  }
+}
