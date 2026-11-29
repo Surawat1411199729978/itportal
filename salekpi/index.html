@@ -1003,11 +1003,14 @@ function cmSettings(){const C=JSON.parse(JSON.stringify(cmCfg()));C.sname=C.snam
       try{let R=[],next=`/me/chats?$expand=members&$top=50`,n=0;while(next&&n++<8){const r=await cmFetch(next,['Chat.ReadBasic']);R=R.concat(r.value);next=r['@odata.nextLink']}
         const myId=String(account&&account.localAccountId||'').toLowerCase();
         const L=R.map(c=>{if(c.chatType==='group'&&c.topic)return {id:c.id,name:c.topic,t:'g'};if(c.chatType==='oneOnOne'){const o=(c.members||[]).find(m=>String(m.userId||'').toLowerCase()!==myId&&m.displayName!==me);return o&&o.displayName?{id:c.id,name:o.displayName,t:'p'}:null}return null}).filter(x=>x&&!C.groups.some(g=>g.id===x.id));
-        const paint=q=>{q=String(q||'').trim().toLowerCase();const F=L.filter(x=>!q||x.name.toLowerCase().includes(q));const sec=(t,h)=>{const A=F.filter(x=>x.t===t).sort((a,b)=>a.name.localeCompare(b.name,'th'));return A.length?`<div class="fgroup"><h3>${h} (${A.length})</h3></div><div class="formg">${A.map(c=>`<div class="f" style="justify-content:space-between"><span style="flex:1">${t==='p'?'👤':'👥'} ${esc(c.name)}</span><button class="x b" data-gadd="${esc(c.id)}">เพิ่ม</button></div>`).join('')}</div>`:''};
+        const chosen=new Set();
+        const updateGo=()=>{const b=$('cs_gaddsel');if(b){b.disabled=!chosen.size;b.textContent=chosen.size?`เพิ่มที่เลือก (${chosen.size})`:'เพิ่มที่เลือก'}};
+        const paint=q=>{q=String(q||'').trim().toLowerCase();const F=L.filter(x=>!q||x.name.toLowerCase().includes(q));const sec=(t,h)=>{const A=F.filter(x=>x.t===t).sort((a,b)=>a.name.localeCompare(b.name,'th'));return A.length?`<div class="fgroup"><h3>${h} (${A.length})</h3></div><div class="formg">${A.map(c=>`<label class="cmrow cm-team"><input type="checkbox" data-gpick="${esc(c.id)}" ${chosen.has(c.id)?'checked':''}><span style="flex:1">${t==='p'?'👤':'👥'} ${esc(c.name)}</span></label>`).join('')}</div>`:''};
           $('cs_gl2').innerHTML=sec('p','บุคคล')+sec('g','กลุ่ม')||'<div class="vpnote">ไม่พบแชทที่ค้นหา</div>';
-          $('cs_gl2').querySelectorAll('[data-gadd]').forEach(b=>b.onclick=()=>{keep();const c=L.find(x=>x.id===b.dataset.gadd);C.groups.push({id:c.id,name:c.name,t:c.t});draw()})};
-        box.innerHTML=L.length?`<div class="formg" style="margin-top:10px"><div class="f"><input id="cs_q" placeholder="ค้นหาชื่อคนหรือกลุ่ม" autocomplete="off"></div></div><div id="cs_gl2"></div>`:'<div class="vpnote">ไม่มีแชทอื่นให้เพิ่ม</div>';
-        if(L.length){paint('');$('cs_q').oninput=e=>paint(e.target.value)}}
+          $('cs_gl2').querySelectorAll('[data-gpick]').forEach(input=>input.onchange=()=>{if(input.checked)chosen.add(input.dataset.gpick);else chosen.delete(input.dataset.gpick);updateGo()});
+          updateGo()};
+        box.innerHTML=L.length?`<div class="formg" style="margin-top:10px"><div class="f"><input id="cs_q" placeholder="ค้นหาชื่อคนหรือกลุ่ม" autocomplete="off"></div></div><div id="cs_gl2"></div><div class="btnlist" style="margin-top:10px"><button id="cs_gaddsel" disabled>เพิ่มที่เลือก</button></div>`:'<div class="vpnote">ไม่มีแชทอื่นให้เพิ่ม</div>';
+        if(L.length){paint('');$('cs_q').oninput=e=>paint(e.target.value);$('cs_gaddsel').onclick=()=>{keep();let n=0;for(const c of L)if(chosen.has(c.id)){C.groups.push({id:c.id,name:c.name,t:c.t});n++}draw();toast(`เพิ่มแชทแล้ว ${n} รายการ · กดบันทึกเพื่อใช้งาน`)}}}
       catch(e){box.innerHTML=`<div class="vpnote" style="color:var(--bad)">โหลดแชทไม่สำเร็จ: ${esc(e.message)}</div>`}};
     $('cs_s').onclick=async()=>{keep();if(!C.senders.length){toast('ใส่อีเมลอย่างน้อย 1 รายการ');return}const b=$('cs_s');b.disabled=true;
       try{await store.save('salekpi',C);cmSaveTxt(C).catch(()=>{});CM_SCAN++;CM_IN=null;CM_CHECKED=0;CM_ERR='';CM_NV=null;CM_LIMIT=50;closeSheet();toast('บันทึกการตั้งค่าแล้ว');render()}catch(e){b.disabled=false;toast('บันทึกไม่สำเร็จ: '+e.message)}}};
@@ -2660,7 +2663,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.45';
+const SK_BUILD='2026-11-29.46';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
