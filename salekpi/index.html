@@ -562,6 +562,9 @@ function openSheet(html,fill=false){
   SalePopup.fit();
 }
 function closeSheet(){skDirty=false;$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
+function openCatalogSheet(){openSheet(`<h2>Catalog Roller · Interroll</h2><div class="meta">คลังความรู้ · Catalog PDF, ตาราง Roller, EC5000, สูตรคำนวณมอเตอร์</div>
+  <iframe src="./interroll.html" title="Catalog Roller" style="width:100%;height:70vh;border:0;border-radius:12px;background:var(--bg)"></iframe>
+  <div class="actions"><button class="btn" onclick="closeSheet()">ปิด</button></div>`)}
 const nowIso=()=>new Date().toISOString();
 const loadLib=(u,gv)=>window[gv]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('โหลดตัวช่วยสร้างไฟล์ไม่สำเร็จ'));document.head.appendChild(s)});
 function rpSaveFile(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
@@ -2664,7 +2667,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.58';
+const SK_BUILD='2026-11-29.59';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -2689,12 +2692,12 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
  popen:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>'};
 const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[k]}</svg>`;
 const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'Mail Sale Center',s:'Mail',ic:'mail',g:1},
- {k:'orders',href:'./ordertrack.html',t:'ติดตามออเดอร์',s:'ออเดอร์',ic:'so',g:1},
+ {k:'orders',href:'./ordertrack.html',t:'Order (SO)',s:'Order',ic:'so',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
 
  {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2},
- {k:'catalog',href:'./interroll.html',t:'Catalog Roller',s:'Catalog',ic:'req',g:3}];
+ {k:'catalog',href:'#catalog',t:'Catalog Roller',s:'Catalog',ic:'req',g:3}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
@@ -2739,6 +2742,7 @@ function sync(){const key=cur(),c=key;document.body.dataset.nvpage=key;document.
   const inMore=M.some(m=>m.g===2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!a)return;const k=a.dataset.nv;hideTip();
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
+  if(k==='catalog'){e.preventDefault();close(false);openCatalogSheet();return}
   if(!/\.html/.test(a.getAttribute('href')||'')&&window.SKNAV&&SKNAV.go&&k!=='so'){e.preventDefault();close(false);SKNAV.go(k);sync();const t=document.querySelector('main');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}else close(false)});
 let lastW=mq(WIDE),lastD=mq(DESK);window.addEventListener('resize',()=>{const w=mq(WIDE),d=mq(DESK);if(w&&isOpen())close(false);if(w!==lastW||d!==lastD){lastW=w;lastD=d;apply()}});
 window.skNavSync=sync;window.skNavBadge=(k,n)=>document.querySelectorAll(`[data-nv="${k}"]`).forEach(a=>{let b=a.querySelector('.nvbadge');if(!n){if(b)b.remove();a.removeAttribute('aria-description');return}
