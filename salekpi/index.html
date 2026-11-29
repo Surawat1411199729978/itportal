@@ -229,6 +229,11 @@ main{padding-left:20px;padding-right:20px}.hin{padding:0 20px}
 .mtcta::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:linear-gradient(#000 0 0) center/16px 2px no-repeat,linear-gradient(#000 0 0) center/2px 16px no-repeat;mask:linear-gradient(#000 0 0) center/16px 2px no-repeat,linear-gradient(#000 0 0) center/2px 16px no-repeat}
 #sl_now.mtcta::before{display:none}
 .mtcta b{font-size:15.5px!important;font-weight:600!important}
+.sl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 2px}
+.sl-bar .kpyr{margin:0!important}
+.sl-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.sl-id{font-size:13px;color:var(--sub)}
+@media(max-width:560px){.sl-acts{margin-left:0;width:100%}}
 @media(max-width:480px){.mtcta{display:flex!important;width:100%!important;justify-content:center}}
 /* ===== surfaces ===== */
 .kpca,.kpcard,.formg,.btnlist,.list,.group,.kv,.opts,.kpjob,.rqd>summary,.kpsum>div,.kpchk{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--r3)!important;box-shadow:var(--sh)!important}
@@ -1843,7 +1848,7 @@ function slSvg(v,t,w=640,h=200){const P=26,bw=(w-P-6)/12;const mx=Math.max(t,...
   v.forEach((x,i)=>{const cx=P+bw*i+bw/2;if(x!=null){const ok=x<=t;s+=`<rect x="${cx-bw*.3}" y="${y(x)}" width="${bw*.6}" height="${h-22-y(x)}" rx="3" style="fill:${ok?'var(--acc)':'var(--bad)'}" fill-opacity="${ok?1:.85}"/><text x="${cx}" y="${y(x)-5}" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--ink)">${x}</text>`}
     s+=`<text x="${cx}" y="${h-7}" font-size="10" text-anchor="middle" style="fill:var(--sub)">${KP_MON[i]}</text>`});
   s+=`<line x1="${P}" x2="${w-4}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--ink)" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 4"/><text x="${w-6}" y="${y(t)-5}" font-size="10.5" font-weight="600" style="fill:var(--sub)" text-anchor="end">เป้า ≤ ${t}</text></svg>`;return s}
-function saleTools(){return `<h1 style="font-size:30px;margin-top:0">KPI Sale Center</h1><div class="sub"><span class="doc">FM-QMS-01-03</span>จำนวนครั้งที่ผิดพลาดต่อเดือน ยิ่งน้อยยิ่งดี</div><div class="kpyr"><button id="sy_p">‹</button><b>ปี ${SL_Y+543}</b><button id="sy_n">›</button></div>`}
+function saleTools(){return `<h1 style="font-size:30px;margin-top:0">KPI Sale Center</h1><div class="sub"><span class="doc">FM-QMS-01-03</span>จำนวนครั้งที่ผิดพลาดต่อเดือน ยิ่งน้อยยิ่งดี</div><div class="sl-bar"><div class="kpyr"><button id="sy_p">‹</button><b>ปี ${SL_Y+543}</b><button id="sy_n">›</button></div><div class="sl-acts"><span class="sl-id">FM-QMS-01-03 · Sale Center</span><button type="button" class="sortsel" id="sl_rep">รายงาน</button>${isIT?'<button type="button" class="sortsel" id="sl_imp">นำเข้า Excel</button>':''}</div></div>`}
 function renderSale(){const M=$('main');
   if(!lists[MODS.salekpi.list]){M.innerHTML='<div class="empty">ยังไม่มี list "Sale KPI" ใน SharePoint</div>';return}
   if(!DATA.salekpi){M.innerHTML='<div class="center"><div class="spin"></div></div>';return}
@@ -1853,7 +1858,7 @@ function renderSale(){const M=$('main');
     return `<div class="kpcard" data-kp="${k}"><div class="h"><div><b>KPI ${k} · ${d.name}</b><small>เป้าหมาย ≤ ${d.target} ครั้ง/เดือน</small></div><div><div class="kpbig ${avg==null?'':avg<=d.target?'ok':'ng'}">${avg==null?'<span class="kpna">ยังไม่มีผล</span>':avg.toFixed(1)}</div><div class="kpsub">${avg==null?'':`<span class="st ${avg<=d.target?'ok':'ng'}">${avg<=d.target?'ผ่านเป้า':'เกินเป้า'}</span>`}เฉลี่ยครั้ง/เดือน · รวม ${sum}</div></div></div>
     <div class="kpchart">${slSvg(v,d.target,...slDim())}</div><div class="kpm">${v.map((x,i)=>`<button data-sm="${k}:${i}" class="${x==null?'':x<=d.target?'ok':'ng'} ${kpYm(SL_Y,i)===cur?'cur':''}"><small>${KP_MON[i]}</small><b${x==null?' class="na"':''}>${x==null?'–':x}</b></button>`).join('')}</div></div>`};
   M.innerHTML=`${isIT?`<button class="mtcta" id="sl_now">${ico('chart','#ff9f0a')}<span><b>บันทึกผล KPI เดือน${TH_FULL[+cur.slice(5)-1]}</b><small>กรอกจำนวนครั้งที่ผิดพลาดของทั้ง 2 KPI</small></span>${CHEV}</button>`:''}
-  ${card(1)}${card(2)}<div class="toolbar" style="margin-top:16px"><span class="cnt">FM-QMS-01-03 · Sale Center</span><span class="tl"><button class="sortsel" id="sl_rep">รายงาน</button>${isIT?'<button class="sortsel" id="sl_imp">นำเข้า Excel</button>':''}</span></div>`;
+  ${card(1)}${card(2)}`;
   if($('sl_now'))$('sl_now').onclick=()=>saleMonth(cur);
   $('sl_rep').onclick=()=>saleReport();if($('sl_imp'))$('sl_imp').onclick=()=>saleImport();
   M.querySelectorAll('[data-sm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[k,i]=b.dataset.sm.split(':');saleMonth(kpYm(SL_Y,+i),+k)});
@@ -2618,7 +2623,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.37';
+const SK_BUILD='2026-11-29.38';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
