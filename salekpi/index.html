@@ -592,7 +592,7 @@ const store={
 };
 async function ensureSale(){if(!DATA.salekpi)DATA.salekpi=(await store.load('salekpi'))||null;return DATA.salekpi}
 function setHeader(){
-  const title=view==='downloads'?'เอกสารดาวน์โหลด':SD_LIBS[view]?.title;
+  const title=view==='downloads'?SD_TITLE:SD_LIBS[view]?.title;
   if(title){
     $('title').textContent=title;$('sub').textContent='';document.title=title+' · Sale Center';
     $('back').style.display='none';$('tools').innerHTML=`<h1>${esc(title)}</h1>`;
@@ -1316,6 +1316,7 @@ async function cmPost(st,gr){
   if(DEMO)return;await cmFetch(`/chats/${encodeURIComponent(gr.id)}/messages`,['ChatMessage.Send'],{method:'POST',json:{body:{contentType:'html',content:html},attachments:att}})}
 
 /* ===== เอกสารดาวน์โหลด: ใช้คลัง SharePoint เดียวกับ IT Portal ===== */
+const SD_TITLE='Documents';
 const SD_LIBS={
   forms:{list:'Form Format',title:'Form Format',desc:'แบบฟอร์มสำหรับดาวน์โหลด',icon:'form'},
   docs:{list:'Support Documents',title:'Support Document',desc:'คู่มือและเอกสารช่วยเหลือ',icon:'book'}
@@ -1452,7 +1453,7 @@ async function sdDownload(key,file,button){
 function renderDocumentList(key){
   const data=SD_DATA[key],main=$('main');
   const state=SD_FILTERS[key]||(SD_FILTERS[key]={q:'',seg:SD_SEGS[0],folder:'',ext:'',sort:'name',limit:60,filters:false});
-  const controls=`<div class="sd-navline"><a class="sd-link" id="sd_back" href="./#downloads">‹ เอกสารดาวน์โหลด</a>
+  const controls=`<div class="sd-navline"><a class="sd-link" id="sd_back" href="./#downloads">‹ ${SD_TITLE}</a>
     <a class="sd-link" href="${sdPortal(key)}" target="_blank" rel="noopener">เปิดใน IT Portal ↗</a></div>`;
   if(!data.files){
     const message=!sdAvailable(key)?'ไม่พบคลังเอกสารหรือบัญชีนี้ไม่มีสิทธิ์เข้าถึง':data.error||'กำลังโหลดเอกสาร…';
@@ -1564,7 +1565,7 @@ function renderSale(){const M=$('main');
     <div class="kpchart">${slSvg(v,d.target,...slDim())}</div><div class="kpm">${v.map((x,i)=>`<button data-sm="${k}:${i}" class="${x==null?'':x<=d.target?'ok':'ng'} ${kpYm(SL_Y,i)===cur?'cur':''}"><small>${KP_MON[i]}</small><b${x==null?' class="na"':''}>${x==null?'–':x}</b></button>`).join('')}</div></div>`};
   M.innerHTML=`${isIT?`<button class="mtcta" id="sl_now">${ico('chart','#ff9f0a')}<span><b>บันทึกผล KPI เดือน${TH_FULL[+cur.slice(5)-1]}</b><small>กรอกจำนวนครั้งที่ผิดพลาดของทั้ง 2 KPI</small></span>${CHEV}</button>`:''}
   ${card(1)}${card(2)}<div class="toolbar" style="margin-top:16px"><span class="cnt">FM-QMS-01-03 · Sale Center</span><span class="tl"><button class="sortsel" id="sl_rep">รายงาน</button>${isIT?'<button class="sortsel" id="sl_imp">นำเข้า Excel</button>':''}</span></div>
-  ${Object.keys(SD_LIBS).some(sdAvailable)?'<section class="sd-section"><h2>เอกสารดาวน์โหลด</h2><div class="sd-cards" id="sd_cards"></div></section>':''}`;
+  ${Object.keys(SD_LIBS).some(sdAvailable)?`<section class="sd-section"><h2>${SD_TITLE}</h2><div class="sd-cards" id="sd_cards"></div></section>`:''}`;
   if($('sd_cards'))sdMountCards();
   if($('sl_now'))$('sl_now').onclick=()=>saleMonth(cur);
   $('sl_rep').onclick=()=>saleReport();if($('sl_imp'))$('sl_imp').onclick=()=>saleImport();
@@ -2330,7 +2331,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.23';
+const SK_BUILD='2026-11-29.24';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -2357,7 +2358,7 @@ const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="
 const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'เมลความต้องการ',s:'เมล',ic:'mail',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
- {k:'downloads',href:'./#downloads',t:'เอกสารดาวน์โหลด',s:'เอกสาร',ic:'files',g:2}];
+ {k:'downloads',href:'./#downloads',t:SD_TITLE,s:SD_TITLE,ic:'files',g:2}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
