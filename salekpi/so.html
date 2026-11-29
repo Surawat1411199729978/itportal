@@ -77,6 +77,7 @@ main{padding:20px 16px calc(var(--safe-b) + 100px);max-width:780px;margin:0 auto
 .badge{flex:none;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;white-space:nowrap}
 .r2{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .r2 .late{color:var(--danger);font-weight:700}
+details.snt>summary{cursor:pointer;font-weight:700;padding:10px 0}details.snt .pick{display:flex;align-items:center;gap:10px;padding:7px 2px}details.snt .pick input{width:22px;height:22px;accent-color:var(--ink);flex:none}
 .qty{color:var(--ink);font-weight:700}
 .empty{text-align:center;color:var(--muted);padding:56px 16px}
 .empty .big{font-size:40px}
@@ -385,7 +386,7 @@ const LS_KEY='delivery-tracker-local-v1';
 let mode='loading', items={}, filter='open', query='', closedPO=new Set(), editing=null;
 const OD={server:'Microsoft 365',driveId:'b!lRPNjkRZt0K8KUVW6_ppOqe5kh4dkolBr8pobBO6DehBfTSnJN_wRo81zG9fDuGz',folderId:'01JUTDRQD77EQCNYAP3NCJ3IU4CWDG2KD2',folderUrl:'https://unboffice-my.sharepoint.com/personal/surawat_unboffice_onmicrosoft_com/Documents/Check%20list%20SO'};
 let mcpApi=null, mcpFileArgs=false;
-let view='so', soItems={}, soFilter='open', soType='all', stF='all', soSt='all', assetsApi=null, attachCtx=null, sampleApi=null, sampleImages=false;
+let view='so', soItems={}, soFilter='open', soType='all', stF='all', soSt='all', assetsApi=null, attachCtx=null, sampleApi=null, sampleImages=false, notifyGroups=[];
 try{soType=localStorage.getItem('dt-sotype')||'all'}catch(e){}
 const SO_TYPES=['SOR','SOB','SOT','SOL'];
 const soTypeOf=s=>{const m=String(s.so||'').toUpperCase().match(/^SO[A-Z]/);return m?m[0]:'อื่นๆ'};
@@ -456,11 +457,12 @@ const CFG={clientId:'73241ae0-9aa1-49fe-b2c7-caa2449a0091',tenantId:'410b700e-bb
 const SCOPES=['User.Read','Sites.ReadWrite.All'],SP_LIST='Sale KPI',SP_DIR='Check list SO';
 let msalApp=null,account=null,siteId='',listId='',driveId='',me='',errMsg='',spFolderUrl='';
 const spIds={},spChain={};
-async function token(){
-  try{return (await msalApp.acquireTokenSilent({scopes:SCOPES,account})).accessToken}
-  catch(e){await msalApp.acquireTokenRedirect({scopes:SCOPES,account});throw e}}
+async function token(sc){
+  sc=sc||SCOPES;
+  try{return (await msalApp.acquireTokenSilent({scopes:sc,account})).accessToken}
+  catch(e){await msalApp.acquireTokenRedirect({scopes:sc,account});throw e}}
 async function g(path,opt={}){
-  const t=await token();const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body=opt.body;
+  const t=await token(opt.sc);const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body=opt.body;
   if(opt.json!==undefined){headers['Content-Type']='application/json';body=JSON.stringify(opt.json)}
   let r;
   for(let a=0;;a++){
@@ -489,10 +491,11 @@ async function spDel(c,k){
 }
 const db={collection:c=>({doc:k=>({set:b=>spSet(c,k,b),delete:()=>spDel(c,k)})})};
 async function spLoad(){
-  const ni={},ns={},best={};
+  const ni={},ns={},best={};notifyGroups=[];
   let next=`/sites/${siteId}/lists/${listId}/items?$expand=fields($select=Title,Data)&$top=999`;
   while(next){const r=await g(next);
     r.value.forEach(it=>{let d=null;try{d=JSON.parse(it.fields.Data||'')}catch(_){}
+      if(d&&d.type==='cmcfg'&&Array.isArray(d.groups)){notifyGroups=d.groups.filter(x=>x&&x.id);return}
       if(!d||(d.type!=='so'&&d.type!=='del')||!d.key||!d.v)return;
       const c=d.type==='so'?'so':'items',key=c+'/'+d.key,u=String(d.v.updatedAt||'');
       if(best[key]!=null&&best[key]>u)return;best[key]=u;spIds[key]=it.id;
@@ -916,7 +919,7 @@ function renderSO(){
       <button class="so-check" data-check="${esc(s.id)}" aria-label="ทำเครื่องหมายเสร็จ"><span class="box">${s.checked?'✓':''}</span></button>
       <button class="so-main" data-so="${esc(s.id)}">
         <div class="t1"><span class="sono">${esc(s.so)}</span><span class="badge" style="color:var(${st.v});background:color-mix(in srgb,var(${st.v}) 13%,#fff)">${st.t}</span></div>
-        <div class="r2"><span>P/O ${inDel?`<span class="link-po">${esc(s.po)}</span>`:esc(s.po)}</span>${s.date?`<span>${thDate(s.date)}</span>`:''}${s.qt?`<span>${esc(s.qt)}</span>`:''}</div>
+        <div class="r2"><span>P/O ${inDel?`<span class="link-po">${esc(s.po)}</span>`:esc(s.po)}</span>${s.date?`<span>${thDate(s.date)}</span>`:''}${s.qt?`<span>${esc(s.qt)}</span>`:''}${s.due?`<span class="${!s.checked&&s.due<todayStr()?'late':''}">⏰ กำหนด ${thDate(s.due)}</span>`:''}</div>
         ${num(s.amount)?`<div class="amt">฿${money(s.amount)}</div>`:''}
         ${s.note?`<div class="r2" style="color:var(--ink)">📝 ${esc(s.note)}</div>`:''}
         ${s.lines&&s.lines.length?`<div class="so-lines">${progHTML(s)}${linesHTML(s.lines,3)}</div>`:''}
@@ -936,13 +939,18 @@ function openSOEditor(id){
   const s={...soItems[id]};let st=s.status||'prod';
   const poSet=new Set(Object.values(items).map(i=>String(i.po)));
   openSheet(`<h2>${esc(s.so)}</h2>
-    <div class="meta">P/O <span class="mono">${esc(s.po)}</span>${s.qt?' · '+esc(s.qt):''}${s.date?' · เปิด '+thDate(s.date):''}${num(s.amount)?' · ฿'+money(s.amount):''}</div>
+    <div class="meta">P/O <span class="mono">${esc(s.po)}</span>${s.qt?' · '+esc(s.qt):''}${s.date?' · เปิด '+thDate(s.date):''}${s.due?' · กำหนด '+thDate(s.due):''}${num(s.amount)?' · ฿'+money(s.amount):''}</div>
     <div class="seg" id="sseg">${SO_STATUS.map(x=>`<button data-s="${x.k}" class="${st===x.k?'on':''}" style="${st===x.k?`background:var(${x.v})`:''}">${x.t}</button>`).join('')}</div>
     <div class="grid">
       <div class="f full"><label>รายการตามใบสั่งขาย${s.lines&&s.lines.length?` (${s.lines.length})`:''}</label><div id="s_lines">${linesBlockInner(s)}</div></div>
       ${filesBlock('so',id,s.files)}
+      <div class="f"><label>วันที่กำหนด (Due Date)</label><input id="s_due" type="date" value="${esc(s.due||'')}"></div>
       <div class="f full"><label>หมายเหตุ</label><textarea id="s_note" placeholder="เช่น รอวัตถุดิบ, นัดส่ง 20/11">${esc(s.note)}</textarea></div>
     </div>
+    <details class="snt"><summary>แจ้งเตือนทาง Teams</summary>
+      <div class="hint" id="s_nt_hint">กำลังโหลดแชทที่ตั้งค่าไว้…</div><div id="s_nt_list"></div>
+      <div class="actions" style="margin-top:8px"><button class="btn pri" id="s_nt_send" disabled>ส่งแจ้งเตือน</button></div>
+    </details>
     ${poSet.has(String(s.po))?`<div class="actions"><button class="btn" id="s_goto">ดูงานจัดส่งของ P/O นี้ →</button></div>`:''}
     <div class="actions"><button class="btn" id="s_cancel">ยกเลิก</button><button class="btn pri" id="s_save">บันทึก</button></div>
     <div class="actions"><button class="btn del" id="s_del">ลบ SO นี้</button></div>
@@ -952,7 +960,29 @@ function openSOEditor(id){
   $('sseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;st=b.dataset.s;
     $('sseg').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.style.background=on?`var(${SOMAP[x.dataset.s].v})`:''})};
   $('s_cancel').onclick=closeSheet;
-  $('s_save').onclick=async()=>{const c={...(soItems[id]||s)};c.status=st;c.note=$('s_note').value.trim();if(attachCtx&&attachCtx.kind==='so'&&attachCtx.id===id)c.files=[...attachCtx.files];c.checked=st==='done';closeSheet();await writeSO(id,c);toast('บันทึกแล้ว')};
+  $('s_save').onclick=async()=>{const c={...(soItems[id]||s)};c.status=st;c.note=$('s_note').value.trim();c.due=$('s_due').value;if(attachCtx&&attachCtx.kind==='so'&&attachCtx.id===id)c.files=[...attachCtx.files];c.checked=st==='done';closeSheet();await writeSO(id,c);toast('บันทึกแล้ว')};
+  (async()=>{
+    const hint=$('s_nt_hint'),list=$('s_nt_list'),send=$('s_nt_send');
+    if(!hint||!list||!send)return;
+    if(mode!=='db'||!notifyGroups.length){hint.textContent=mode!=='db'?'ต้องเข้าสู่ระบบก่อนจึงจะแจ้ง Teams ได้':'ยังไม่มีแชทแจ้งเตือน · ตั้งค่าได้ที่ Mail Sale Center';return}
+    hint.hidden=true;
+    list.innerHTML=notifyGroups.map(x=>`<label class="pick"><input type="checkbox" data-nt="${esc(x.id)}" checked><span>${x.t==='p'?'👤':'👥'} ${esc(x.name)}</span></label>`).join('');
+    send.disabled=false;
+    send.onclick=async()=>{
+      const ids=[...document.querySelectorAll('[data-nt]:checked')].map(x=>x.dataset.nt);
+      if(!ids.length){toast('เลือกแชทที่ต้องการแจ้งก่อน');return}
+      const c={...s,due:$('s_due')?$('s_due').value:s.due,note:$('s_note')?$('s_note').value.trim():s.note};
+      const label=(SOMAP[st]||SOMAP.prod).t;
+      const content=`<b>📌 แจ้งเตือน Check list SO</b><br>SO: <b>${esc(c.so)}</b><br>P/O: ${esc(c.po||'-')}${c.qt?' · '+esc(c.qt):''}<br>กำหนดส่ง: ${c.due?thDate(c.due):'-'}<br>สถานะ: ${esc(label)}${c.note?'<br>หมายเหตุ: '+esc(c.note):''}`;
+      send.disabled=true;send.textContent='กำลังส่ง…';let ok=0,fail=0;
+      for(const id of ids){
+        try{await g(`/chats/${encodeURIComponent(id)}/messages`,{method:'POST',json:{body:{contentType:'html',content}},sc:['ChatMessage.Send']});ok++}
+        catch(e){fail++}
+      }
+      send.disabled=false;send.textContent='ส่งแจ้งเตือน';
+      toast(fail?`ส่งแล้ว ${ok} แชท · ไม่สำเร็จ ${fail} แชท`:`ส่งแจ้งเตือนไป ${ok} แชทแล้ว`);
+    };
+  })();
   if($('s_goto'))$('s_goto').onclick=()=>{closeSheet();setView('del');filter='all';query=String(s.po);$('q').value=query;render();window.scrollTo({top:0})};
   $('s_del').onclick=()=>$('s_confirm').classList.add('on');$('s_no').onclick=()=>$('s_confirm').classList.remove('on');
   $('s_yes').onclick=async()=>{closeSheet();await removeSO(id);toast('ลบแล้ว')};
@@ -1369,7 +1399,7 @@ $('menuBtn').onclick=openMenu;
 init();
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.45';
+const SK_BUILD='2026-11-29.47';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
