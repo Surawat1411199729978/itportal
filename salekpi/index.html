@@ -485,7 +485,7 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .sd-total,.sd-summary{color:var(--sub);font-size:14px}
 .sd-total b{color:var(--ink);font-size:29px;line-height:1;font-variant-numeric:tabular-nums}
 .sd-navline,.sd-listbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
-.sd-nav-actions{display:flex;flex-wrap:wrap;gap:8px}.sd-nav-actions .cmbtn{flex:none}
+.sd-nav-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}.sd-nav-actions .cmbtn{flex:none}
 .sd-navline a{color:var(--acc-ink);font-size:14px;font-weight:600;line-height:2}
 .sd-segments{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:11px;background:var(--fill)}
 .sd-segments button{flex:1 1 125px;min-width:0;min-height:44px;overflow-wrap:anywhere;padding:5px;border:1px solid transparent;border-radius:8px;color:var(--sub);font-size:15px;font-weight:600}
@@ -1743,12 +1743,11 @@ function renderDocumentList(key){
   const data=SD_DATA[key],main=$('main');
   const state=SD_FILTERS[key]||(SD_FILTERS[key]={q:'',seg:SD_SEGS[0],folder:'',ext:'',sort:'name',limit:60,filters:false});
   const canManage=!DEMO&&Boolean(data.drive)&&!data.loading&&!data.writing;
-  const controls=`<div class="sd-navline"><a class="sd-link" id="sd_back" href="./">‹ KPI</a>
+  const controls=`<div class="sd-navline">
     ${data.drive?`<div class="sd-nav-actions">${key==='forms'?`<button type="button" class="cmbtn" id="sd_manage" ${canManage?'':'disabled'}>จัดการหมวด</button>`:''}<button type="button" class="cmbtn" id="sd_add" ${canManage?'':'disabled'}>+ อัปโหลดไฟล์</button></div>`:''}</div>`;
   if(!data.files){
     const message=!sdAvailable(key)?'ไม่พบคลังเอกสารหรือบัญชีนี้ไม่มีสิทธิ์เข้าถึง':data.error||'กำลังโหลดเอกสาร…';
     main.innerHTML=`${controls}<div class="empty" role="status">${message}${data.error?'<div><button type="button" class="cmbtn" id="sd_reload">ลองอีกครั้ง</button></div>':''}</div>`;
-    sdNavigate($('sd_back'),'salekpi');
     if($('sd_reload'))$('sd_reload').onclick=()=>{sdLoad(key,true);renderDocumentList(key)};
     sdLoad(key);
     return;
@@ -1792,7 +1791,6 @@ function renderDocumentList(key){
       $('sd_results').querySelectorAll('[data-sd-download]')[old]?.focus();
     };
   };
-  sdNavigate($('sd_back'),'salekpi');
   main.querySelectorAll('[data-sd-seg]').forEach(button=>button.onclick=()=>{
     state.seg=button.dataset.sdSeg;state.folder=state.ext='';state.limit=60;
     renderDocumentList(key);
@@ -2623,7 +2621,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.41';
+const SK_BUILD='2026-11-29.42';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
