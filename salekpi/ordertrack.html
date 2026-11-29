@@ -353,6 +353,9 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 </header>
 
 <main>
+  <div class="ot-drop" id="dropZone"><button type="button" id="pickFile">📥 โยนไฟล์ Excel / CSV ที่นี่ หรือแตะเพื่อเลือกไฟล์</button><div class="hint">ระบบอ่านหัวคอลัมน์แล้วกรอกออเดอร์ให้ · รองรับ .xlsx .xls .csv</div></div>
+  <div class="dropcover" id="dropCover"><div><div style="font-size:48px">📥</div><b>ปล่อยไฟล์เพื่อนำเข้าออเดอร์</b></div></div>
+  <input type="file" id="ordFile" accept=".xlsx,.xls,.csv" hidden>
   <div class="stats" id="stats"></div>
   <details class="ot-report" id="reportBox" open><summary>รายงานติดตามงานประจำวัน <span id="reportDate"></span></summary><div id="report"></div></details>
   <div id="summary"></div>
@@ -393,6 +396,7 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .ot-ask{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}
 .ot-ask pre{flex:1;white-space:pre-wrap;word-break:break-word;margin:0;padding:10px 12px;background:var(--bg);border-radius:10px;font-family:inherit;font-size:12.5px}
 .ot-copy{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}
+.ot-drop{border:2px dashed var(--line);border-radius:16px;padding:14px;margin:6px 0 12px;text-align:center}.ot-drop button{border:0;background:none;font:inherit;font-weight:700;color:var(--accent);padding:6px}.ot-drop .hint{margin-top:2px}
 </style>
 
 <script>
@@ -493,7 +497,7 @@ function whyOf(o){const r=riskOf(o).k,d=dayDiff(o.due);
   if(o.status==='ship')return 'รอจัดส่ง';
   if(['done','delivered'].includes(o.status))return 'เสร็จสิ้นแล้ว';
   return 'รับออเดอร์ใหม่/รอยืนยัน · ยังอยู่ในกำหนด'}
-function lineOf(o,i){return `<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">[${i+1}] เหตุผล: ${esc(whyOf(o))}${o.owner?' · ผู้รับผิดชอบ '+esc(o.owner):' · ผู้รับผิดชอบ: ต้องยืนยันกับทีมงาน'}</span></li>`}
+function lineOf(o,i){return `<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">[${i+1}] เหตุผล: ${esc(whyOf(o))}${o.paid==='unconfirmed'?' · ยังไม่ยืนยันชำระเงิน':''}${o.owner?' · ผู้รับผิดชอบ '+esc(o.owner):' · ผู้รับผิดชอบ: ต้องยืนยันกับทีมงาน'}</span></li>`}
 function secOf(title,rows){return `<div class="ot-sec"><h3>${title} <span class="ot-pill">${rows.length}</span></h3>${rows.length?`<ol>${rows.map(lineOf).join('')}</ol>`:'<div class="ot-sum">ไม่มี</div>'}</div>`}
 function followMsg(o){const due=o.due?thDate(o.due):'ต้องยืนยันกับทีมงาน',d=dayDiff(o.due);
   const alert=d!==null&&d<0?'ขออภัยครับ ออเดอร์เลยกำหนดส่งแล้วตามข้อมูลในระบบ\n':d===0?'กำหนดส่งมอบตรงกับวันนี้\n':'';
@@ -568,10 +572,97 @@ $('report').onclick=e=>{const b=e.target.closest('[data-copy]');if(!b)return;
   const text=reportMsgs[+b.dataset.copy]||'';
   navigator.clipboard.writeText(text).then(()=>toast('คัดลอกข้อความแล้ว')).catch(()=>toast('คัดลอกไม่สำเร็จ'))};
 $('menuBtn').onclick=()=>{document.getElementById('nvmore')?.click()};
+
+/* ===== นำเข้าออเดอร์จากไฟล์ ===== */
+const AH={no:['no','order no','order number','orderid','so','sono','id','หมายเลขออเดอร์','เลขที่ออเดอร์','เลขออเดอร์'],
+ customer:['customer','client','customer name','ลูกค้า','ชื่อลูกค้า','name'],
+ phone:['phone','tel','mobile','telephone','เบอร์โทร','โทร','เบอร์'],
+ email:['email','e-mail','mail','อีเมล'],
+ items:['items','item','product','products','detail','description','specification','รายการ','สินค้า','บริการ','รายละเอียด'],
+ owner:['owner','responsible','pic','assignee','owner name','ผู้รับผิดชอบ','ผู้ดูแล','ผู้รับ'],
+ ordered:['order date','ordered date','ordered','date ordered','วันที่สั่ง','วันสั่ง'],
+ due:['due','due date','delivery date','deliver date','send date','ship date','กำหนดส่ง','วันส่ง','วันนัดส่งมอบ','วันส่งมอบ'],
+ status:['status','state','สถานะ'],
+ paid:['payment','paid','payment status','ชำระเงิน','การชำระเงิน','สถานะชำระเงิน'],
+ next:['next','next action','action','สิ่งที่ต้องทำถัดไป','ต้องทำต่อ'],
+ note:['note','remark','notes','หมายเหตุ']};
+const normH=s=>String(s??'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/[\s_\-.:\/]+/g,'');
+function findCol(H,A){const a=A.map(normH);
+  for(let i=0;i<H.length;i++)if(a.includes(H[i]))return i;
+  for(let i=0;i<H.length;i++)if(a.some(x=>x.length>2&&(H[i].includes(x)||x.includes(H[i]))))return i;
+  return -1}
+function toDate(v){if(!v&&v!==0)return'';
+  if(v instanceof Date)return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0');
+  if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*86400000)).toISOString().slice(0,10);
+  const s=String(v).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  m=s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})$/);if(m){let y=+m[3];if(y<100)y+=2000;if(y>2400)y-=543;return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}return''}
+function mapStatus(v){const s=String(v??'').trim().toLowerCase();if(!s)return'new';
+  if(/issue|problem|มีปัญหา|ปัญหา/.test(s))return'issue';
+  if(/done|complete|finish|เสร็จ|ส่งมอบแล้ว/.test(s))return'done';
+  if(/deliver|ส่งมอบ/.test(s))return'delivered';
+  if(/ship|จัดส่ง|ส่งของ/.test(s))return'ship';
+  if(/pay|ชำระ/.test(s))return'pay';
+  if(/prod|manufactur|ผลิต|เตรียม/.test(s))return'prod';
+  if(/confirm|ยืนยัน/.test(s))return'confirm';return'new'}
+function mapPaid(v){const s=String(v??'').trim().toLowerCase();
+  if(/confirm|ยืนยันแล้ว|paid|ชำระแล้ว/.test(s))return'confirmed';
+  if(/unpaid|ยังไม่|รอชำระ|not paid/.test(s))return'unconfirmed';return'unknown'}
+function parseRows(rows){
+  const hi=rows.findIndex(r=>r&&r.some(c=>findCol([String(c??'')],AH.no)>=0||findCol([String(c??'')],AH.customer)>=0));
+  if(hi<0)return[];
+  const H=rows[hi].map(normH),C=Object.fromEntries(Object.keys(AH).map(k=>[k,findCol(H,AH[k])]));
+  const get=(r,k)=>C[k]>=0?r[C[k]]:null;
+  return rows.slice(hi+1).map(r=>({no:String(get(r,'no')??'').trim(),customer:String(get(r,'customer')??'').trim(),
+    phone:String(get(r,'phone')??'').trim(),email:String(get(r,'email')??'').trim(),
+    items:String(get(r,'items')??'').trim(),owner:String(get(r,'owner')??'').trim(),
+    ordered:toDate(get(r,'ordered')),due:toDate(get(r,'due')),
+    status:mapStatus(get(r,'status')),paid:mapPaid(get(r,'paid')),
+    next:String(get(r,'next')??'').trim(),note:String(get(r,'note')??'').trim()}))
+    .filter(r=>r.no||r.customer||r.items)}
+function openImport(rows){
+  if(!rows.length){toast('ไม่พบแถวข้อมูลในไฟล์');return}
+  openSheet(`<h2>ตรวจข้อมูลก่อนนำเข้า (${rows.length})</h2><div class="meta">ทำเครื่องหมายแถวที่ต้องการ และแก้ช่องได้ก่อนบันทึก</div>
+    <div class="formg">${rows.map((r,i)=>`<div class="ex" data-ex="${i}"><div class="ex-h"><input type="checkbox" checked data-ix="${i}"><b>${esc(r.no||'แถว '+(i+1))}</b><span class="hint">${esc(r.customer||'')}</span></div><div class="grid">
+    ${['no','customer','phone','email','items','owner','ordered','due','status','paid','next','note'].map(k=>{
+      const v=r[k];
+      if(k==='status')return `<div class="f"><label>สถานะ</label><select data-k="${k}">${ST.map(s=>`<option value="${s[0]}" ${v===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>`;
+      if(k==='paid')return `<div class="f"><label>การชำระเงิน</label><select data-k="${k}">${PAY.map(s=>`<option value="${s[0]}" ${v===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>`;
+      if(k==='ordered'||k==='due')return `<div class="f"><label>${k==='ordered'?'วันที่สั่ง':'วันนัดส่งมอบ'}</label><input data-k="${k}" type="date" value="${esc(v||'')}"></div>`;
+      const L={no:'เลขออเดอร์',customer:'ลูกค้า',phone:'เบอร์โทร',email:'อีเมล',owner:'ผู้รับผิดชอบ',items:'รายการ',next:'สิ่งที่ต้องทำถัดไป',note:'หมายเหตุ'}[k];
+      return `<div class="f${['items','next','note'].includes(k)?' full':''}"><label>${L}</label><input data-k="${k}" value="${esc(v||'')}"></div>`}).join('')}
+    </div></div>`).join('')}</div>
+    <div class="actions"><button class="btn" id="imCancel">ยกเลิก</button><button class="btn pri" id="imSave">นำเข้า</button></div>`);
+  $('imCancel').onclick=closeSheet;
+  $('imSave').onclick=async()=>{
+    const picks=[];
+    document.querySelectorAll('[data-ex]').forEach(el=>{if(!el.querySelector('[data-ix]').checked)return;
+      const r={};el.querySelectorAll('[data-k]').forEach(i=>r[i.dataset.k]=i.value.trim());picks.push(r)});
+    if(!picks.length){toast('ยังไม่ได้เลือกแถว');return}
+    closeSheet();let added=0,updated=0;
+    for(const r of picks){if(!r.no){added++;continue}
+      const id=sanitize(r.no),ex=orders[id];
+      if(ex){await writeOrder(id,{...ex,...r});updated++}else{await writeOrder(id,r);added++}}
+    toast(`นำเข้าแล้ว: ใหม่ ${added} · อัปเดต ${updated}`)}}
+async function handleFile(file){
+  if(!file)return;
+  if(!window.XLSX){toast('ตัวอ่านไฟล์ยังโหลดไม่เสร็จ ลองอีกครั้ง');return}
+  try{const buf=await file.arrayBuffer();
+    const wb=/\.csv$/i.test(file.name)?XLSX.read(new TextDecoder('utf-8').decode(buf),{type:'string'}):XLSX.read(buf,{type:'array',cellDates:true});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null});
+    const parsed=parseRows(rows);
+    if(!parsed.length){toast('ไม่พบหัวคอลัมน์ที่รู้จัก (เช่น หมายเลขออเดอร์ / ลูกค้า / กำหนดส่ง)');return}
+    openImport(parsed)}catch(e){toast('อ่านไฟล์ไม่สำเร็จ')}}
+$('pickFile').onclick=()=>$('ordFile').click();
+$('ordFile').onchange=e=>{const f=e.target.files[0];e.target.value='';handleFile(f)};
+let dragDepth=0;const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+document.addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();dragDepth++;$('dropCover').classList.add('on')});
+document.addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
+document.addEventListener('dragleave',e=>{if(!hasFiles(e))return;dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)$('dropCover').classList.remove('on')});
+document.addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();dragDepth=0;$('dropCover').classList.remove('on');handleFile([...e.dataTransfer.files][0])});
 init();
 
 /* ===== auto-update ===== */
-const SK_BUILD='2026-11-29.50';
+const SK_BUILD='2026-11-29.51';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'ordertrack.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
