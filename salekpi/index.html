@@ -529,6 +529,29 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 </style>
 <link rel="stylesheet" href="./popup.css?v=2026-11-29.23">
 <script src="./popup.js?v=2026-11-29.23"></script>
+<style id="lb-ui">
+:root{--lb-brand:#4f46e5;--lb-soft:#eef0ff;--lb-line:#e3e6f0;--lb-ink:#15203a;--lb-muted:#66708a;--lb-bg:#f7f8fc}
+#sheet .irhead{background:linear-gradient(135deg,#111a33 0%,#2b2a6e 55%,#4f46e5 100%)!important;border:0!important;border-radius:12px!important;padding:12px 14px!important;margin:-8px -8px 12px!important;color:#fff}
+#sheet .irhead h2{color:#fff;font-size:19px}
+#sheet .irclose{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+#sheet .irmeta{color:var(--lb-muted);font-size:13px;margin-bottom:14px}
+#sheet .irc .irw{background:#fff;border:1px solid var(--lb-line)!important;border-radius:14px!important;box-shadow:0 12px 34px rgba(21,32,58,.07)}
+#sheet .irc th{background:#fafbff!important;color:var(--lb-muted)!important;font-size:11px!important;letter-spacing:.06em;text-transform:uppercase}
+#sheet .irc tr:hover td{background:#fbfbff}
+#sheet .irc h3{color:var(--lb-ink);font-size:16px}
+#sheet .irc .irnote{color:var(--lb-muted)}
+#sheet .irc .irpb{color:var(--lb-brand)!important;border-color:#c9cffa!important;background:#fff!important}
+#sheet .irc .irpb:hover{background:var(--lb-soft)!important;border-color:var(--lb-brand)!important;text-decoration:underline}
+#sheet .irc .irpb[data-view]::after{content:" ↗";font-size:12px}
+@media(prefers-color-scheme:dark){
+  #sheet .irc .irw{background:#161c2e;border-color:#2b3450}
+  #sheet .irc th{background:#1a2238!important;color:#aab3cc!important}
+  #sheet .irc tr:hover td{background:#1a2238}
+  #sheet .irc h3{color:#eef1ff}
+  #sheet .irc .irpb{background:#1a2238!important;border-color:#394061!important;color:#9aa6ff!important}
+}
+@media print{#sheet .irc .irw{box-shadow:none}}
+</style>
 </head>
 <body>
 <header id="hdr"><div class="hin">
@@ -581,7 +604,7 @@ function openCatalogSheet(){
   const cell=c=>typeof c==='string'?'<td>'+esc(c)+'</td>':'<td>'+c.h+'</td>';
   const row=r=>'<tr>'+r.map(cell).join('')+'</tr>';
   const table=(h,rows)=>`<div class="irw"><table><thead><tr>${h.map(x=>'<th>'+esc(x)+'</th>').join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
-  const pdfRows=PDFS.map(p=>[p[0],{h:`<a href="${esc(p[1])}" target="_blank" rel="noopener">เปิด PDF ↗</a>`}]);
+    const pdfRows=PDFS.map(p=>[{h:`<div class="irpdfname">${esc(p[0])}</div><div class="irpdfbtns"><button type="button" class="irpb" data-view="${esc(p[1])}">ดูไฟล์</button><button type="button" class="irpb" data-share="${esc(p[1])}" data-name="${esc(p[0])}">แชร์ไฟล์</button><button type="button" class="irpb" data-dl="${esc(p[1])}" data-name="${esc(p[0])}">ดาวโหลดไฟล์</button></div>`}]);
   const css=`<style>
   #sheet .irhead{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 10px;margin-bottom:6px}
   #sheet .irhead h2{flex:1;margin:0;font-size:18px;font-weight:800}
@@ -610,12 +633,14 @@ function openCatalogSheet(){
   #sheet .irc .irbtn{border:0;background:#0a7a45;color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}
   #sheet .irc .irout{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}
   #sheet .irc .irnote{font-size:12px;color:var(--muted);margin-top:8px}
+  #sheet .irc .irpdfbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  #sheet .irc .irpb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
   @media(max-width:600px){#sheet .irc .irw table{min-width:560px}}
   </style>`;
   openSheet(css+`<div class="irhead"><h2>Catalog Roller · Interroll</h2><button class="irclose" id="irc_x" type="button">ปิด</button></div>
   <div class="irmeta">คลังความรู้ · ข้อมูลอ้างอิงสำหรับทีมขาย/ฝ่ายปฏิบัติการ</div>
   <div class="irc">
-  <h3>📄 ลิงก์ Catalog PDF</h3>${table(['รายการ','ลิงก์'],pdfRows)}
+  <h3>📄 ลิงก์ Catalog PDF</h3>${table(['รายการ'],pdfRows)}
   <h3>⚖️ กลุ่มผลิตภัณฑ์ (Weight Class)</h3>${table(['น้ำหนัก','Series','Max Load','เส้นผ่านศูนย์กลาง (mm)'],CLASSES)}
   <h3>⚙️ ประเภท Roller</h3>${table(['ประเภท','Series','การใช้งาน'],TYPES)}
   <h3>🧩 แพลตฟอร์ม (Platform)</h3>${table(['Platform','ใช้กับ'],PLATFORMS)}
@@ -625,6 +650,9 @@ function openCatalogSheet(){
   <h3>📌 ค่าอ้างอิง</h3>${table(['พารามิเตอร์','ค่า'],REFS)}<div class="irnote">ข้อมูลสรุปจากไฟล์ <code>interroll-catalog.md</code> ที่ Friday ส่งมา</div>
   </div>`);
   $('irc_x').onclick=closeSheet;
+  document.querySelectorAll('#sheet [data-view]').forEach(b=>b.onclick=()=>window.open(b.dataset.view,'_blank','noopener'));
+  document.querySelectorAll('#sheet [data-share]').forEach(b=>b.onclick=async()=>{const u=b.dataset.share,t=b.dataset.name||'Catalog PDF';if(navigator.share){try{await navigator.share({title:t,url:u});return}catch(_){}}try{await navigator.clipboard.writeText(u);toast('คัดลอกลิงก์แล้ว')}catch(_){prompt('คัดลอกลิงก์',u)}});
+  document.querySelectorAll('#sheet [data-dl]').forEach(b=>b.onclick=async()=>{const u=b.dataset.dl,n=(b.dataset.name||'catalog').replace(/[^\w\- ]+/g,'_');try{const r=await fetch(u);if(!r.ok)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=n+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(_){window.open(u,'_blank','noopener');toast('เปิดไฟล์แล้ว · ใช้ “บันทึกเป็น” เพื่อดาวโหลด')}});
   $('irc_calc').onclick=()=>{
     const V=k=>Number($('irc_f_'+k).value)||0,g=9.81,rad=V('theta')*Math.PI/180;
     const Q=V('rho')*V('area')*V('v')*3600;
@@ -2737,7 +2765,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.60';
+const SK_BUILD='2026-11-29.61';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});

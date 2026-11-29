@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ติดตามออเดอร์">
+<meta name="apple-mobile-web-app-title" content="Order Tracking">
 <meta name="theme-color" content="#ffffff">
-<title>ติดตามออเดอร์ · UNB</title>
+<title>Order Tracking · UNB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -339,30 +339,90 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 </style>
 <link rel="stylesheet" href="./popup.css?v=2026-11-29.23">
 <script src="./popup.js?v=2026-11-29.23"></script>
-</head>
+<style id="lb-ui">
+:root{--lb-brand:#4f46e5;--lb-soft:#eef0ff;--lb-line:#e3e6f0;--lb-ink:#15203a;--lb-muted:#66708a;--lb-bg:#f7f8fc}
+#sheet .irhead{background:linear-gradient(135deg,#111a33 0%,#2b2a6e 55%,#4f46e5 100%)!important;border:0!important;border-radius:12px!important;padding:12px 14px!important;margin:-8px -8px 12px!important;color:#fff}
+#sheet .irhead h2{color:#fff;font-size:19px}
+#sheet .irclose{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+#sheet .irmeta{color:var(--lb-muted);font-size:13px;margin-bottom:14px}
+#sheet .irc .irw{background:#fff;border:1px solid var(--lb-line)!important;border-radius:14px!important;box-shadow:0 12px 34px rgba(21,32,58,.07)}
+#sheet .irc th{background:#fafbff!important;color:var(--lb-muted)!important;font-size:11px!important;letter-spacing:.06em;text-transform:uppercase}
+#sheet .irc tr:hover td{background:#fbfbff}
+#sheet .irc h3{color:var(--lb-ink);font-size:16px}
+#sheet .irc .irnote{color:var(--lb-muted)}
+#sheet .irc .irpb{color:var(--lb-brand)!important;border-color:#c9cffa!important;background:#fff!important}
+#sheet .irc .irpb:hover{background:var(--lb-soft)!important;border-color:var(--lb-brand)!important;text-decoration:underline}
+#sheet .irc .irpb[data-view]::after{content:" ↗";font-size:12px}
+@media(prefers-color-scheme:dark){
+  #sheet .irc .irw{background:#161c2e;border-color:#2b3450}
+  #sheet .irc th{background:#1a2238!important;color:#aab3cc!important}
+  #sheet .irc tr:hover td{background:#1a2238}
+  #sheet .irc h3{color:#eef1ff}
+  #sheet .irc .irpb{background:#1a2238!important;border-color:#394061!important;color:#9aa6ff!important}
+}
+@media print{#sheet .irc .irw{box-shadow:none}}
+</style>
+<style>
+body{background:var(--lb-bg)!important;color:var(--lb-ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai",sans-serif}
+header{background:linear-gradient(135deg,#111a33 0%,#2b2a6e 55%,#4f46e5 100%)!important;color:#fff!important;border-bottom:0!important;padding:calc(var(--safe-t) + 26px) 20px 24px!important}
+header .eyebrow{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c9cdff;font-weight:700;margin-bottom:6px}
+header .top h1{font-size:clamp(26px,5vw,40px);font-weight:750;line-height:1.15;margin:0 0 4px}
+header .sync{color:#d9dcff}
+header .sync .dot.ok{background:#4ade80}
+header .iconbtn{background:rgba(255,255,255,.16)!important;color:#fff!important}
+header .search{margin-top:16px}
+header .search input{background:rgba(255,255,255,.96)!important;color:#15203a!important;border:1px solid rgba(255,255,255,.3)}
+main{max-width:1040px!important}
+.ot-drop{background:#fff;border:2px dashed #c9cffa;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(21,32,58,.05)}
+.stats .stat{background:#fff;border:1px solid var(--lb-line);border-radius:18px;box-shadow:0 12px 34px rgba(21,32,58,.07)}
+.stat .l{color:var(--lb-muted);font-weight:600}
+.stat.alert .n{color:#e4002b}
+.ot-report{background:#fff!important;border:1px solid var(--lb-line)!important;border-radius:18px!important;box-shadow:0 12px 34px rgba(21,32,58,.07)}
+.ot-report>summary,.ot-sec h3{color:var(--lb-ink)}
+.ot-wrap{background:#fff;border:1px solid var(--lb-line)!important;border-radius:18px!important;box-shadow:0 12px 34px rgba(21,32,58,.07)}
+.ot-table th{background:#fafbff!important;color:var(--lb-muted)!important;font-size:11px!important;letter-spacing:.06em;text-transform:uppercase}
+.ot-table tr:hover td{background:#fbfbff!important}
+.ot-no{color:var(--lb-brand)!important}
+.ot-group{color:var(--lb-ink)}
+.ot-pill{border-color:var(--lb-line)!important;background:#fafbff!important;color:var(--lb-muted)!important}
+.fab{background:linear-gradient(135deg,#2b2a6e,#4f46e5)!important;color:#fff!important;border:0!important;box-shadow:0 12px 30px rgba(79,70,229,.35)}
+.btn.pri{background:var(--lb-brand)!important;color:#fff!important;border-color:var(--lb-brand)!important}
+.link-po{color:var(--lb-brand)!important}
+@media(max-width:720px){header{padding:calc(var(--safe-t) + 18px) 16px 16px!important}main{padding-left:12px!important;padding-right:12px!important}}
+@media(prefers-color-scheme:dark){
+  body{background:#0b0f1c!important;color:#eef1ff!important}
+  .ot-drop,.stats .stat,.ot-report,.ot-wrap{background:#161c2e!important;border-color:#2b3450!important}
+  .ot-table th,.ot-pill{background:#1a2238!important;color:#aab3cc!important}
+  .ot-table tr:hover td{background:#1a2238!important}
+  .ot-report>summary,.ot-sec h3,.ot-group{color:#eef1ff!important}
+  header .search input{background:#1a2238!important;color:#eef1ff!important}
+}
+@media print{body{background:#fff!important}header{background:#15203a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ot-wrap,.ot-report,.stats .stat,.ot-drop{box-shadow:none!important}}
+</style></head>
 <body>
 <header>
   <div class="top">
     <div style="flex:1;min-width:0">
-      <h1 id="title">ติดตามออเดอร์</h1>
-      <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">กำลังเชื่อมต่อ…</span></div>
+      <span class="eyebrow">Sale Center · Operations</span>
+      <h1 id="title">Order Tracking</h1>
+      <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">Connecting…</span></div>
     </div>
-    <button class="iconbtn" id="menuBtn" aria-label="เมนู">⋯</button>
+    <button class="iconbtn" id="menuBtn" aria-label="Menu">⋯</button>
   </div>
-  <div class="search"><span style="display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg></span><input id="q" type="search" placeholder="ค้นหาออเดอร์, ลูกค้า, รายการ, ผู้รับผิดชอบ" autocomplete="off"></div>
+  <div class="search"><span style="display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg></span><input id="q" type="search" placeholder="Search orders, customers, items, owners" autocomplete="off"></div>
 </header>
 
 <main>
-  <div class="ot-drop" id="dropZone"><button type="button" id="pickFile">📥 โยนไฟล์ Excel / CSV ที่นี่ หรือแตะเพื่อเลือกไฟล์</button><div class="hint">ระบบอ่านหัวคอลัมน์แล้วกรอกออเดอร์ให้ · รองรับ .xlsx .xls .csv</div></div>
-  <div class="dropcover" id="dropCover"><div><div style="font-size:48px">📥</div><b>ปล่อยไฟล์เพื่อนำเข้าออเดอร์</b></div></div>
+  <div class="ot-drop" id="dropZone"><button type="button" id="pickFile">📥 Drop an Excel / CSV file here, or tap to choose a file</button><div class="hint">Column headers are detected and orders are filled in automatically · Supports .xlsx .xls .csv</div></div>
+  <div class="dropcover" id="dropCover"><div><div style="font-size:48px">📥</div><b>Drop the file to import orders</b></div></div>
   <input type="file" id="ordFile" accept=".xlsx,.xls,.csv" hidden>
   <div class="stats" id="stats"></div>
-  <details class="ot-report" id="reportBox" open><summary>รายงานติดตามงานประจำวัน <span id="reportDate"></span></summary><div id="report"></div></details>
+  <details class="ot-report" id="reportBox" open><summary>Daily Follow-up Report <span id="reportDate"></span></summary><div id="report"></div></details>
   <div id="summary"></div>
   <div id="list"></div>
 </main>
 
-<button class="fab" id="addBtn" aria-label="เพิ่มออเดอร์"><b>+</b><span>เพิ่มออเดอร์</span></button>
+<button class="fab" id="addBtn" aria-label="Add order"><b>+</b><span>Add Order</span></button>
 <div class="scrim" id="scrim"></div>
 <div class="sheet sale-popup" id="sheet" role="dialog"></div>
 <div class="toast" id="toast"></div>
@@ -400,7 +460,7 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 </style>
 
 <script>
-/* ===== ติดตามออเดอร์ ===== */
+/* ===== Order tracking ===== */
 const CFG={clientId:'73241ae0-9aa1-49fe-b2c7-caa2449a0091',tenantId:'410b700e-bb2a-46d2-b4c0-449aec007d0e',siteUrl:'https://unboffice.sharepoint.com/sites/ITPortal'};
 const SCOPES=['User.Read','Sites.ReadWrite.All'],SP_LIST='Sale KPI',LS_KEY='ordertrack-v1';
 let msalApp=null,account=null,siteId='',listId='',me='',mode='loading',orders={},query='';
@@ -408,7 +468,7 @@ const spIds={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const thDate=s=>{if(!s)return'—';const [y,m,d]=String(s).split('-').map(Number);if(!y)return esc(s);const N=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];return d+' '+N[m-1]+' '+String((y+543)%100).padStart(2,'0')};
+const fmtDate=s=>{if(!s)return'—';const [y,m,d]=String(s).split('-').map(Number);if(!y)return esc(s);const N=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d+' '+N[m-1]+' '+String(y).slice(-2)};
 const sanitize=s=>String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,120)||'x';
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
 function setSync(state,txt){$('dot').className='dot '+(state||'');$('syncTxt').textContent=txt}
@@ -428,59 +488,59 @@ async function spDel(k){const rid=spIds[k];if(!rid)return;try{await g(`/sites/${
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS_KEY)||'{}');return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{...v,id:k}]))}catch(e){return{}}}
 function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(orders))}catch(e){}}
 async function writeOrder(id,data){data={...data};delete data.id;data.updatedAt=new Date().toISOString();orders[id]={...data,id};render();
-  if(mode==='db'){try{await spSet(id,data)}catch(e){toast(e.code==='invalid_argument'?'คุณไม่มีสิทธิ์แก้ไขข้อมูลนี้':'บันทึกไม่สำเร็จ')}}else saveLocal()}
-async function removeOrder(id){delete orders[id];render();if(mode==='db'){try{await spDel(id)}catch(e){toast('ลบไม่สำเร็จ')}}else saveLocal()}
+  if(mode==='db'){try{await spSet(id,data)}catch(e){toast(e.code==='invalid_argument'?'You do not have permission to edit this record':'Save failed')}}else saveLocal()}
+async function removeOrder(id){delete orders[id];render();if(mode==='db'){try{await spDel(id)}catch(e){toast('Delete failed')}}else saveLocal()}
 async function spLoad(){const out={};let next=`/sites/${siteId}/lists/${listId}/items?$expand=fields($select=Title,Data)&$top=999`;
   while(next){const r=await g(next);r.value.forEach(it=>{let d=null;try{d=JSON.parse(it.fields.Data||'')}catch(_){}
     if(!d||d.type!=='ord'||!d.key||!d.v)return;spIds[d.key]=it.id;out[d.key]={...d.v,id:d.key}});next=r['@odata.nextLink']}
   orders=out}
-async function refresh(){if(mode!=='db'||refresh.busy)return;refresh.busy=true;try{await spLoad();setSync('ok','เชื่อม SharePoint แล้ว · '+me);render()}catch(e){setSync('warn','โหลดข้อมูลล่าสุดไม่สำเร็จ')}finally{refresh.busy=false}}
+async function refresh(){if(mode!=='db'||refresh.busy)return;refresh.busy=true;try{await spLoad();setSync('ok','Connected to SharePoint · '+me);render()}catch(e){setSync('warn','Could not load the latest data')}finally{refresh.busy=false}}
 async function init(){render();
   try{
     msalApp=new window.msal.PublicClientApplication({auth:{clientId:CFG.clientId,authority:'https://login.microsoftonline.com/'+CFG.tenantId,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
     await msalApp.handleRedirectPromise().catch(()=>{});
     account=msalApp.getActiveAccount()||msalApp.getAllAccounts()[0]||null;
-    if(!account){mode='local';orders=loadLocal();setSync('warn','ยังไม่เข้าสู่ระบบ · เก็บในเครื่อง');render();return}
-    msalApp.setActiveAccount(account);me=account.name||account.username;setSync('','กำลังโหลดจาก SharePoint…');
+    if(!account){mode='local';orders=loadLocal();setSync('warn','Not signed in · saved on this device');render();return}
+    msalApp.setActiveAccount(account);me=account.name||account.username;setSync('','Loading from SharePoint…');
     const u=new URL(CFG.siteUrl);siteId=(await g(`/sites/${u.hostname}:${u.pathname}?$select=id`)).id;
     let next=`/sites/${siteId}/lists?$select=id,displayName&$top=200`;
     while(next&&!listId){const r=await g(next);const l=r.value.find(x=>x.displayName===SP_LIST);if(l)listId=l.id;next=r['@odata.nextLink']}
-    if(!listId)throw new Error('ไม่พบ list "'+SP_LIST+'"');
-    await spLoad();mode='db';setSync('ok','เชื่อม SharePoint แล้ว · '+me);render();
+    if(!listId)throw new Error('List "'+SP_LIST+'" not found');
+    await spLoad();mode='db';setSync('ok','Connected to SharePoint · '+me);render();
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
-  }catch(e){mode='local';orders=loadLocal();setSync('warn','เชื่อม SharePoint ไม่สำเร็จ · เก็บในเครื่อง');render()}}
+  }catch(e){mode='local';orders=loadLocal();setSync('warn','Could not connect to SharePoint · saved on this device');render()}}
 
-const ST=[['new','รับออเดอร์ใหม่'],['confirm','รอยืนยัน'],['prod','กำลังผลิตหรือเตรียมสินค้า'],['pay','รอชำระเงิน'],['ship','จัดส่ง'],['delivered','ส่งมอบแล้ว'],['done','เสร็จสิ้น'],['issue','มีปัญหา']];
-const PAY=[['unknown','ไม่ระบุ'],['unconfirmed','ยังไม่ยืนยัน'],['confirmed','ยืนยันแล้ว']];
+const ST=[['new','New order'],['confirm','Awaiting confirmation'],['prod','In production / preparing goods'],['pay','Awaiting payment'],['ship','Shipping'],['delivered','Delivered'],['done','Completed'],['issue','Issue']];
+const PAY=[['unknown','Not specified'],['unconfirmed','Not confirmed'],['confirmed','Confirmed']];
 const stLabel=v=>(ST.find(x=>x[0]===v)||ST[0])[1];
 const payLabel=v=>(PAY.find(x=>x[0]===v)||PAY[0])[1];
 const dayDiff=s=>{if(!s)return null;const a=new Date(s+'T00:00:00'),b=new Date(todayStr()+'T00:00:00');return Math.round((a-b)/86400000)};
 function riskOf(o){
-  if(['delivered','done'].includes(o.status))return {k:'done',t:'เสร็จแล้ว'};
-  if(o.status==='issue')return {k:'late',t:'มีปัญหา'};
+  if(['delivered','done'].includes(o.status))return {k:'done',t:'Completed'};
+  if(o.status==='issue')return {k:'late',t:'Issue'};
   const d=dayDiff(o.due);
-  if(d===null)return {k:'watch',t:'ต้องยืนยันกับทีมงาน'};
-  if(d<0)return {k:'late',t:'ล่าช้า '+Math.abs(d)+' วัน'};
-  if(d===0)return {k:'urgent',t:'ด่วน'};
-  if(d<=3)return {k:'watch',t:'ควรติดตาม'};
-  return {k:'ok',t:'ปกติ'}}
-function timeOf(o){if(['delivered','done'].includes(o.status))return {t:'—',k:'ok'};const d=dayDiff(o.due);if(d===null)return {t:'ต้องยืนยันกับทีมงาน',k:'na'};
-  if(d<0)return {t:'ล่าช้า '+Math.abs(d)+' วัน',k:'late'};
-  if(d===0)return {t:'ถึงกำหนดวันนี้',k:'urgent'};
-  return {t:'เหลือ '+d+' วัน',k:d<=3?'watch':'ok'}}
+  if(d===null)return {k:'watch',t:'Confirm with team'};
+  if(d<0)return {k:'late',t:'Overdue by '+Math.abs(d)+(Math.abs(d)===1?' day':' days')};
+  if(d===0)return {k:'urgent',t:'Urgent'};
+  if(d<=3)return {k:'watch',t:'Follow up'};
+  return {k:'ok',t:'Normal'}}
+function timeOf(o){if(['delivered','done'].includes(o.status))return {t:'—',k:'ok'};const d=dayDiff(o.due);if(d===null)return {t:'Confirm with team',k:'na'};
+  if(d<0)return {t:'Overdue by '+Math.abs(d)+(Math.abs(d)===1?' day':' days'),k:'late'};
+  if(d===0)return {t:'Due today',k:'urgent'};
+  return {t:d+(d===1?' day left':' days left'),k:d<=3?'watch':'ok'}}
 function groupOf(o){const r=riskOf(o).k;if(['done'].includes(r))return 'done';if(['late','urgent'].includes(r))return 'urgent';return 'normal'}
 function nextOf(o){if(['delivered','done'].includes(o.status))return '—';if(o.next)return o.next;const r=riskOf(o).k;
-  return r==='watch'&&!o.due?'ยืนยันกำหนดส่งกับทีมงาน':r==='late'||r==='urgent'?'ติดตามสถานะกับผู้รับผิดชอบ':'ดำเนินการตามปกติ'}
+  return r==='watch'&&!o.due?'Confirm due date with team':r==='late'||r==='urgent'?'Follow up with owner':'Proceed as normal'}
 function table(rows){
-  if(!rows.length)return '<div class="ot-sum">ไม่มีออเดอร์ในกลุ่มนี้</div>';
+  if(!rows.length)return '<div class="ot-sum">No orders in this group</div>';
   return `<div class="ot-wrap"><table class="ot-table"><thead><tr>
-    <th>หมายเลขออเดอร์</th><th>ลูกค้า</th><th>รายการ</th><th>ผู้รับผิดชอบ</th><th>สถานะ</th><th>ความเสี่ยง</th><th>กำหนดส่ง</th><th>เวลาเหลือ/ล่าช้า</th><th>สิ่งที่ต้องทำถัดไป</th>
+    <th>Order No.</th><th>Customer</th><th>Items</th><th>Owner</th><th>Status</th><th>Risk</th><th>Due Date</th><th>Time Left / Overdue</th><th>Next Action</th>
     </tr></thead><tbody>${rows.map(o=>{
       const r=riskOf(o),tm=timeOf(o);
       return `<tr class="ot-row" data-od="${esc(o.id)}">
-        <td class="ot-no">${esc(o.no||'—')}</td><td>${esc(o.customer||'—')}</td><td>${esc(o.items||'—')}</td><td>${esc(o.owner||'ต้องยืนยันกับทีมงาน')}</td>
+        <td class="ot-no">${esc(o.no||'—')}</td><td>${esc(o.customer||'—')}</td><td>${esc(o.items||'—')}</td><td>${esc(o.owner||'Confirm with team')}</td>
         <td><span class="ot-pill">${esc(stLabel(o.status))}</span></td><td><span class="ot-pill ${r.k}">${esc(r.t)}</span></td>
-        <td>${thDate(o.due)}</td><td class="ot-day ${tm.k}">${esc(tm.t)}</td><td>${esc(nextOf(o))}</td></tr>`}).join('')}</tbody></table></div>`}
+        <td>${fmtDate(o.due)}</td><td class="ot-day ${tm.k}">${esc(tm.t)}</td><td>${esc(nextOf(o))}</td></tr>`}).join('')}</tbody></table></div>`}
 let reportMsgs=[];
 function priority(o){const r=riskOf(o).k;
   if(r==='late'||o.status==='issue')return 0;if(r==='urgent')return 1;if(r==='watch')return 2;
@@ -488,20 +548,20 @@ function priority(o){const r=riskOf(o).k;
   if(o.status==='prod'||o.status==='ship')return 4;
   if(['done','delivered'].includes(o.status))return 9;return 5}
 function whyOf(o){const r=riskOf(o).k,d=dayDiff(o.due);
-  if(o.status==='issue')return 'มีปัญหา · ต้องมีมนุษย์ตัดสินใจ';
-  if(r==='late')return 'เลยกำหนด '+Math.abs(d)+' วัน · ต้องเร่งดำเนินการ';
-  if(r==='urgent')return 'ถึงกำหนดส่งวันนี้ · ต้องติดตามด่วน';
-  if(r==='watch')return o.due?`เหลือ ${d} วัน · ใกล้กำหนด`:'ไม่มีวันกำหนดส่ง · ต้องยืนยันกับทีมงาน';
-  if(o.paid==='unconfirmed'||o.status==='pay')return 'ยังไม่ยืนยันการชำระเงิน';
-  if(o.status==='prod')return 'รอการผลิตหรือเตรียมสินค้า';
-  if(o.status==='ship')return 'รอจัดส่ง';
-  if(['done','delivered'].includes(o.status))return 'เสร็จสิ้นแล้ว';
-  return 'รับออเดอร์ใหม่/รอยืนยัน · ยังอยู่ในกำหนด'}
-function lineOf(o,i){return `<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">[${i+1}] เหตุผล: ${esc(whyOf(o))}${o.paid==='unconfirmed'?' · ยังไม่ยืนยันชำระเงิน':''}${o.owner?' · ผู้รับผิดชอบ '+esc(o.owner):' · ผู้รับผิดชอบ: ต้องยืนยันกับทีมงาน'}</span></li>`}
-function secOf(title,rows){return `<div class="ot-sec"><h3>${title} <span class="ot-pill">${rows.length}</span></h3>${rows.length?`<ol>${rows.map(lineOf).join('')}</ol>`:'<div class="ot-sum">ไม่มี</div>'}</div>`}
-function followMsg(o){const due=o.due?thDate(o.due):'ต้องยืนยันกับทีมงาน',d=dayDiff(o.due);
-  const alert=d!==null&&d<0?'ขออภัยครับ ออเดอร์เลยกำหนดส่งแล้วตามข้อมูลในระบบ\n':d===0?'กำหนดส่งมอบตรงกับวันนี้\n':'';
-  return `สวัสดีครับ ${o.customer||'ลูกค้า'}\nขอติดตามออเดอร์ ${o.no||'(ต้องยืนยันกับทีมงาน)'}${o.items?' · '+o.items:''} ครับ\nสถานะที่บันทึก: ${stLabel(o.status)} · กำหนดส่งมอบ: ${due}\n${alert}รบกวนช่วยยืนยันข้อมูลหรือแจ้งวันที่สะดวกกลับมาได้ไหมครับ\nขอบคุณครับ`}
+  if(o.status==='issue')return 'Issue · human decision required';
+  if(r==='late')return 'Overdue by '+Math.abs(d)+' days · expedite';
+  if(r==='urgent')return 'Due today · urgent follow-up';
+  if(r==='watch')return o.due?`${d} ${d===1?'day':'days'} left · near due date`:'No due date · confirm with team';
+  if(o.paid==='unconfirmed'||o.status==='pay')return 'Payment not confirmed';
+  if(o.status==='prod')return 'Awaiting production or preparation';
+  if(o.status==='ship')return 'Awaiting shipment';
+  if(['done','delivered'].includes(o.status))return 'Completed';
+  return 'New order / awaiting confirmation · on schedule'}
+function lineOf(o,i){return `<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">[${i+1}] Reason: ${esc(whyOf(o))}${o.paid==='unconfirmed'?' · Payment not confirmed':''}${o.owner?' · Owner: '+esc(o.owner):' · Owner: Confirm with team'}</span></li>`}
+function secOf(title,rows){return `<div class="ot-sec"><h3>${title} <span class="ot-pill">${rows.length}</span></h3>${rows.length?`<ol>${rows.map(lineOf).join('')}</ol>`:'<div class="ot-sum">None</div>'}</div>`}
+function followMsg(o){const due=o.due?fmtDate(o.due):'Confirm with team',d=dayDiff(o.due);
+  const alert=d!==null&&d<0?'Sorry, our records show this order is past its due date.\n':d===0?'The delivery is due today.\n':'';
+  return `Hello ${o.customer||'Customer'},\nFollowing up on order ${o.no||'(confirm with team)'}${o.items?' · '+o.items:''}.\nRecorded status: ${stLabel(o.status)} · Due date: ${due}\n${alert}Could you please confirm the details or let us know a convenient date?\nThank you.`}
 function renderReport(list){
   const act=o=>!['done','delivered'].includes(o.status);
   const sorted=[...list].filter(act).sort((a,b)=>priority(a)-priority(b)||String(a.due||'9999').localeCompare(String(b.due||'9999')));
@@ -513,27 +573,27 @@ function renderReport(list){
   const follow=sorted.filter(o=>priority(o)<=3);
   const issues=list.filter(o=>o.status==='issue'||(act(o)&&(!o.due||!o.owner))||(act(o)&&(!o.paid||o.paid==='unknown'))||(priority(o)<=3&&!o.phone&&!o.email));
   reportMsgs=follow.map(followMsg);
-  $('reportDate').textContent='· '+thDate(todayStr());
-  $('report').innerHTML=`<div class="ot-sum"><b>1) จำนวนออเดอร์ทั้งหมดวันนี้:</b> ${list.length} รายการ · กำลังดำเนินการ ${sorted.length} · เสร็จแล้ว ${done.length}</div>`
-    +secOf('2) ออเดอร์ที่ต้องส่งวันนี้',today)+secOf('3) ออเดอร์ที่ล่าช้า',late)
-    +secOf('4) ออเดอร์ที่ยังไม่ได้ยืนยันการชำระเงิน',unpaid)
-    +secOf('5) ออเดอร์ที่รอการผลิตหรือเตรียมสินค้า',prod)
-    +secOf('6) ออเดอร์ที่รอจัดส่ง',ship)+secOf('7) ออเดอร์ที่เสร็จสิ้นแล้ว',done)
-    +`<div class="ot-sec"><h3>8) ลูกค้าที่ควรติดตามก่อน <span class="ot-pill">${follow.length}</span></h3>${follow.length?`<ol>${follow.map((o,i)=>`<li><b>${esc(o.customer||'—')}</b> · ${esc(o.no||'—')} <span class="ot-why">[${i+1}] เหตุผล: ${esc(whyOf(o))} · ติดต่อ: ${o.phone||o.email?esc(o.phone||o.email):'ต้องยืนยันกับทีมงาน'}</span></li>`).join('')}</ol>`:'<div class="ot-sum">ไม่มี</div>'}</div>`
-    +`<div class="ot-sec"><h3>9) ข้อความติดตามลูกค้าที่พร้อมส่ง <span class="ot-pill">${reportMsgs.length}</span></h3>${reportMsgs.length?reportMsgs.map((m,i)=>`<div class="ot-ask"><pre>${esc(m)}</pre><button type="button" class="ot-copy" data-copy="${i}">คัดลอก</button></div>`).join(''):'<div class="ot-sum">ไม่มี</div>'}</div>`
-    +`<div class="ot-sec"><h3>10) ปัญหาที่ต้องมีมนุษย์ตัดสินใจ <span class="ot-pill">${issues.length}</span></h3>${issues.length?`<ol>${issues.map(o=>`<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">${o.status==='issue'?'สถานะ “มีปัญหา” · ต้องตัดสินใจวิธีดำเนินการ':!o.due?'ไม่มีวันกำหนดส่ง · ต้องยืนยันกับทีมงาน':!o.owner?'ไม่มีผู้รับผิดชอบ · ต้องมอบหมาย':(!o.paid||o.paid==='unknown')?'ไม่ทราบสถานะการชำระเงิน · ต้องยืนยันกับทีมงาน':'ไม่มีช่องทางติดต่อ · ต้องยืนยันกับทีมงาน'}</span></li>`).join('')}</ol>`:'<div class="ot-sum">ไม่มี</div>'}</div>`}
+  $('reportDate').textContent='· '+fmtDate(todayStr());
+  $('report').innerHTML=`<div class="ot-sum"><b>1) Total orders today:</b> ${list.length} · In progress ${sorted.length} · Completed ${done.length}</div>`
+    +secOf('2) Orders due today',today)+secOf('3) Overdue orders',late)
+    +secOf('4) Orders with unconfirmed payment',unpaid)
+    +secOf('5) Orders awaiting production or preparation',prod)
+    +secOf('6) Orders awaiting shipment',ship)+secOf('7) Completed orders',done)
+    +`<div class="ot-sec"><h3>8) Customers to follow up first <span class="ot-pill">${follow.length}</span></h3>${follow.length?`<ol>${follow.map((o,i)=>`<li><b>${esc(o.customer||'—')}</b> · ${esc(o.no||'—')} <span class="ot-why">[${i+1}] Reason: ${esc(whyOf(o))} · Contact: ${o.phone||o.email?esc(o.phone||o.email):'Confirm with team'}</span></li>`).join('')}</ol>`:'<div class="ot-sum">None</div>'}</div>`
+    +`<div class="ot-sec"><h3>9) Ready-to-send follow-up messages <span class="ot-pill">${reportMsgs.length}</span></h3>${reportMsgs.length?reportMsgs.map((m,i)=>`<div class="ot-ask"><pre>${esc(m)}</pre><button type="button" class="ot-copy" data-copy="${i}">Copy</button></div>`).join(''):'<div class="ot-sum">None</div>'}</div>`
+    +`<div class="ot-sec"><h3>10) Issues requiring human decision <span class="ot-pill">${issues.length}</span></h3>${issues.length?`<ol>${issues.map(o=>`<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">${o.status==='issue'?'Issue status · decide the next step':!o.due?'No due date · confirm with team':!o.owner?'No owner · assign a responsible person':(!o.paid||o.paid==='unknown')?'Payment status unknown · confirm with team':'No contact details · confirm with team'}</span></li>`).join('')}</ol>`:'<div class="ot-sum">None</div>'}</div>`}
 function render(){
   const allOrders=Object.values(orders);
   const all=allOrders.filter(o=>!query||[o.no,o.customer,o.items,o.owner].join(' ').toLowerCase().includes(query.toLowerCase()))
     .sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999')));
   const g1=all.filter(o=>groupOf(o)==='urgent'),g2=all.filter(o=>groupOf(o)==='normal'),g3=all.filter(o=>groupOf(o)==='done');
   const late=all.filter(o=>riskOf(o).k==='late').length,soon=all.filter(o=>['urgent','watch'].includes(riskOf(o).k)).length;
-  $('stats').innerHTML=`<div class="stat"><div class="n">${all.length}</div><div class="l">ออเดอร์ทั้งหมด</div></div>
-    <div class="stat alert"><div class="n">${late}</div><div class="l">ล่าช้า/มีปัญหา</div></div>
-    <div class="stat"><div class="n">${soon}</div><div class="l">ควรติดตาม</div></div>`;
-  $('summary').innerHTML=`<div class="ot-group">🔴 ด่วน / เสี่ยงล่าช้า (${g1.length})</div><div class="ot-sum">เรียงตามความเร่งด่วน · ต้องติดตามวันนี้</div>${table(g1)}
-    <div class="ot-group">🔵 กำลังดำเนินการตามปกติ (${g2.length})</div>${table(g2)}
-    <div class="ot-group">🟢 เสร็จสิ้นแล้ว (${g3.length})</div>${table(g3)}`;
+  $('stats').innerHTML=`<div class="stat"><div class="n">${all.length}</div><div class="l">Total orders</div></div>
+    <div class="stat alert"><div class="n">${late}</div><div class="l">Overdue / Issues</div></div>
+    <div class="stat"><div class="n">${soon}</div><div class="l">Need follow-up</div></div>`;
+  $('summary').innerHTML=`<div class="ot-group">🔴 Urgent / At risk (${g1.length})</div><div class="ot-sum">Sorted by urgency · follow up today</div>${table(g1)}
+    <div class="ot-group">🔵 In progress (normal) (${g2.length})</div>${table(g2)}
+    <div class="ot-group">🟢 Completed (${g3.length})</div>${table(g3)}`;
   renderReport(allOrders)}
 function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
 function openCatalogSheet(){
@@ -546,16 +606,16 @@ function openCatalogSheet(){
    ['Special Hygienic Conveyor (SHC)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_SHC/Catalogs/SHC_Catalog_EN.pdf'],
    ['Series 1700 Universal Roller','https://www.interroll.com/fileadmin/products/product_data/Roller-series-1700/Series_1700_EN.pdf']];
   const CLASSES=[['Lightweight','1100, 1500, 1700 light, 3500 light','150–180 N','16–50'],['Medium-duty','1200, 1700, 3500, 3800, 3870','500–2000 N','30–80'],['Heavy-duty','1450, 3950','5000 N','60–89']];
-  const TYPES=[['Gravity','1100','Non-driven, low cost'],['Universal','1700','Driven & non-driven, มากที่สุด'],['Fixed Drive','3500','Driven conveyors'],['Friction','3800','Friction conveyor'],['Tapered','1700KXO, 3500KXO','Curves'],['Steel','1200','Extreme temperature'],['Magnetic Speed Controller','MSC 50','Gravity speed control']];
-  const PLATFORMS=[['1100','Gravity, polymer wheels'],['1200','Steel, extreme temp'],['1450','Heavy-duty'],['1700','Universal, มากที่สุด']];
+  const TYPES=[['Gravity','1100','Non-driven, low cost'],['Universal','1700','Driven & non-driven, most widely used'],['Fixed Drive','3500','Driven conveyors'],['Friction','3800','Friction conveyor'],['Tapered','1700KXO, 3500KXO','Curves'],['Steel','1200','Extreme temperature'],['Magnetic Speed Controller','MSC 50','Gravity speed control']];
+  const PLATFORMS=[['1100','Gravity, polymer wheels'],['1200','Steel, extreme temp'],['1450','Heavy-duty'],['1700','Universal, most widely used']];
   const SPEC=[['Mechanical power','32 W'],['Rated voltage','24 V DC (18–28 V)'],['Rated current','2.0 A'],['Noise','55 dB(A)'],['Protection','IP54 / IP66']];
-  const STEPS=[['Q = ρ × A × v × 3600 (kg/hr)','น้ำหนักบรรทุกต่อชั่วโมง'],['F = μ × W × g × cos(θ) + W × g × sin(θ)','แรงเสียดทานและแรงตามความลาดเอียง'],['P = (F × v) / 1000 (kW)','กำลังที่ต้องใช้ ไม่รวมประสิทธิภาพ'],['P_motor = P / η (kW)','กำลังมอเตอร์จริง η = 0.85–0.92'],['T = P × 60 / (2π × n) (N·m)','แรงบิดที่ต้องการ'],['v = π × D × n / 60 (m/s)','ความเร็วสายพานจากเส้นผ่านศูนย์กลางและรอบ'],['P_selected ≥ P_motor × SF','กำลังขั้นต่ำที่เลือก SF = 1.25–1.5']];
+  const STEPS=[['Q = ρ × A × v × 3600 (kg/hr)','Load per hour'],['F = μ × W × g × cos(θ) + W × g × sin(θ)','Friction and incline force'],['P = (F × v) / 1000 (kW)','Required power, before efficiency'],['P_motor = P / η (kW)','Actual motor power, η = 0.85–0.92'],['T = P × 60 / (2π × n) (N·m)','Required torque'],['v = π × D × n / 60 (m/s)','Belt speed from diameter and rpm'],['P_selected ≥ P_motor × SF','Minimum selected power, SF = 1.25–1.5']];
   const REFS=[['μ (belt-roller)','0.02–0.05'],['μ (belt-material)','0.3–0.6'],['η (gearbox+motor)','0.85–0.92'],['Safety Factor','1.25–1.5'],['Belt speed','0.5–4 m/s'],['Roller diameter','50–200 mm']];
-  const FIELDS=[['rho','ρ (kg/m³)',300],['area','A (m²)',0.5],['v','v (m/s)',1],['mu','μ',0.04],['w','W (kg)',50],['theta','θ (องศา)',0],['eta','η',0.9],['sf','SF',1.3],['d','D (m)',0.05],['n','n (rpm)',60]];
+  const FIELDS=[['rho','ρ (kg/m³)',300],['area','A (m²)',0.5],['v','v (m/s)',1],['mu','μ',0.04],['w','W (kg)',50],['theta','θ (degrees)',0],['eta','η',0.9],['sf','SF',1.3],['d','D (m)',0.05],['n','n (rpm)',60]];
   const cell=c=>typeof c==='string'?'<td>'+esc(c)+'</td>':'<td>'+c.h+'</td>';
   const row=r=>'<tr>'+r.map(cell).join('')+'</tr>';
   const table=(h,rows)=>`<div class="irw"><table><thead><tr>${h.map(x=>'<th>'+esc(x)+'</th>').join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
-  const pdfRows=PDFS.map(p=>[p[0],{h:`<a href="${esc(p[1])}" target="_blank" rel="noopener">เปิด PDF ↗</a>`}]);
+    const pdfRows=PDFS.map(p=>[{h:`<div class="irpdfname">${esc(p[0])}</div><div class="irpdfbtns"><button type="button" class="irpb" data-view="${esc(p[1])}">View</button><button type="button" class="irpb" data-share="${esc(p[1])}" data-name="${esc(p[0])}">Share</button><button type="button" class="irpb" data-dl="${esc(p[1])}" data-name="${esc(p[0])}">Download</button></div>`}]);
   const css=`<style>
   #sheet .irhead{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 10px;margin-bottom:6px}
   #sheet .irhead h2{flex:1;margin:0;font-size:18px;font-weight:800}
@@ -584,69 +644,74 @@ function openCatalogSheet(){
   #sheet .irc .irbtn{border:0;background:#0a7a45;color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}
   #sheet .irc .irout{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}
   #sheet .irc .irnote{font-size:12px;color:var(--muted);margin-top:8px}
+  #sheet .irc .irpdfbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  #sheet .irc .irpb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
   @media(max-width:600px){#sheet .irc .irw table{min-width:560px}}
   </style>`;
-  openSheet(css+`<div class="irhead"><h2>Catalog Roller · Interroll</h2><button class="irclose" id="irc_x" type="button">ปิด</button></div>
-  <div class="irmeta">คลังความรู้ · ข้อมูลอ้างอิงสำหรับทีมขาย/ฝ่ายปฏิบัติการ</div>
+  openSheet(css+`<div class="irhead"><h2>Catalog Roller · Interroll</h2><button class="irclose" id="irc_x" type="button">Close</button></div>
+  <div class="irmeta">Knowledge base · Reference for Sales and Operations</div>
   <div class="irc">
-  <h3>📄 ลิงก์ Catalog PDF</h3>${table(['รายการ','ลิงก์'],pdfRows)}
-  <h3>⚖️ กลุ่มผลิตภัณฑ์ (Weight Class)</h3>${table(['น้ำหนัก','Series','Max Load','เส้นผ่านศูนย์กลาง (mm)'],CLASSES)}
-  <h3>⚙️ ประเภท Roller</h3>${table(['ประเภท','Series','การใช้งาน'],TYPES)}
-  <h3>🧩 แพลตฟอร์ม (Platform)</h3>${table(['Platform','ใช้กับ'],PLATFORMS)}
+  <h3>📄 Catalog PDF Links</h3>${table(['Item'],pdfRows)}
+  <h3>⚖️ Weight Class</h3>${table(['Class','Series','Max Load','Diameter (mm)'],CLASSES)}
+  <h3>⚙️ Roller Types</h3>${table(['Type','Series','Application'],TYPES)}
+  <h3>🧩 Platforms</h3>${table(['Platform','Used with'],PLATFORMS)}
   <h3>🔋 RollerDrive EC5000 (24/48V)</h3><div class="irspec">${SPEC.map(s=>`<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
-  <h3>🧮 ขั้นตอนคำนวณมอเตอร์ Conveyor</h3><ol class="irsteps">${STEPS.map(s=>`<li><code>${esc(s[0])}</code><br><span class="irnote">${esc(s[1])}</span></li>`).join('')}</ol>
-  <div class="ircalc"><b>เครื่องคำนวณอย่างรวดเร็ว</b><div class="irgrid" style="margin-top:10px">${FIELDS.map(f=>`<div><label>${esc(f[1])}</label><input id="irc_f_${f[0]}" type="number" step="any" value="${f[2]}"></div>`).join('')}</div><button class="irbtn" id="irc_calc" type="button">คำนวณ</button><div class="irout" id="irc_out">กรอกค่าด้านบนแล้วกดคำนวณ</div><div class="irnote">ผลลัพธ์เป็นการประมาณการเบื้องต้น ต้องตรวจสอบโดยวิศวกรก่อนเลือกมอเตอร์จริง</div></div>
-  <h3>📌 ค่าอ้างอิง</h3>${table(['พารามิเตอร์','ค่า'],REFS)}<div class="irnote">ข้อมูลสรุปจากไฟล์ <code>interroll-catalog.md</code> ที่ Friday ส่งมา</div>
+  <h3>🧮 Conveyor Motor Calculation Steps</h3><ol class="irsteps">${STEPS.map(s=>`<li><code>${esc(s[0])}</code><br><span class="irnote">${esc(s[1])}</span></li>`).join('')}</ol>
+  <div class="ircalc"><b>Quick calculator</b><div class="irgrid" style="margin-top:10px">${FIELDS.map(f=>`<div><label>${esc(f[1])}</label><input id="irc_f_${f[0]}" type="number" step="any" value="${f[2]}"></div>`).join('')}</div><button class="irbtn" id="irc_calc" type="button">Calculate</button><div class="irout" id="irc_out">Enter the values above and press Calculate</div><div class="irnote">Preliminary estimate only; verify with an engineer before selecting a motor.</div></div>
+  <h3>📌 Reference Values</h3>${table(['Parameter','Value'],REFS)}<div class="irnote">Summary from <code>interroll-catalog.md</code> provided by Friday</div>
   </div>`);
   $('irc_x').onclick=closeSheet;
+  document.querySelectorAll('#sheet [data-view]').forEach(b=>b.onclick=()=>window.open(b.dataset.view,'_blank','noopener'));
+  document.querySelectorAll('#sheet [data-share]').forEach(b=>b.onclick=async()=>{const u=b.dataset.share,t=b.dataset.name||'Catalog PDF';if(navigator.share){try{await navigator.share({title:t,url:u});return}catch(_){}}try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(_){prompt('Copy link',u)}});
+  document.querySelectorAll('#sheet [data-dl]').forEach(b=>b.onclick=async()=>{const u=b.dataset.dl,n=(b.dataset.name||'catalog').replace(/[^\w\- ]+/g,'_');try{const r=await fetch(u);if(!r.ok)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=n+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(_){window.open(u,'_blank','noopener');toast('File opened — use Save as to download')}});
   $('irc_calc').onclick=()=>{
     const V=k=>Number($('irc_f_'+k).value)||0,g=9.81,rad=V('theta')*Math.PI/180;
     const Q=V('rho')*V('area')*V('v')*3600;
     const F=V('mu')*V('w')*g*Math.cos(rad)+V('w')*g*Math.sin(rad);
     const P=F*V('v')/1000,Pm=P/V('eta'),T=V('v')>0?Pm*1000*60/(2*Math.PI*(V('v')/(Math.PI*V('d'))*60)):0;
     const vCheck=Math.PI*V('d')*V('n')/60,Ps=Pm*V('sf');
-    $('irc_out').textContent=`Q = ${Q.toFixed(0)} kg/hr\nF = ${F.toFixed(1)} N\nP = ${P.toFixed(3)} kW\nP_motor = ${Pm.toFixed(3)} kW\nT = ${T.toFixed(2)} N·m\nv (จาก D,n) = ${vCheck.toFixed(2)} m/s\nP_selected ≥ ${Ps.toFixed(3)} kW`;
+    $('irc_out').textContent=`Q = ${Q.toFixed(0)} kg/hr\nF = ${F.toFixed(1)} N\nP = ${P.toFixed(3)} kW\nP_motor = ${Pm.toFixed(3)} kW\nT = ${T.toFixed(2)} N·m\nv (from D,n) = ${vCheck.toFixed(2)} m/s\nP_selected ≥ ${Ps.toFixed(3)} kW`;
   };
 }
 
 $('scrim').onclick=closeSheet;
 function openEditor(id){
   const isNew=!id,o=isNew?{no:'',customer:'',phone:'',email:'',items:'',owner:'',ordered:'',due:'',status:'new',next:'',note:''}:{...orders[id]};
-  openSheet(`<h2>${isNew?'เพิ่มออเดอร์':esc(o.no||'ออเดอร์')}</h2>
+  openSheet(`<h2>${isNew?'Add Order':esc(o.no||'Order')}</h2>
     <div class="grid">
-      <div class="f"><label>หมายเลขออเดอร์</label><input id="o_no" value="${esc(o.no)}" autocomplete="off"></div>
-      <div class="f"><label>ชื่อลูกค้า</label><input id="o_customer" value="${esc(o.customer)}"></div>
-      <div class="f"><label>เบอร์โทร</label><input id="o_phone" value="${esc(o.phone)}" inputmode="tel"></div>
-      <div class="f"><label>อีเมล</label><input id="o_email" value="${esc(o.email)}" inputmode="email"></div>
-      <div class="f full"><label>รายการสินค้า/บริการ</label><textarea id="o_items" rows="2">${esc(o.items)}</textarea></div>
-      <div class="f"><label>วันที่สั่ง</label><input id="o_ordered" type="date" value="${esc(o.ordered||'')}"></div>
-      <div class="f"><label>วันนัดส่งมอบ</label><input id="o_due" type="date" value="${esc(o.due||'')}"></div>
-      <div class="f"><label>ผู้รับผิดชอบ</label><input id="o_owner" value="${esc(o.owner)}"></div>
-      <div class="f"><label>สถานะ</label><select id="o_status">${ST.map(s=>`<option value="${s[0]}" ${o.status===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
-      <div class="f"><label>การชำระเงิน</label><select id="o_paid">${PAY.map(s=>`<option value="${s[0]}" ${(o.paid||'unknown')===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
-      <div class="f full"><label>สิ่งที่ต้องทำถัดไป</label><input id="o_next" value="${esc(o.next)}"></div>
-      <div class="f full"><label>หมายเหตุ</label><textarea id="o_note" rows="2">${esc(o.note)}</textarea></div>
+      <div class="f"><label>Order Number</label><input id="o_no" value="${esc(o.no)}" autocomplete="off"></div>
+      <div class="f"><label>Customer Name</label><input id="o_customer" value="${esc(o.customer)}"></div>
+      <div class="f"><label>Phone</label><input id="o_phone" value="${esc(o.phone)}" inputmode="tel"></div>
+      <div class="f"><label>Email</label><input id="o_email" value="${esc(o.email)}" inputmode="email"></div>
+      <div class="f full"><label>Products / Services</label><textarea id="o_items" rows="2">${esc(o.items)}</textarea></div>
+      <div class="f"><label>Order Date</label><input id="o_ordered" type="date" value="${esc(o.ordered||'')}"></div>
+      <div class="f"><label>Due Date</label><input id="o_due" type="date" value="${esc(o.due||'')}"></div>
+      <div class="f"><label>Owner</label><input id="o_owner" value="${esc(o.owner)}"></div>
+      <div class="f"><label>Status</label><select id="o_status">${ST.map(s=>`<option value="${s[0]}" ${o.status===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
+      <div class="f"><label>Payment</label><select id="o_paid">${PAY.map(s=>`<option value="${s[0]}" ${(o.paid||'unknown')===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
+      <div class="f full"><label>Next Action</label><input id="o_next" value="${esc(o.next)}"></div>
+      <div class="f full"><label>Note</label><textarea id="o_note" rows="2">${esc(o.note)}</textarea></div>
     </div>
-    <div class="actions"><button class="btn" id="o_cancel">ยกเลิก</button><button class="btn pri" id="o_save">บันทึก</button></div>
-    ${isNew?'':`<div class="actions"><button class="btn del" id="o_del">ลบออเดอร์นี้</button></div>`}`);
+    <div class="actions"><button class="btn" id="o_cancel">Cancel</button><button class="btn pri" id="o_save">Save</button></div>
+    ${isNew?'':`<div class="actions"><button class="btn del" id="o_del">Delete this order</button></div>`}`);
   $('o_cancel').onclick=closeSheet;
   $('o_save').onclick=async()=>{
     const d={...o};for(const k of ['no','customer','phone','email','items','owner','ordered','due','status','paid','next','note']){
       const el=$('o_'+k);if(el)d[k]=el.value.trim()}
-    if(!d.no){toast('กรอกหมายเลขออเดอร์ก่อน');$('o_no').focus();return}
+    if(!d.no){toast('Enter the order number first');$('o_no').focus();return}
     let id=isNew?sanitize(d.no):id;if(isNew){let n=2;while(orders[id])id=sanitize(d.no)+'_'+n++}
-    closeSheet();await writeOrder(id,d);toast(isNew?'เพิ่มออเดอร์แล้ว':'บันทึกแล้ว')};
-  if($('o_del'))$('o_del').onclick=async()=>{const name=o.no;closeSheet();await removeOrder(id);toast('ลบ '+name+' แล้ว')}}
+    closeSheet();await writeOrder(id,d);toast(isNew?'Order added':'Saved')};
+  if($('o_del'))$('o_del').onclick=async()=>{const name=o.no;closeSheet();await removeOrder(id);toast('Deleted '+name)}}
 function openSheet(html){const s=$('sheet');s.innerHTML=html;s.classList.add('on');$('scrim').classList.add('on');s.scrollTop=0}
 $('addBtn').onclick=()=>openEditor(null);
 $('q').oninput=e=>{query=e.target.value.trim();render()};
 $('list').onclick=e=>{const r=e.target.closest('[data-od]');if(r)openEditor(r.dataset.od)};
 $('report').onclick=e=>{const b=e.target.closest('[data-copy]');if(!b)return;
   const text=reportMsgs[+b.dataset.copy]||'';
-  navigator.clipboard.writeText(text).then(()=>toast('คัดลอกข้อความแล้ว')).catch(()=>toast('คัดลอกไม่สำเร็จ'))};
+  navigator.clipboard.writeText(text).then(()=>toast('Message copied')).catch(()=>toast('Copy failed'))};
 $('menuBtn').onclick=()=>{document.getElementById('nvmore')?.click()};
 
-/* ===== นำเข้าออเดอร์จากไฟล์ ===== */
+/* ===== Import orders from file ===== */
 const AH={no:['no','order no','order number','orderid','so','sono','id','หมายเลขออเดอร์','เลขที่ออเดอร์','เลขออเดอร์'],
  customer:['customer','client','customer name','ลูกค้า','ชื่อลูกค้า','name'],
  phone:['phone','tel','mobile','telephone','เบอร์โทร','โทร','เบอร์'],
@@ -693,38 +758,38 @@ function parseRows(rows){
     next:String(get(r,'next')??'').trim(),note:String(get(r,'note')??'').trim()}))
     .filter(r=>r.no||r.customer||r.items)}
 function openImport(rows){
-  if(!rows.length){toast('ไม่พบแถวข้อมูลในไฟล์');return}
-  openSheet(`<h2>ตรวจข้อมูลก่อนนำเข้า (${rows.length})</h2><div class="meta">ทำเครื่องหมายแถวที่ต้องการ และแก้ช่องได้ก่อนบันทึก</div>
-    <div class="formg">${rows.map((r,i)=>`<div class="ex" data-ex="${i}"><div class="ex-h"><input type="checkbox" checked data-ix="${i}"><b>${esc(r.no||'แถว '+(i+1))}</b><span class="hint">${esc(r.customer||'')}</span></div><div class="grid">
+  if(!rows.length){toast('No data rows found in the file');return}
+  openSheet(`<h2>Review before import (${rows.length})</h2><div class="meta">Select the rows to import and edit any field before saving</div>
+    <div class="formg">${rows.map((r,i)=>`<div class="ex" data-ex="${i}"><div class="ex-h"><input type="checkbox" checked data-ix="${i}"><b>${esc(r.no||'Row '+(i+1))}</b><span class="hint">${esc(r.customer||'')}</span></div><div class="grid">
     ${['no','customer','phone','email','items','owner','ordered','due','status','paid','next','note'].map(k=>{
       const v=r[k];
-      if(k==='status')return `<div class="f"><label>สถานะ</label><select data-k="${k}">${ST.map(s=>`<option value="${s[0]}" ${v===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>`;
-      if(k==='paid')return `<div class="f"><label>การชำระเงิน</label><select data-k="${k}">${PAY.map(s=>`<option value="${s[0]}" ${v===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>`;
-      if(k==='ordered'||k==='due')return `<div class="f"><label>${k==='ordered'?'วันที่สั่ง':'วันนัดส่งมอบ'}</label><input data-k="${k}" type="date" value="${esc(v||'')}"></div>`;
-      const L={no:'เลขออเดอร์',customer:'ลูกค้า',phone:'เบอร์โทร',email:'อีเมล',owner:'ผู้รับผิดชอบ',items:'รายการ',next:'สิ่งที่ต้องทำถัดไป',note:'หมายเหตุ'}[k];
+      if(k==='status')return `<div class="f"><label>Status</label><select data-k="${k}">${ST.map(s=>`<option value="${s[0]}" ${v===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>`;
+      if(k==='paid')return `<div class="f"><label>Payment</label><select data-k="${k}">${PAY.map(s=>`<option value="${s[0]}" ${v===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>`;
+      if(k==='ordered'||k==='due')return `<div class="f"><label>${k==='ordered'?'Order Date':'Due Date'}</label><input data-k="${k}" type="date" value="${esc(v||'')}"></div>`;
+      const L={no:'Order No.',customer:'Customer',phone:'Phone',email:'Email',owner:'Owner',items:'Items',next:'Next Action',note:'Note'}[k];
       return `<div class="f${['items','next','note'].includes(k)?' full':''}"><label>${L}</label><input data-k="${k}" value="${esc(v||'')}"></div>`}).join('')}
     </div></div>`).join('')}</div>
-    <div class="actions"><button class="btn" id="imCancel">ยกเลิก</button><button class="btn pri" id="imSave">นำเข้า</button></div>`);
+    <div class="actions"><button class="btn" id="imCancel">Cancel</button><button class="btn pri" id="imSave">Import</button></div>`);
   $('imCancel').onclick=closeSheet;
   $('imSave').onclick=async()=>{
     const picks=[];
     document.querySelectorAll('[data-ex]').forEach(el=>{if(!el.querySelector('[data-ix]').checked)return;
       const r={};el.querySelectorAll('[data-k]').forEach(i=>r[i.dataset.k]=i.value.trim());picks.push(r)});
-    if(!picks.length){toast('ยังไม่ได้เลือกแถว');return}
+    if(!picks.length){toast('No rows selected');return}
     closeSheet();let added=0,updated=0;
     for(const r of picks){if(!r.no){added++;continue}
       const id=sanitize(r.no),ex=orders[id];
       if(ex){await writeOrder(id,{...ex,...r});updated++}else{await writeOrder(id,r);added++}}
-    toast(`นำเข้าแล้ว: ใหม่ ${added} · อัปเดต ${updated}`)}}
+    toast(`Imported: ${added} new · ${updated} updated`)}}
 async function handleFile(file){
   if(!file)return;
-  if(!window.XLSX){toast('ตัวอ่านไฟล์ยังโหลดไม่เสร็จ ลองอีกครั้ง');return}
+  if(!window.XLSX){toast('File reader is still loading. Please try again.');return}
   try{const buf=await file.arrayBuffer();
     const wb=/\.csv$/i.test(file.name)?XLSX.read(new TextDecoder('utf-8').decode(buf),{type:'string'}):XLSX.read(buf,{type:'array',cellDates:true});
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null});
     const parsed=parseRows(rows);
-    if(!parsed.length){toast('ไม่พบหัวคอลัมน์ที่รู้จัก (เช่น หมายเลขออเดอร์ / ลูกค้า / กำหนดส่ง)');return}
-    openImport(parsed)}catch(e){toast('อ่านไฟล์ไม่สำเร็จ')}}
+    if(!parsed.length){toast('No recognised column headers found (e.g. Order No. / Customer / Due Date)');return}
+    openImport(parsed)}catch(e){toast('Could not read the file')}}
 $('pickFile').onclick=()=>$('ordFile').click();
 $('ordFile').onchange=e=>{const f=e.target.files[0];e.target.value='';handleFile(f)};
 let dragDepth=0;const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
@@ -735,7 +800,7 @@ document.addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();d
 init();
 
 /* ===== auto-update ===== */
-const SK_BUILD='2026-11-29.60';
+const SK_BUILD='2026-11-29.61';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'ordertrack.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
