@@ -1853,9 +1853,7 @@ function renderSale(){const M=$('main');
     return `<div class="kpcard" data-kp="${k}"><div class="h"><div><b>KPI ${k} · ${d.name}</b><small>เป้าหมาย ≤ ${d.target} ครั้ง/เดือน</small></div><div><div class="kpbig ${avg==null?'':avg<=d.target?'ok':'ng'}">${avg==null?'<span class="kpna">ยังไม่มีผล</span>':avg.toFixed(1)}</div><div class="kpsub">${avg==null?'':`<span class="st ${avg<=d.target?'ok':'ng'}">${avg<=d.target?'ผ่านเป้า':'เกินเป้า'}</span>`}เฉลี่ยครั้ง/เดือน · รวม ${sum}</div></div></div>
     <div class="kpchart">${slSvg(v,d.target,...slDim())}</div><div class="kpm">${v.map((x,i)=>`<button data-sm="${k}:${i}" class="${x==null?'':x<=d.target?'ok':'ng'} ${kpYm(SL_Y,i)===cur?'cur':''}"><small>${KP_MON[i]}</small><b${x==null?' class="na"':''}>${x==null?'–':x}</b></button>`).join('')}</div></div>`};
   M.innerHTML=`${isIT?`<button class="mtcta" id="sl_now">${ico('chart','#ff9f0a')}<span><b>บันทึกผล KPI เดือน${TH_FULL[+cur.slice(5)-1]}</b><small>กรอกจำนวนครั้งที่ผิดพลาดของทั้ง 2 KPI</small></span>${CHEV}</button>`:''}
-  ${card(1)}${card(2)}<div class="toolbar" style="margin-top:16px"><span class="cnt">FM-QMS-01-03 · Sale Center</span><span class="tl"><button class="sortsel" id="sl_rep">รายงาน</button>${isIT?'<button class="sortsel" id="sl_imp">นำเข้า Excel</button>':''}</span></div>
-  ${Object.keys(SD_LIBS).some(sdAvailable)?`<section class="sd-section"><h2>${SD_TITLE}</h2><div class="sd-cards" id="sd_cards"></div></section>`:''}`;
-  if($('sd_cards'))sdMountCards();
+  ${card(1)}${card(2)}<div class="toolbar" style="margin-top:16px"><span class="cnt">FM-QMS-01-03 · Sale Center</span><span class="tl"><button class="sortsel" id="sl_rep">รายงาน</button>${isIT?'<button class="sortsel" id="sl_imp">นำเข้า Excel</button>':''}</span></div>`;
   if($('sl_now'))$('sl_now').onclick=()=>saleMonth(cur);
   $('sl_rep').onclick=()=>saleReport();if($('sl_imp'))$('sl_imp').onclick=()=>saleImport();
   M.querySelectorAll('[data-sm]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[k,i]=b.dataset.sm.split(':');saleMonth(kpYm(SL_Y,+i),+k)});
@@ -2620,7 +2618,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.35';
+const SK_BUILD='2026-11-29.36';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
