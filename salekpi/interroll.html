@@ -131,7 +131,7 @@ $('calcBtn').onclick=()=>{
   const P=F*V('v')/1000,Pm=P/V('eta'),T=V('v')>0?Pm*1000*60/(2*Math.PI*(V('v')/(Math.PI*V('d'))*60)):0;
   const vCheck=Math.PI*V('d')*V('n')/60,Ps=Pm*V('sf');
   $('calcOut').textContent=`Q = ${Q.toFixed(0)} kg/hr\nF = ${F.toFixed(1)} N\nP = ${P.toFixed(3)} kW\nP_motor = ${Pm.toFixed(3)} kW\nT = ${T.toFixed(2)} N·m\nv (จาก D,n) = ${vCheck.toFixed(2)} m/s\nP_selected ≥ ${Ps.toFixed(3)} kW`};
-const SK_BUILD='2026-11-29.66';
+const SK_BUILD='2026-11-29.67';
 </script>
 </body>
 </html>

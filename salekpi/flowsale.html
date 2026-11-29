@@ -35,8 +35,33 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;opacity:0;transition:.2s;z-index:50;font-weight:700}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:640px){.node{width:190px}.canvas{width:4000px}}
+
+.learnbar{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.learnbar.on{display:flex}
+.learnbar select,.learnbar .btn{min-width:0}
+.learnbar .prog{flex:1 1 180px;min-width:120px;height:8px;border-radius:999px;background:var(--fill,rgba(118,118,128,.16));overflow:hidden}
+.learnbar .prog i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .2s}
+.learncard{display:none;margin:10px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px}
+.learncard.on{display:block}
+.learncard .lc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.learncard .lc-step{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.06em}
+.learncard .lc-role{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--acc-soft,rgba(0,113,227,.1));color:var(--acc)}
+.learncard h2{font-size:20px;margin:0;flex:1;min-width:200px;line-height:1.3}
+.learncard .lc-doc{font-size:13px;color:var(--muted);margin-bottom:8px}
+.learncard .lc-desc{font-size:15px;line-height:1.7;margin:0 0 12px}
+.learncard .lc-next{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.learncard .lc-next b{color:var(--ink)}
+.learncard .lc-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.node.focus{outline:3px solid var(--acc);outline-offset:3px;box-shadow:0 6px 24px rgba(0,113,227,.28)}
+@media print{
+ body{background:#fff!important}header,.learnbar,.panel,.wrap,.toast{display:none!important}
+ #printout{display:block!important;font-family:-apple-system,sans-serif;color:#111}
+ #printout h1{font-size:22px}#printout table{border-collapse:collapse;width:100%;font-size:11px}
+ #printout th,#printout td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}
+ #printout th{background:#f2f2f7}#printout thead{display:table-header-group}
+}
 </style>
-<link rel="stylesheet" href="./apple.css?v=2026-11-29.62">
+<link rel="stylesheet" href="./apple.css?v=2026-11-29.67">
 </head>
 <body>
 <header>
@@ -48,13 +73,19 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
     <button class="btn" id="exportBtn">ส่งออก JSON</button>
     <button class="btn" id="importBtn">นำเข้า JSON</button>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button class="btn" id="learnBtn">เริ่มเรียน</button><button class="btn" id="printBtn">พิมพ์ใบสรุป</button><button class="btn" id="centralBtn">โหลดข้อมูลกลาง</button>
   </div>
   <div class="hint">สำหรับพนักงานใหม่: อ่านตามลูกศรจากซ้ายไปขวา / บนลงล่าง · กดที่กล่องเพื่อดูรายละเอียขั้นตอนและเอกสารอ้างอิง · ถ้าต้องการแก้ไข ให้กด “โหมดแก้ไข” แล้วลากกล่องหรือแก้ข้อความด้านล่าง</div>
 </header>
 <main>
   <div class="bar"><span id="stat"></span></div>
+  <div class="learnbar" id="learnbar"><label for="scenario">เส้นทางเรียนรู้</label><select id="scenario"></select>
+    <button class="btn" id="prevBtn">← ย้อนกลับ</button><button class="btn" id="nextBtn">ขั้นตอนถัดไป →</button>
+    <span id="lp"></span><div class="prog"><i id="lbar"></i></div><button class="btn" id="endLearn">จบการเรียน</button></div>
+  <div class="learncard" id="learncard"></div>
   <div class="wrap" id="wrap"><div class="canvas" id="canvas"><svg class="lines" id="lines"></svg></div></div>
   <div class="panel" id="panel"></div>
+  <div id="printout" hidden></div>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -153,7 +184,7 @@ function render(){
     if(e.label)L.insertAdjacentHTML('beforeend',`<text class="edge-label" x="${mx}" y="${(y1+y2)/2-6}" text-anchor="middle">${esc(e.label)}</text>`)}
   C.querySelectorAll('.node').forEach(el=>el.remove());
   for(const n of nodes){
-    const d=document.createElement('div');d.className='node '+n.type+(sel===n.id?' sel':'');d.dataset.id=n.id;d.style.left=n.x+'px';d.style.top=n.y+'px';
+    const d=document.createElement('div');d.className='node '+n.type+(sel===n.id?' sel':'')+((learn&&sel===n.id)?' focus':'');d.dataset.id=n.id;d.style.left=n.x+'px';d.style.top=n.y+'px';
     d.innerHTML='<b>'+esc(n.label)+'</b>'+(n.code?'<small>'+esc(n.code)+'</small>':'');
     C.appendChild(d)}
   $('stat').textContent=nodes.length+' ขั้นตอน · '+edges.length+' ความสัมพันธ์ · '+(mode==='edit'?'กำลังแก้ไข':'โหมดดู');
@@ -174,7 +205,7 @@ function renderPanel(){
     $('p_save').onclick=()=>{n.label=$('p_label').value.trim()||n.label;n.code=$('p_code').value.trim();n.desc=$('p_desc').value.trim();n.type=$('p_type').value;save();render()};
     $('p_link').onclick=()=>{linking=linking?null:sel;toast(linking?'เลือกกล่องปลายทาง':'ยกเลิกแล้ว')};
     $('p_del').onclick=()=>{nodes=nodes.filter(x=>x.id!==sel);edges=edges.filter(e=>e.from!==sel&&e.to!==sel);sel=null;save();render()}}}
-function setMode(m){mode=m;document.body.classList.toggle('editing',m==='edit');$('editBtn').classList.toggle('on',m==='edit');$('viewBtn').classList.toggle('on',m==='view');render()}
+function setMode(m){mode=m;document.body.classList.toggle('editing',m==='edit');$('editBtn').classList.toggle('on',m==='edit');$('viewBtn').classList.toggle('on',m==='view');if(m==='edit'&&learn)exitLearn();render()}
 $('viewBtn').onclick=()=>setMode('view');$('editBtn').onclick=()=>setMode('edit');
 $('zoomIn').onclick=()=>{scale=Math.min(2,scale+.15);render()};$('zoomOut').onclick=()=>{scale=Math.max(.3,scale-.15);render()};
 $('resetBtn').onclick=()=>{if(mode==='edit'&&!confirm('รีเซ็ตแผนภาพกลับเป็นของเดิม?'))return;resetData();sel=null;render();toast('รีเซ็ตแล้ว')};
@@ -198,8 +229,61 @@ $('canvas').addEventListener('pointermove',e=>{
   const el=$('canvas').querySelector('[data-id="'+drag.id+'"]');if(el){el.style.left=n.x+'px';el.style.top=n.y+'px'}
   const L=$('lines');L.innerHTML=L.innerHTML});
 $('canvas').addEventListener('pointerup',()=>{if(drag){save();drag=null;render()}});
+
+/* ===== โหมดเรียนรู้สำหรับพนักงานใหม่ ===== */
+const SCENARIOS=[
+ {id:'new',name:'1) ลูกค้าใหม่ → ส่งใบเสนอราคา',ids:['start','new1','chk1','asst1','rfq','sccheck','eng','price1','quot','dec1','sendqt','review','po']},
+ {id:'old',name:'2) ลูกค้าเก่า → ตรวจสอบร่วม',ids:['start','old1','chk2','asst1','rfq','sccheck','eng','price1','quot','dec1','sendqt','review','po']},
+ {id:'so',name:'3) ออก SO → จนกว่าจะส่งมอบ',ids:['line','new2','reg','stock','price2','qt','asst2','sendqt2','po','so','scappr','prod','sowh','final']},
+ {id:'fail',name:'4) ตรวจสอบไม่ผ่าน / ยกเลิก',ids:['start','new1','chk1','asst1','cancel']},
+ {id:'fix',name:'5) ลูกค้าขอแก้ QT',ids:['sendqt','review','fix','dec2','sendqt','custappr']}
+];
+const ROLE={start:'Sale',new1:'Sale',old1:'Sale',chk1:'Sale',chk2:'Sale + Engineer',asst1:'Asst. Sale Manager',cancel:'Sale',rfq:'Sale',sccheck:'Sale center',eng:'Engineer',price1:'Sale center',quot:'Sale',crm:'Sale',visit:'Sale',invite:'Sale',dec1:'Sale center',sendqt:'Sale',review:'ลูกค้า',fix:'Sale',dec2:'Sale center',custappr:'Sale center',po:'Sale',line:'Sale',new2:'Sale',reg:'Sale',stock:'คลัง',price2:'Sale',reqprice:'จัดซื้อ',pricerev:'Sale',qt:'Sale',asst2:'Asst. Sale Manager',sendqt2:'Sale',so:'Sale',scappr:'Sale center',prod:'ฝ่ายผลิต',sample:'Sale',pr:'Sale',whin:'คลัง',coord:'Sale',sowh:'คลัง',final:'Sale + QC'};
+let learn=null,learnStep=0;
+const learnKey='flowsale-learned';
+function learned(){try{return new Set(JSON.parse(localStorage.getItem(learnKey)||'[]'))}catch(_){return new Set()}}
+function markLearned(id){const s=learned();s.add(id);try{localStorage.setItem(learnKey,JSON.stringify([...s]))}catch(_){}}
+function scenario(){return SCENARIOS.find(x=>x.id===$('scenario').value)||SCENARIOS[0]}
+function exitLearn(){learn=null;$('learnbar').classList.remove('on');$('learncard').classList.remove('on');$('learnBtn').classList.remove('on');render()}
+function focusNode(id){const el=$('canvas').querySelector('[data-id="'+id+'"]');if(!el)return;const w=$('wrap');w.scrollLeft=Math.max(0,el.offsetLeft*scale-w.clientWidth/2);w.scrollTop=Math.max(0,el.offsetTop*scale-w.clientHeight/2)}
+function renderLearn(){
+  if(!learn)return;
+  const ids=scenario().ids;learnStep=Math.max(0,Math.min(learnStep,ids.length-1));
+  const id=ids[learnStep],n=node(id);
+  $('lp').textContent=(learnStep+1)+' / '+ids.length+' · จำแล้ว '+learned().size+' ขั้นตอน';
+  $('lbar').style.width=Math.round((learnStep+1)/ids.length*100)+'%';
+  if(!n){$('learncard').innerHTML='<div class="hint">ไม่พบขั้นตอนนี้ในแผนภาพ — กด “รีเซ็ตของเดิม” หรือนำเข้า JSON ใหม่</div>';return}
+  const nx=edges.filter(e=>e.from===id).map(e=>({n:node(e.to),l:e.label})).filter(x=>x.n);
+  const first=nx[0];
+  $('learncard').innerHTML='<div class="lc-top"><span class="lc-step">ขั้นที่ '+(learnStep+1)+' / '+ids.length+'</span><span class="lc-role">'+(ROLE[id]||'Sale')+'</span><h2>'+esc(n.label)+'</h2></div>'+
+   (n.code?'<div class="lc-doc">📄 เอกสาร/รหัสอ้างอิง: <b>'+esc(n.code)+'</b></div>':'')+
+   '<p class="lc-desc">'+esc(n.desc||'—')+'</p>'+
+   '<div class="lc-next">'+(first?'<b>ส่งต่อไป:</b> '+esc(first.n.label)+(first.l?' ('+esc(first.l)+')':'')+(nx.length>1?' · มีทางเลือกอีก '+(nx.length-1)+' ทาง':'')+'<br>':'<b>จบเส้นทางนี้</b><br>')+
+   '<span>อ่านจากกล่องที่ไฮไลต์ในแผนภาพด้านล่าง — กดขั้นตอนถัดไปเพื่อเดินต่อ</span></div>'+
+   '<div class="lc-acts"><button class="btn" id="learnDone">✓ เข้าใจขั้นนี้แล้ว</button><button class="btn" id="learnSkip">ข้ามขั้นนี้</button></div>';
+  $('learnDone').onclick=()=>{markLearned(id);if(learnStep<ids.length-1){learnStep++;renderLearn();render()}else{toast('จบเส้นทางแล้ว ✓');exitLearn()}};
+  $('learnSkip').onclick=()=>{if(learnStep<ids.length-1){learnStep++;renderLearn();render()}};
+  sel=id;render();focusNode(id)
+}
+function startLearn(){
+  if(mode==='edit')setMode('view');
+  learn=true;learnStep=0;$('learnbar').classList.add('on');$('learncard').classList.add('on');$('learnBtn').classList.add('on');
+  renderLearn()
+}
+$('scenario').innerHTML=SCENARIOS.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
+$('scenario').onchange=()=>{learnStep=0;renderLearn()};
+$('learnBtn').onclick=()=>learn?exitLearn():startLearn();
+$('endLearn').onclick=exitLearn;
+$('nextBtn').onclick=()=>{if(!learn)startLearn();else if(learnStep<scenario().ids.length-1){learnStep++;renderLearn()}};
+$('prevBtn').onclick=()=>{if(learnStep>0){learnStep--;renderLearn()}};
+document.addEventListener('keydown',e=>{if(!learn)return;if(e.key==='ArrowRight'){e.preventDefault();$('nextBtn').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('prevBtn').click()}});
+$('centralBtn').onclick=async()=>{try{const r=await fetch('./flow-sale.json?t='+Date.now());if(!r.ok)throw 0;const o=await r.json();if(!o.nodes||!o.edges)throw 0;nodes=o.nodes;edges=o.edges;sel=null;save();if(learn)renderLearn();else render();toast('โหลดข้อมูลกลางแล้ว')}catch(_){toast('โหลดข้อมูลกลางไม่สำเร็จ')}};
+$('printBtn').onclick=()=>{const sc=scenario(),rows=sc.ids.map(id=>node(id)).filter(Boolean).map((n,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(n.label)+'</b></td><td>'+(ROLE[n.id]||'Sale')+'</td><td>'+esc(n.code||'—')+'</td><td>'+esc((n.desc||'').slice(0,170))+'</td></tr>').join('');
+  const w=window.open('','_blank');if(!w){toast('เบราว์เซอร์บล็อกหน้าต่างใหม่');return}
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>ใบสรุป Flow Sale</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:-apple-system,sans-serif;color:#111}h1{font-size:20px;margin:0 0 4px}p{font-size:12px;color:#555;margin:0 0 10px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f2f2f7}</style></head><body><h1>ใบสรุป Flow Sale · '+esc(sc.name)+'</h1><p>ขั้นตอน '+sc.ids.length+' · พิมพ์จากข้อมูลแผนภาพเดียวกัน · ใช้คู่กับหน้า Flow Sale</p><table><thead><tr><th>#</th><th>ขั้นตอน</th><th>ผู้ทำ</th><th>เอกสาร</th><th>สิ่งที่ต้องระวัง</th></tr></thead><tbody>'+rows+'</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');w.document.close()};
+
 load();setMode('view');
-const SK_BUILD='2026-11-29.66';
+const SK_BUILD='2026-11-29.67';
 </script>
 </body>
 </html>

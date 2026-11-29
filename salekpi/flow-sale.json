@@ -1,0 +1,674 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "x": 40,
+      "y": 40,
+      "label": "Sale รับความต้องการลูกค้า",
+      "code": "",
+      "type": "start",
+      "desc": "จุดเริ่มต้นของกระบวนการ Sale ทั้งหมด รับความต้องการจากลูกค้าทั้งลูกค้าใหม่และลูกค้าเก่า"
+    },
+    {
+      "id": "dcs",
+      "x": 40,
+      "y": 170,
+      "label": "ลำเลียง CRR & CRC (โปรแกรม DCS)",
+      "code": "",
+      "type": "note",
+      "desc": "แนวทางสำหรับงาน CRR/CRC ที่เป็นโปรแกรม DCS"
+    },
+    {
+      "id": "new1",
+      "x": 320,
+      "y": 150,
+      "label": "ลูกค้าใหม่",
+      "code": "",
+      "type": "process",
+      "desc": "ลูกค้าที่ jeszcze ไม่มีประวัติในระบบ ต้องตรวจสอบและขึ้นทะเบียน"
+    },
+    {
+      "id": "old1",
+      "x": 320,
+      "y": 260,
+      "label": "ลูกค้าเก่า",
+      "code": "",
+      "type": "process",
+      "desc": "ลูกค้าที่มีประวัติการซื้อขายอยู่แล้ว"
+    },
+    {
+      "id": "chk1",
+      "x": 580,
+      "y": 150,
+      "label": "Sale ตรวจสอบ",
+      "code": "WI/WF-SAL-01-XX",
+      "type": "process",
+      "desc": "Sale ตรวจสอบความต้องการของลูกค้าใหม่ ตามวิธีการทำงาน WI/WF-SAL-01-XX"
+    },
+    {
+      "id": "chk2",
+      "x": 580,
+      "y": 270,
+      "label": "Sale & Engineer ร่วมกันตรวจสอบ",
+      "code": "WI/WF-SAL-01-XX",
+      "type": "process",
+      "desc": "สำหรับลูกค้าเก่า Sale และ Engineer ตรวจสอบร่วมกัน"
+    },
+    {
+      "id": "asst1",
+      "x": 40,
+      "y": 300,
+      "label": "Assistance Sale Manager ตรวจสอบ?",
+      "code": "",
+      "type": "decision",
+      "desc": "ถ้าไม่ผ่าน → ยกเลิกการซื้อขาย ถ้าผ่าน → ส่ง RFQ ให้ Sale center"
+    },
+    {
+      "id": "cancel",
+      "x": 40,
+      "y": 450,
+      "label": "ยกเลิกการซื้อขาย",
+      "code": "",
+      "type": "end",
+      "desc": "จบกระบวนการกรณีตรวจสอบไม่ผ่าน"
+    },
+    {
+      "id": "rfq",
+      "x": 840,
+      "y": 210,
+      "label": "ส่ง RFQ และเอกสารค้าให้ Sale center",
+      "code": "",
+      "type": "process",
+      "desc": "รวมความต้องการและเอกสารที่เกี่ยวข้องส่งให้ Sale center"
+    },
+    {
+      "id": "sccheck",
+      "x": 1100,
+      "y": 210,
+      "label": "Sale center ตรวจสอบและอนุมัติ",
+      "code": "WI/WF-SAL-01-XX",
+      "type": "process",
+      "desc": "Sale center ตรวจสอบความถูกต้องและอนุมัติก่อนส่งให้ Engineer"
+    },
+    {
+      "id": "eng",
+      "x": 1360,
+      "y": 210,
+      "label": "ส่งให้ Engineer",
+      "code": "QP-ENG-XX",
+      "type": "process",
+      "desc": "Engineer รับข้อมูลเพื่อพิจารณาด้านเทคนิค"
+    },
+    {
+      "id": "engnote",
+      "x": 1360,
+      "y": 330,
+      "label": "แบบฟอร์มการรับคืนทรัพย์สินของลูกค้า",
+      "code": "FR-SA-QP11-09-Rev.01",
+      "type": "note",
+      "desc": "เอกสารอ้างอิงที่เกี่ยวข้องกับการรับคืนทรัพย์สิน"
+    },
+    {
+      "id": "price1",
+      "x": 1620,
+      "y": 210,
+      "label": "Sale center รับข้อมูลจาก Engineer และกำหนดราคาขาย",
+      "code": "",
+      "type": "process",
+      "desc": "นำผลพิจารณาของ Engineer มากำหนดราคาขาย"
+    },
+    {
+      "id": "quot",
+      "x": 1880,
+      "y": 210,
+      "label": "Sale ทำใบเสนอราคา ส่งให้ Sale center",
+      "code": "FR-SA-QP11-02-Rev.01",
+      "type": "process",
+      "desc": "จัดทำใบเสนอราคา Quotation ตามแบบฟอร์มที่กำหนด"
+    },
+    {
+      "id": "crm",
+      "x": 1880,
+      "y": 350,
+      "label": "ขึ้นทะเบียนลูกค้าใน CRM",
+      "code": "",
+      "type": "process",
+      "desc": "บันทึกข้อมูลลูกค้าลง CRM หลังออกใบเสนอราคา"
+    },
+    {
+      "id": "visit",
+      "x": 1880,
+      "y": 450,
+      "label": "แบบฟอร์มขออนุมัติเข้าเยี่ยมชมโรงงาน",
+      "code": "FR-SA-QP11-21-REV.02",
+      "type": "note",
+      "desc": "ใช้เมื่อลูกค้าต้องการเข้าเยี่ยมชมโรงงาน"
+    },
+    {
+      "id": "invite",
+      "x": 1880,
+      "y": 540,
+      "label": "หนังสือเชิญเยี่ยมชมโรงงาน",
+      "code": "FR-SA-QP11-19-REV.01",
+      "type": "note",
+      "desc": "หนังสือเชิญที่ออกให้ลูกค้า"
+    },
+    {
+      "id": "dec1",
+      "x": 2140,
+      "y": 210,
+      "label": "ตรวจสอบและอนุมัติ",
+      "code": "",
+      "type": "decision",
+      "desc": "Sale center ตรวจสอบใบเสนอราคาก่อนส่งให้ลูกค้า"
+    },
+    {
+      "id": "sendqt",
+      "x": 2400,
+      "y": 210,
+      "label": "Sale ส่ง QT ให้ลูกค้า",
+      "code": "",
+      "type": "process",
+      "desc": "ส่งใบเสนอราคาให้ลูกค้าพิจารณา"
+    },
+    {
+      "id": "review",
+      "x": 2660,
+      "y": 210,
+      "label": "ลูกค้าทบทวน",
+      "code": "",
+      "type": "process",
+      "desc": "ลูกค้าพิจารณาราคาและเงื่อนไขใน QT"
+    },
+    {
+      "id": "fix",
+      "x": 2400,
+      "y": 370,
+      "label": "Sale แจ้ง และส่งให้ Sale center",
+      "code": "",
+      "type": "process",
+      "desc": "กรณีลูกค้าต้องการแก้ไข ให้แจ้งและส่งกลับ Sale center"
+    },
+    {
+      "id": "dec2",
+      "x": 2660,
+      "y": 370,
+      "label": "ตรวจสอบและอนุมัติ",
+      "code": "",
+      "type": "decision",
+      "desc": "ตรวจสอบการแก้ไขก่อนดำเนินการต่อ"
+    },
+    {
+      "id": "custappr",
+      "x": 2660,
+      "y": 500,
+      "label": "แบบฟอร์มอนุมัติและประเมินความพึงพอใจของลูกค้า",
+      "code": "FR-SA-QP11-10-Rev.01",
+      "type": "note",
+      "desc": "เอกสารอนุมัติและประเมินความพึงพอใจ"
+    },
+    {
+      "id": "po",
+      "x": 2920,
+      "y": 210,
+      "label": "รับ PO/QT ที่ลูกค้าลงนาม",
+      "code": "",
+      "type": "process",
+      "desc": "ได้รับคำสั่งซื้อที่ลูกค้าเซ็นรับรองแล้ว"
+    },
+    {
+      "id": "ccr",
+      "x": 2920,
+      "y": 80,
+      "label": "การเปลี่ยนแปลง CCR",
+      "code": "",
+      "type": "note",
+      "desc": "ต้องแจ้งการเปลี่ยนแปลง CCR เมื่อมีเงื่อนไขเปลี่ยน"
+    },
+    {
+      "id": "line",
+      "x": 320,
+      "y": 680,
+      "label": "สายงาน (Sale)",
+      "code": "",
+      "type": "note",
+      "desc": "แนวทางการดำเนินงานสาย Sale สำหรับลูกค้าใหม่/เก่า"
+    },
+    {
+      "id": "new2",
+      "x": 580,
+      "y": 680,
+      "label": "ลูกค้าใหม่ / ลูกค้าเก่า",
+      "code": "",
+      "type": "process",
+      "desc": "แยกวิธีปฏิบัติตามประเภทลูกค้า"
+    },
+    {
+      "id": "reg",
+      "x": 580,
+      "y": 790,
+      "label": "ขึ้นทะเบียนลูกค้า",
+      "code": "",
+      "type": "process",
+      "desc": "ลงทะเบียนลูกค้าก่อนตรวจสอบ Stock"
+    },
+    {
+      "id": "stock",
+      "x": 840,
+      "y": 680,
+      "label": "ตรวจสอบ Stock",
+      "code": "",
+      "type": "decision",
+      "desc": "มีสินค้าในสต็อกหรือไม่"
+    },
+    {
+      "id": "price2",
+      "x": 1100,
+      "y": 680,
+      "label": "Sale ประเมินราคา (Price list app.)",
+      "code": "",
+      "type": "process",
+      "desc": "ประเมินราคาจาก Price list application กรณีมีสต็อก"
+    },
+    {
+      "id": "reqprice",
+      "x": 840,
+      "y": 840,
+      "label": "ส่งรายละเอียดขอซื้อราคา (ในประเทศ/ต่างประเทศ)",
+      "code": "",
+      "type": "process",
+      "desc": "กรณีไม่มีสต็อก (trading) ให้ขอราคาจากซัพพลายเออร์"
+    },
+    {
+      "id": "pricerev",
+      "x": 1100,
+      "y": 840,
+      "label": "Sale รายละเอียดราคา และพิจารณา",
+      "code": "WI/WF-SAL-01-XX",
+      "type": "process",
+      "desc": "พิจารณาราคาที่ได้รับตามวิธีการทำงาน"
+    },
+    {
+      "id": "rednote",
+      "x": 1360,
+      "y": 860,
+      "label": "กำหนดเงื่อนไขข้อมูลราคา น้อยกว่า / มากกว่า …? จะทำยังไง (คอขวด?)",
+      "code": "",
+      "type": "note",
+      "desc": "ประเด็นที่ต้องตัดสินใจ: เงื่อนไขราคาต่ำสุด/สูงสุด และแนวทางแก้ไข"
+    },
+    {
+      "id": "qt",
+      "x": 1360,
+      "y": 680,
+      "label": "จัดทำ QT",
+      "code": "",
+      "type": "process",
+      "desc": "จัดทำใบเสนอราคาหลังได้ราคาที่เหมาะสม"
+    },
+    {
+      "id": "asst2",
+      "x": 1620,
+      "y": 680,
+      "label": "Assistance Sale Manager อนุมัติ",
+      "code": "",
+      "type": "decision",
+      "desc": "ต้องได้รับการอนุมัติก่อนส่ง QT ให้ลูกค้า"
+    },
+    {
+      "id": "sendqt2",
+      "x": 1880,
+      "y": 680,
+      "label": "Sale ส่ง QT ให้ลูกค้า",
+      "code": "",
+      "type": "process",
+      "desc": "ส่งใบเสนอราคาและรอการยืนยันจากลูกค้า"
+    },
+    {
+      "id": "so",
+      "x": 3180,
+      "y": 210,
+      "label": "Sale ออกใบสั่งขาย (SO) ใน CRM",
+      "code": "",
+      "type": "process",
+      "desc": "ออก Sales Order ในระบบ CRM หลังรับ PO"
+    },
+    {
+      "id": "scappr",
+      "x": 3440,
+      "y": 210,
+      "label": "Sale center พิจารณาอนุมัติ",
+      "code": "",
+      "type": "decision",
+      "desc": "Sale center ตรวจสอบและอนุมัติ SO"
+    },
+    {
+      "id": "prod",
+      "x": 3700,
+      "y": 210,
+      "label": "ส่งให้ ฝ่ายผลิต",
+      "code": "QP-PDL/PDR-XX",
+      "type": "process",
+      "desc": "ส่งงานผลิตตามขั้นตอนฝ่ายผลิต"
+    },
+    {
+      "id": "sample",
+      "x": 3960,
+      "y": 210,
+      "label": "การจัดเก็บตัวอย่างลูกค้า",
+      "code": "WI/WF-PDR-XX-XX",
+      "type": "process",
+      "desc": "จัดเก็บตัวอย่างตามวิธีการที่กำหนด"
+    },
+    {
+      "id": "pr",
+      "x": 3180,
+      "y": 420,
+      "label": "ออก PR สั่งซื้อ",
+      "code": "QP-PUR-XX",
+      "type": "process",
+      "desc": "กรณี trading ต้องออก Purchase Requisition"
+    },
+    {
+      "id": "whin",
+      "x": 3440,
+      "y": 420,
+      "label": "คลังรับสินค้า",
+      "code": "QP-WHA-XX",
+      "type": "process",
+      "desc": "คลังรับสินค้าที่สั่งซื้อเข้าสู่ระบบ"
+    },
+    {
+      "id": "coord",
+      "x": 3700,
+      "y": 420,
+      "label": "ประสานงานขาย",
+      "code": "WI/WF-SAC-01-XX",
+      "type": "process",
+      "desc": "ประสานงานระหว่างคลังและ Sale"
+    },
+    {
+      "id": "sowh",
+      "x": 3180,
+      "y": 560,
+      "label": "คลังรับ SO",
+      "code": "QP-WHA-XX",
+      "type": "process",
+      "desc": "คลังได้รับ SO เพื่อเตรียมการจัดส่ง"
+    },
+    {
+      "id": "final",
+      "x": 3960,
+      "y": 560,
+      "label": "Sale ตรวจสอบอีกครั้ง หลัง QC ก่อนส่ง",
+      "code": "FM-QC-XX-XX",
+      "type": "end",
+      "desc": "ขั้นตอนสุดท้ายก่อนส่งมอบ ต้องตรวจสอบหลัง QC ตามแบบฟอร์ม"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "new1",
+      "label": ""
+    },
+    {
+      "from": "start",
+      "to": "old1",
+      "label": ""
+    },
+    {
+      "from": "dcs",
+      "to": "new1",
+      "label": ""
+    },
+    {
+      "from": "dcs",
+      "to": "old1",
+      "label": ""
+    },
+    {
+      "from": "new1",
+      "to": "chk1",
+      "label": ""
+    },
+    {
+      "from": "old1",
+      "to": "chk2",
+      "label": ""
+    },
+    {
+      "from": "chk1",
+      "to": "asst1",
+      "label": "ไม่ผ่าน"
+    },
+    {
+      "from": "chk2",
+      "to": "asst1",
+      "label": "ไม่ผ่าน"
+    },
+    {
+      "from": "asst1",
+      "to": "cancel",
+      "label": "ไม่ผ่าน"
+    },
+    {
+      "from": "asst1",
+      "to": "rfq",
+      "label": "ผ่าน"
+    },
+    {
+      "from": "chk1",
+      "to": "rfq",
+      "label": "ผ่าน"
+    },
+    {
+      "from": "chk2",
+      "to": "rfq",
+      "label": "ผ่าน"
+    },
+    {
+      "from": "rfq",
+      "to": "sccheck",
+      "label": ""
+    },
+    {
+      "from": "sccheck",
+      "to": "eng",
+      "label": "ผ่าน"
+    },
+    {
+      "from": "eng",
+      "to": "engnote",
+      "label": "อ้างอิง",
+      "dash": true
+    },
+    {
+      "from": "eng",
+      "to": "price1",
+      "label": ""
+    },
+    {
+      "from": "price1",
+      "to": "quot",
+      "label": ""
+    },
+    {
+      "from": "quot",
+      "to": "crm",
+      "label": "อ้างอิง",
+      "dash": true
+    },
+    {
+      "from": "crm",
+      "to": "visit",
+      "label": "อ้างอิง",
+      "dash": true
+    },
+    {
+      "from": "visit",
+      "to": "invite",
+      "label": "อ้างอิง",
+      "dash": true
+    },
+    {
+      "from": "quot",
+      "to": "dec1",
+      "label": ""
+    },
+    {
+      "from": "dec1",
+      "to": "sendqt",
+      "label": "ผ่าน"
+    },
+    {
+      "from": "sendqt",
+      "to": "review",
+      "label": ""
+    },
+    {
+      "from": "review",
+      "to": "fix",
+      "label": "ขอแก้ไข"
+    },
+    {
+      "from": "fix",
+      "to": "dec2",
+      "label": ""
+    },
+    {
+      "from": "dec2",
+      "to": "sendqt",
+      "label": "ผ่าน"
+    },
+    {
+      "from": "dec2",
+      "to": "custappr",
+      "label": "อ้างอิง",
+      "dash": true
+    },
+    {
+      "from": "review",
+      "to": "po",
+      "label": "ยืนยัน"
+    },
+    {
+      "from": "line",
+      "to": "new2",
+      "label": "",
+      "dash": true
+    },
+    {
+      "from": "new2",
+      "to": "reg",
+      "label": ""
+    },
+    {
+      "from": "reg",
+      "to": "stock",
+      "label": ""
+    },
+    {
+      "from": "stock",
+      "to": "price2",
+      "label": "มี"
+    },
+    {
+      "from": "stock",
+      "to": "reqprice",
+      "label": "ไม่มี (trading)"
+    },
+    {
+      "from": "reqprice",
+      "to": "pricerev",
+      "label": ""
+    },
+    {
+      "from": "pricerev",
+      "to": "rednote",
+      "label": "อ้างอิง",
+      "dash": true
+    },
+    {
+      "from": "price2",
+      "to": "qt",
+      "label": ""
+    },
+    {
+      "from": "pricerev",
+      "to": "qt",
+      "label": ""
+    },
+    {
+      "from": "qt",
+      "to": "asst2",
+      "label": ""
+    },
+    {
+      "from": "asst2",
+      "to": "sendqt2",
+      "label": "อนุมัติ"
+    },
+    {
+      "from": "sendqt2",
+      "to": "po",
+      "label": "ยืนยัน"
+    },
+    {
+      "from": "po",
+      "to": "ccr",
+      "label": "อ้างอิง",
+      "dash": true
+    },
+    {
+      "from": "po",
+      "to": "so",
+      "label": ""
+    },
+    {
+      "from": "so",
+      "to": "scappr",
+      "label": ""
+    },
+    {
+      "from": "scappr",
+      "to": "prod",
+      "label": "ผ่าน"
+    },
+    {
+      "from": "prod",
+      "to": "sample",
+      "label": ""
+    },
+    {
+      "from": "so",
+      "to": "pr",
+      "label": "trading"
+    },
+    {
+      "from": "pr",
+      "to": "whin",
+      "label": ""
+    },
+    {
+      "from": "whin",
+      "to": "coord",
+      "label": ""
+    },
+    {
+      "from": "so",
+      "to": "sowh",
+      "label": "สายงาน"
+    },
+    {
+      "from": "sowh",
+      "to": "final",
+      "label": ""
+    },
+    {
+      "from": "coord",
+      "to": "final",
+      "label": ""
+    }
+  ]
+}
