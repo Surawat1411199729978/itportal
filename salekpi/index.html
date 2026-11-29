@@ -2623,7 +2623,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.38';
+const SK_BUILD='2026-11-29.39';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -2649,7 +2649,8 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
 const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[k]}</svg>`;
 const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'เมลความต้องการ',s:'เมล',ic:'mail',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
- {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2}];
+ {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
+ {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
@@ -2689,7 +2690,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(isOpen()){
 side.addEventListener('keydown',e=>{if(e.key!=='Tab'||!isOpen())return;const F=[...side.querySelectorAll('a,button')].filter(x=>x.offsetParent);const f=F[0],l=F[F.length-1];
   if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}});
 const cur=()=>window.SKNAV&&SKNAV.current?SKNAV.current():'so';
-function sync(){const key=cur(),c=SD_LIBS[key]?'downloads':key;document.body.dataset.nvpage=key;document.querySelectorAll('[data-nv]').forEach(a=>{if(a.dataset.nv===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+function sync(){const key=cur(),c=key;document.body.dataset.nvpage=key;document.querySelectorAll('[data-nv]').forEach(a=>{if(a.dataset.nv===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const inMore=M.some(m=>m.g===2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!a)return;const k=a.dataset.nv;hideTip();
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
