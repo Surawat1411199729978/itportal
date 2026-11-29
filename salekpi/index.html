@@ -566,7 +566,7 @@ const DEMO=new URLSearchParams(location.search).has('demo');
 const CFG={clientId:"73241ae0-9aa1-49fe-b2c7-caa2449a0091",tenantId:"410b700e-bb2a-46d2-b4c0-449aec007d0e",siteUrl:"https://unboffice.sharepoint.com/sites/ITPortal"};
 const SCOPES=['User.Read','Sites.ReadWrite.All'];
 const MODS={};const HOME=[];
-const SK_HASH={meet:'#meet',jd:'#jd',req:'#req',cm:'#cmail',downloads:'#downloads',forms:'#forms',docs:'#docs',bom:'#bom'};
+const SK_HASH={meet:'#meet',jd:'#jd',req:'#req',cm:'#cmail',downloads:'#downloads',forms:'#forms',docs:'#docs'};
 const skView=()=>Object.keys(SK_HASH).find(key=>SK_HASH[key]===location.hash)||'salekpi';
 let msal=null,account=null,siteId='',lists={},isIT=true,me='',mode='loading',view=skView(),errMsg='';
 const DATA={};
@@ -1334,8 +1334,7 @@ async function cmPost(st,gr){
 const SD_TITLE='Documents';
 const SD_LIBS={
   forms:{list:'Form Format',title:'Form Format',desc:'แบบฟอร์มสำหรับดาวน์โหลด',icon:'form'},
-  docs:{list:'Support Documents',title:'Support Document',desc:'คู่มือและเอกสารช่วยเหลือ',icon:'book'},
-  bom:{list:'แบบผลิตและ BOM',title:'แบบผลิตและ BOM',desc:'แบบผลิตและ BOM',icon:'form'}
+  docs:{list:'Support Documents',title:'Support Document',desc:'คู่มือและเอกสารช่วยเหลือ',icon:'book'}
 };
 const SD_SEGS=['แผนก IT','โปรแกรมเมอร์'];
 const SD_ICONS={
@@ -1347,7 +1346,7 @@ const SD_ICONS={
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>'
 };
 const sdIcon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SD_ICONS[name]}</svg>`;
-const SD_DATA={forms:{},docs:{},bom:{}};
+const SD_DATA={forms:{},docs:{}};
 const SD_FILTERS={};
 const sdSafeLink=value=>{
   try{const url=new URL(value);return url.protocol==='https:'?url.href:''}catch(_){return ''}
@@ -2621,7 +2620,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.33';
+const SK_BUILD='2026-11-29.34';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -2647,7 +2646,7 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
 const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[k]}</svg>`;
 const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'เมลความต้องการ',s:'เมล',ic:'mail',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
- {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},{k:'downloads',href:'./#downloads',t:SD_TITLE,s:SD_TITLE,ic:'files',g:2},{k:'bom',href:'./#bom',t:'แบบผลิตและ BOM',s:'แบบผลิต',ic:'files',g:2}];
+ {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},{k:'downloads',href:'./#downloads',t:SD_TITLE,s:SD_TITLE,ic:'files',g:2}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
