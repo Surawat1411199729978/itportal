@@ -186,6 +186,7 @@ main{padding:8px 16px calc(var(--safe-b) + 40px);max-width:720px;margin:0 auto}
 .f .rqv{flex:1;min-width:0;padding:11px 0;font-size:16px;overflow-wrap:anywhere}.rqreq{color:var(--bad)}
 .cmtbl{overflow:auto;background:var(--card);border-radius:12px;padding:6px}.cmtbl table{border-collapse:collapse;font-size:13px}.cmtbl td{border:1px solid var(--line,rgba(127,127,127,.25));padding:4px 8px;white-space:nowrap}.cmpre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;background:var(--card);border-radius:12px;padding:12px 16px;margin:8px 0 0;max-height:60vh;overflow:auto}.cmdoc{background:#fff;color:#111;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;overflow:auto}.cmdoc table{border-collapse:collapse}.cmdoc td,.cmdoc th{border:1px solid #ccc;padding:4px 8px}
 .cmfr{align-items:center}.cmfr input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--acc)}.cmfn{flex:1;min-width:0;text-align:left;padding:10px 0;display:flex;flex-direction:column;gap:2px;background:none;border:0;font:inherit;cursor:pointer}.cmfa{color:var(--acc);font-size:15.5px;font-weight:600;overflow-wrap:anywhere;line-height:1.35}.cmfm{color:var(--sub);font-size:13px}.cmaddf{display:flex;align-items:center;min-height:44px;color:var(--acc);font-weight:700;font-size:15.5px;cursor:pointer}.cmaddf:focus-within{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}.cmbell{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px 4px 10px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}.cmbell[hidden]{display:none}.cmbell b{background:#d93025;color:#fff;border-radius:999px;min-width:22px;padding:1px 7px;font-size:13px;text-align:center}.cmbell:focus-visible,.cmnb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.cmnew{position:relative;border:1.5px solid var(--acc);background:var(--card);border-radius:14px;padding:14px 16px 12px;margin:12px 0 4px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end}.cmnt{grid-column:1/-1;font-weight:800;font-size:17px;color:var(--ink);margin:0}.cmns{color:var(--sub);font-size:14.5px;line-height:1.55;margin:2px 0 0}.cmnb{min-height:44px;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}.cmnvb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 2px 10px;font-size:15px}.cmrow{display:flex;align-items:center;gap:12px;padding:4px 14px 4px 16px;min-height:50px}.cmrow+.cmrow{border-top:1px solid var(--line)}.cmtools{display:flex;gap:8px;margin:8px 0 2px}.cmbtn{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer}.cmbtn[aria-pressed=true]{background:var(--acc-soft,#e3efed);border-color:var(--acc);color:var(--acc)}.cmbtn:disabled{opacity:.45;cursor:default}.cmbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.cmdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:1px}.cmttl{font-weight:600;font-size:16px}.cmun .cmttl{font-weight:800}.cmun .d{color:var(--ink)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.formg .f.cmadd{flex-wrap:nowrap!important;align-items:center!important;gap:10px}.formg .f.cmadd input{flex:1 1 auto;width:auto!important;min-width:0}.formg .f.cmadd .x{flex:none}.cmmail{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;overflow:auto;font-size:14px}.cmmail a{color:#0b57d0}.cmtg{flex:none;min-width:48px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:14px;font-weight:600;color:var(--sub);background:none}.cmtg.on{background:var(--acc);border-color:var(--acc);color:#fff}.cmrow input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--acc)}
+.cm-file-act{display:grid;place-items:center;flex:none;min-width:38px;min-height:38px;padding:0;border:1px solid var(--line);border-radius:9px;color:var(--acc-ink);background:none;cursor:pointer}.cm-file-act:disabled{opacity:.5}.cm-file-act:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 <style id="calm">
 /* ===== Calm theme: tokens ===== */
@@ -1073,6 +1074,9 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
   const tabs=[['source','ต้นฉบับและไฟล์'],['summary','สรุป'],['delivery','ผู้รับและส่ง']];
   const expanded={body:false,book:false,teams:false};
   let panel='source',feedback=[];
+  const cmFileActs=(i,name)=>`<button type="button" class="cm-file-act" data-cmv="${i}" title="ดูไฟล์" aria-label="ดูไฟล์ ${esc(name)}">${sdIcon('view')}</button>
+    <button type="button" class="cm-file-act" data-cms="${i}" title="แชร์ไฟล์" aria-label="แชร์ไฟล์ ${esc(name)}">${sdIcon('share')}</button>
+    <button type="button" class="cm-file-act" data-cmd="${i}" title="ดาวน์โหลดไฟล์" aria-label="ดาวน์โหลดไฟล์ ${esc(name)}">${sdIcon('download')}</button>`;
   const activate=(key,focus=false)=>{
     panel=key;
     for(const [tab] of tabs){
@@ -1113,9 +1117,10 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
           <button type="button" data-cf="${i}" title="เปิดดูไฟล์" class="cmfn">
             <span class="cmfa">${esc(f.name)}</span><span class="cmfm">${cmKB(f.size)} · ${f.own?'เพิ่มเอง':'จากอีเมล'}</span>
           </button>
+          ${cmFileActs(i,f.name)}
           <button type="button" class="x cm-file-remove" data-fd="${i}" aria-label="เอาไฟล์ ${esc(f.name)} ออก">เอาออก</button>
         </div>`;
-      }).join('')||'<div class="f cm-editor-empty">ไม่มีไฟล์แนบในรายการ</div>'):(st.files||[]).map((f,i)=>`<div class="cmrow"><button type="button" data-cu="${i}" class="cmfn"><span class="cmfa">${esc(f.name)}</span>${f.size?`<span class="cmfm">${cmKB(f.size)}</span>`:''}</button></div>`).join('')||'<div class="f cm-editor-empty">ไม่มีไฟล์แนบ</div>'}${st.del.length&&X?`<div class="cmrow"><button type="button" class="x" id="cm_undel">คืนไฟล์ที่เอาออก (${st.del.length})</button></div>`:''}</div>
+      }).join('')||'<div class="f cm-editor-empty">ไม่มีไฟล์แนบในรายการ</div>'):(st.files||[]).map((f,i)=>{const fi=Math.max(0,files.findIndex(x=>x.name===f.name));return `<div class="cmrow"><button type="button" data-cu="${i}" class="cmfn"><span class="cmfa">${esc(f.name)}</span>${f.size?`<span class="cmfm">${cmKB(f.size)}</span>`:''}</button>${cmFileActs(fi,f.name)}</div>`}).join('')||'<div class="f cm-editor-empty">ไม่มีไฟล์แนบ</div>'}${st.del.length&&X?`<div class="cmrow"><button type="button" class="x" id="cm_undel">คืนไฟล์ที่เอาออก (${st.del.length})</button></div>`:''}</div>
     </section>
     <section class="cm-editor-pane" id="cm_pane_summary" role="tabpanel" aria-labelledby="cm_tab_summary" ${panel==='summary'?'':'hidden'}>
       <div class="cm-section-head"><h3>สรุปความต้องการ</h3>${files.length||body?'<button type="button" class="cmbtn" id="cm_pull">ดึงข้อความจากไฟล์/เมล</button>':''}</div>
@@ -1188,6 +1193,23 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
     });
     $('cm_need').oninput=e=>{$('cm_need_label').textContent=e.target.value?thDate(e.target.value):''};
     document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{sync();const y=$('sheet').scrollTop;cmView(files[+b.dataset.cf],()=>{draw();$('sheet').scrollTop=y})});
+    document.querySelectorAll('[data-cmv],[data-cms],[data-cmd]').forEach(b=>b.onclick=async()=>{
+      const index=[b.dataset.cmv,b.dataset.cms,b.dataset.cmd].find(v=>v!==undefined);
+      const f=files[+index];if(!f)return;
+      if(b.hasAttribute('data-cmv')){sync();const y=$('sheet').scrollTop;cmView(f,()=>{draw();$('sheet').scrollTop=y});return}
+      b.disabled=true;
+      try{
+        if(b.hasAttribute('data-cmd'))rpSaveFile(await cmBlob(f),f.name);
+        else{
+          let blob=null;try{blob=await cmBlob(f)}catch(_){}
+          if(blob&&navigator.canShare){try{await navigator.share({files:[new File([blob],f.name,{type:f.type||'application/octet-stream'})],title:f.name});return}catch(e){if(e.name==='AbortError')return}}
+          if(f.url&&navigator.share){try{await navigator.share({title:f.name,url:f.url});return}catch(e){if(e.name==='AbortError')return}}
+          if(f.url){await navigator.clipboard.writeText(f.url);toast('คัดลอกลิงก์ไฟล์แล้ว');return}
+          toast('อุปกรณ์นี้ไม่รองรับการแชร์ไฟล์นี้');
+        }
+      }catch(e){toast(e.status===403?'ไม่มีสิทธิ์ไฟล์นี้':(e.message||'ทำรายการไม่สำเร็จ'))}
+      finally{b.disabled=false}
+    });
     document.querySelectorAll('[data-rt],[data-rc]').forEach(b=>b.onclick=()=>{sync();const e=b.dataset.rt||b.dataset.rc,isTo=!!b.dataset.rt,A=isTo?st.to:st.cc,O=isTo?st.cc:st.to;if(A.includes(e))A.splice(A.indexOf(e),1);else{A.push(e);if(O.includes(e))O.splice(O.indexOf(e),1)}redo()});
     document.querySelectorAll('[data-gr]').forEach(r=>r.onchange=()=>{sync();redo()});
     document.querySelectorAll('[data-fk]').forEach(c=>c.onchange=()=>{
@@ -2638,7 +2660,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.43';
+const SK_BUILD='2026-11-29.44';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
