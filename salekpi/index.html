@@ -1787,14 +1787,9 @@ function renderDocumentList(key){
   const controls=`<div class="sd-navline">
     ${data.drive?`<div class="sd-nav-actions">${key==='forms'?`<button type="button" class="cmbtn" id="sd_manage" ${canManage?'':'disabled'}>จัดการหมวด</button>`:''}<button type="button" class="cmbtn" id="sd_add" ${canManage?'':'disabled'}>+ อัปโหลดไฟล์</button></div>`:''}
     </div>`;
-  const catalogRow=key==='forms'?`<div class="sd-file" style="margin-bottom:8px;border:1px solid var(--line);border-radius:12px">
-    <span class="sd-type sd-type-other" aria-hidden="true">CAT</span>
-    <div class="sd-file-info"><a href="./interroll.html">Catalog Roller · Interroll</a>
-      <small>เอกสารแผนก · Catalog PDF, ตาราง Roller, EC5000, สูตรคำนวณมอเตอร์</small></div>
-    <div class="sd-file-actions"><a class="sd-icon-btn" href="./interroll.html" aria-label="เปิด Catalog Roller" title="เปิด">${sdIcon('view')}</a></div></div>`:'';
   if(!data.files){
     const message=!sdAvailable(key)?'ไม่พบคลังเอกสารหรือบัญชีนี้ไม่มีสิทธิ์เข้าถึง':data.error||'กำลังโหลดเอกสาร…';
-    main.innerHTML=`${controls}${catalogRow}<div class="empty" role="status">${message}${data.error?'<div><button type="button" class="cmbtn" id="sd_reload">ลองอีกครั้ง</button></div>':''}</div>`;
+    main.innerHTML=`${controls}<div class="empty" role="status">${message}${data.error?'<div><button type="button" class="cmbtn" id="sd_reload">ลองอีกครั้ง</button></div>':''}</div>`;
     if($('sd_reload'))$('sd_reload').onclick=()=>{sdLoad(key,true);renderDocumentList(key)};
     sdLoad(key);
     return;
@@ -1809,7 +1804,7 @@ function renderDocumentList(key){
   const options=(values,placeholder,upper=false)=>`<option value="">${placeholder}</option>`+values.map(value=>`<option value="${esc(value)}">${esc(upper?value.toUpperCase():value)}</option>`).join('');
   if(!folders.includes(state.folder))state.folder='';
   if(!types.includes(state.ext))state.ext='';
-  main.innerHTML=`${controls}${catalogRow}${key==='forms'?`<div class="sd-segments" role="group" aria-label="หมวด Form Format">
+  main.innerHTML=`${controls}${key==='forms'?`<div class="sd-segments" role="group" aria-label="หมวด Form Format">
     ${tabs.map(tab=>`<button type="button" data-sd-seg="${esc(tab.id)}" aria-pressed="${state.seg===tab.id}">${esc(tab.label)} <span>${sdCount(files.filter(file=>sdSegment(file)===tab.id).length)}</span></button>`).join('')}</div>`:''}
     <div class="sd-search"><label>${sdIcon('search')}<input type="search" id="sd_q" aria-label="ค้นหาเอกสาร" placeholder="ค้นหาชื่อ รหัส หรือหมวด" value="${esc(state.q)}"></label>
       <button type="button" class="cmbtn" id="sd_filters" aria-controls="sd_filter_fields" aria-expanded="${state.filters}">ตัวกรอง</button></div>
@@ -2669,7 +2664,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.56';
+const SK_BUILD='2026-11-29.57';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -2698,7 +2693,8 @@ const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#c
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
 
- {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2}];
+ {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2},
+ {k:'catalog',href:'./interroll.html',t:'Catalog Roller',s:'Catalog',ic:'req',g:3}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
@@ -2709,7 +2705,8 @@ const it=m=>`<li><a class="nvit" href="${m.href}" data-nv="${m.k}" data-tip="${m
 const html=`<nav class="nvside" id="nvside" aria-label="เมนูหลัก"><div class="nvhead"><div class="nvbrand"><b>Sale Center</b><span>Union Belt · UNB</span></div><span class="nvmono" role="img" aria-label="Sale Center">SC</span>
 <button type="button" class="nvtog" id="nvtog" aria-controls="nvside"></button><button type="button" class="nvx" id="nvclose" aria-label="ปิดเมนู">${svg('x')}</button></div>
 <div class="nvgh" id="nvg1">งานหลัก</div><ul aria-labelledby="nvg1">${M.filter(m=>m.g===1).map(it).join('')}</ul>
-<div class="nvgh" id="nvg2">เอกสารแผนก</div><ul aria-labelledby="nvg2">${M.filter(m=>m.g===2).map(it).join('')}</ul></nav>
+<div class="nvgh" id="nvg2">เอกสารแผนก</div><ul aria-labelledby="nvg2">${M.filter(m=>m.g===2).map(it).join('')}</ul>
+<div class="nvgh" id="nvg3">คลังความรู้</div><ul aria-labelledby="nvg3">${M.filter(m=>m.g===3).map(it).join('')}</ul></nav>
 <nav class="nvbar" aria-label="เมนูด่วน">${M.filter(m=>m.g===1).map(m=>`<a class="nvtab" href="${m.href}" data-nv="${m.k}">${svg(m.ic)}<span>${m.s}</span></a>`).join('')}<button type="button" class="nvtab" id="nvmore" aria-haspopup="dialog" aria-expanded="false" aria-controls="nvside">${svg('menu')}<span>เมนู</span></button></nav>
 <div class="nvscrim" id="nvscrim" hidden></div><div class="nvtip" id="nvtip" role="tooltip" hidden></div>`;
 document.body.insertAdjacentHTML('beforeend',html);document.body.classList.add('hasnav');
