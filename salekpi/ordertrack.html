@@ -354,6 +354,7 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 
 <main>
   <div class="stats" id="stats"></div>
+  <details class="ot-report" id="reportBox" open><summary>รายงานติดตามงานประจำวัน <span id="reportDate"></span></summary><div id="report"></div></details>
   <div id="summary"></div>
   <div id="list"></div>
 </main>
@@ -381,6 +382,17 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .ot-group{font-size:18px;font-weight:800;margin:22px 4px 6px}
 .ot-row{cursor:pointer}.ot-row:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .ot-sum{font-size:12.5px;color:var(--muted);margin:4px 4px 10px}
+.ot-report{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:10px 14px;margin:10px 0 18px}
+.ot-report>summary{cursor:pointer;font-weight:800;font-size:16px}
+.ot-report>summary span{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.ot-sec{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}
+.ot-sec h3{font-size:14px;margin:0 0 6px}
+.ot-sec ul{margin:0;padding-left:20px;font-size:13px;line-height:1.7}
+.ot-sec li{margin:2px 0}
+.ot-why{color:var(--muted);font-size:12px}
+.ot-ask{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}
+.ot-ask pre{flex:1;white-space:pre-wrap;word-break:break-word;margin:0;padding:10px 12px;background:var(--bg);border-radius:10px;font-family:inherit;font-size:12.5px}
+.ot-copy{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}
 </style>
 
 <script>
@@ -435,7 +447,9 @@ async function init(){render();
   }catch(e){mode='local';orders=loadLocal();setSync('warn','เชื่อม SharePoint ไม่สำเร็จ · เก็บในเครื่อง');render()}}
 
 const ST=[['new','รับออเดอร์ใหม่'],['confirm','รอยืนยัน'],['prod','กำลังผลิตหรือเตรียมสินค้า'],['pay','รอชำระเงิน'],['ship','จัดส่ง'],['delivered','ส่งมอบแล้ว'],['done','เสร็จสิ้น'],['issue','มีปัญหา']];
+const PAY=[['unknown','ไม่ระบุ'],['unconfirmed','ยังไม่ยืนยัน'],['confirmed','ยืนยันแล้ว']];
 const stLabel=v=>(ST.find(x=>x[0]===v)||ST[0])[1];
+const payLabel=v=>(PAY.find(x=>x[0]===v)||PAY[0])[1];
 const dayDiff=s=>{if(!s)return null;const a=new Date(s+'T00:00:00'),b=new Date(todayStr()+'T00:00:00');return Math.round((a-b)/86400000)};
 function riskOf(o){
   if(['delivered','done'].includes(o.status))return {k:'done',t:'เสร็จแล้ว'};
@@ -463,8 +477,50 @@ function table(rows){
         <td class="ot-no">${esc(o.no||'—')}</td><td>${esc(o.customer||'—')}</td><td>${esc(o.items||'—')}</td><td>${esc(o.owner||'ต้องยืนยันกับทีมงาน')}</td>
         <td><span class="ot-pill">${esc(stLabel(o.status))}</span></td><td><span class="ot-pill ${r.k}">${esc(r.t)}</span></td>
         <td>${thDate(o.due)}</td><td class="ot-day ${tm.k}">${esc(tm.t)}</td><td>${esc(nextOf(o))}</td></tr>`}).join('')}</tbody></table></div>`}
+let reportMsgs=[];
+function priority(o){const r=riskOf(o).k;
+  if(r==='late'||o.status==='issue')return 0;if(r==='urgent')return 1;if(r==='watch')return 2;
+  if(o.paid==='unconfirmed'||o.status==='pay')return 3;
+  if(o.status==='prod'||o.status==='ship')return 4;
+  if(['done','delivered'].includes(o.status))return 9;return 5}
+function whyOf(o){const r=riskOf(o).k,d=dayDiff(o.due);
+  if(o.status==='issue')return 'มีปัญหา · ต้องมีมนุษย์ตัดสินใจ';
+  if(r==='late')return 'เลยกำหนด '+Math.abs(d)+' วัน · ต้องเร่งดำเนินการ';
+  if(r==='urgent')return 'ถึงกำหนดส่งวันนี้ · ต้องติดตามด่วน';
+  if(r==='watch')return o.due?`เหลือ ${d} วัน · ใกล้กำหนด`:'ไม่มีวันกำหนดส่ง · ต้องยืนยันกับทีมงาน';
+  if(o.paid==='unconfirmed'||o.status==='pay')return 'ยังไม่ยืนยันการชำระเงิน';
+  if(o.status==='prod')return 'รอการผลิตหรือเตรียมสินค้า';
+  if(o.status==='ship')return 'รอจัดส่ง';
+  if(['done','delivered'].includes(o.status))return 'เสร็จสิ้นแล้ว';
+  return 'รับออเดอร์ใหม่/รอยืนยัน · ยังอยู่ในกำหนด'}
+function lineOf(o,i){return `<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">[${i+1}] เหตุผล: ${esc(whyOf(o))}${o.owner?' · ผู้รับผิดชอบ '+esc(o.owner):' · ผู้รับผิดชอบ: ต้องยืนยันกับทีมงาน'}</span></li>`}
+function secOf(title,rows){return `<div class="ot-sec"><h3>${title} <span class="ot-pill">${rows.length}</span></h3>${rows.length?`<ol>${rows.map(lineOf).join('')}</ol>`:'<div class="ot-sum">ไม่มี</div>'}</div>`}
+function followMsg(o){const due=o.due?thDate(o.due):'ต้องยืนยันกับทีมงาน',d=dayDiff(o.due);
+  const alert=d!==null&&d<0?'ขออภัยครับ ออเดอร์เลยกำหนดส่งแล้วตามข้อมูลในระบบ\n':d===0?'กำหนดส่งมอบตรงกับวันนี้\n':'';
+  return `สวัสดีครับ ${o.customer||'ลูกค้า'}\nขอติดตามออเดอร์ ${o.no||'(ต้องยืนยันกับทีมงาน)'}${o.items?' · '+o.items:''} ครับ\nสถานะที่บันทึก: ${stLabel(o.status)} · กำหนดส่งมอบ: ${due}\n${alert}รบกวนช่วยยืนยันข้อมูลหรือแจ้งวันที่สะดวกกลับมาได้ไหมครับ\nขอบคุณครับ`}
+function renderReport(list){
+  const act=o=>!['done','delivered'].includes(o.status);
+  const sorted=[...list].filter(act).sort((a,b)=>priority(a)-priority(b)||String(a.due||'9999').localeCompare(String(b.due||'9999')));
+  const today=list.filter(o=>o.due===todayStr()&&act(o));
+  const late=list.filter(o=>act(o)&&dayDiff(o.due)<0);
+  const unpaid=list.filter(o=>o.paid==='unconfirmed'||o.status==='pay');
+  const prod=list.filter(o=>o.status==='prod'),ship=list.filter(o=>o.status==='ship');
+  const done=list.filter(o=>['done','delivered'].includes(o.status));
+  const follow=sorted.filter(o=>priority(o)<=3);
+  const issues=list.filter(o=>o.status==='issue'||(act(o)&&(!o.due||!o.owner))||(act(o)&&(!o.paid||o.paid==='unknown'))||(priority(o)<=3&&!o.phone&&!o.email));
+  reportMsgs=follow.map(followMsg);
+  $('reportDate').textContent='· '+thDate(todayStr());
+  $('report').innerHTML=`<div class="ot-sum"><b>1) จำนวนออเดอร์ทั้งหมดวันนี้:</b> ${list.length} รายการ · กำลังดำเนินการ ${sorted.length} · เสร็จแล้ว ${done.length}</div>`
+    +secOf('2) ออเดอร์ที่ต้องส่งวันนี้',today)+secOf('3) ออเดอร์ที่ล่าช้า',late)
+    +secOf('4) ออเดอร์ที่ยังไม่ได้ยืนยันการชำระเงิน',unpaid)
+    +secOf('5) ออเดอร์ที่รอการผลิตหรือเตรียมสินค้า',prod)
+    +secOf('6) ออเดอร์ที่รอจัดส่ง',ship)+secOf('7) ออเดอร์ที่เสร็จสิ้นแล้ว',done)
+    +`<div class="ot-sec"><h3>8) ลูกค้าที่ควรติดตามก่อน <span class="ot-pill">${follow.length}</span></h3>${follow.length?`<ol>${follow.map((o,i)=>`<li><b>${esc(o.customer||'—')}</b> · ${esc(o.no||'—')} <span class="ot-why">[${i+1}] เหตุผล: ${esc(whyOf(o))} · ติดต่อ: ${o.phone||o.email?esc(o.phone||o.email):'ต้องยืนยันกับทีมงาน'}</span></li>`).join('')}</ol>`:'<div class="ot-sum">ไม่มี</div>'}</div>`
+    +`<div class="ot-sec"><h3>9) ข้อความติดตามลูกค้าที่พร้อมส่ง <span class="ot-pill">${reportMsgs.length}</span></h3>${reportMsgs.length?reportMsgs.map((m,i)=>`<div class="ot-ask"><pre>${esc(m)}</pre><button type="button" class="ot-copy" data-copy="${i}">คัดลอก</button></div>`).join(''):'<div class="ot-sum">ไม่มี</div>'}</div>`
+    +`<div class="ot-sec"><h3>10) ปัญหาที่ต้องมีมนุษย์ตัดสินใจ <span class="ot-pill">${issues.length}</span></h3>${issues.length?`<ol>${issues.map(o=>`<li><b>${esc(o.no||'—')}</b> · ${esc(o.customer||'—')} <span class="ot-why">${o.status==='issue'?'สถานะ “มีปัญหา” · ต้องตัดสินใจวิธีดำเนินการ':!o.due?'ไม่มีวันกำหนดส่ง · ต้องยืนยันกับทีมงาน':!o.owner?'ไม่มีผู้รับผิดชอบ · ต้องมอบหมาย':(!o.paid||o.paid==='unknown')?'ไม่ทราบสถานะการชำระเงิน · ต้องยืนยันกับทีมงาน':'ไม่มีช่องทางติดต่อ · ต้องยืนยันกับทีมงาน'}</span></li>`).join('')}</ol>`:'<div class="ot-sum">ไม่มี</div>'}</div>`}
 function render(){
-  const all=Object.values(orders).filter(o=>!query||[o.no,o.customer,o.items,o.owner].join(' ').toLowerCase().includes(query.toLowerCase()))
+  const allOrders=Object.values(orders);
+  const all=allOrders.filter(o=>!query||[o.no,o.customer,o.items,o.owner].join(' ').toLowerCase().includes(query.toLowerCase()))
     .sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999')));
   const g1=all.filter(o=>groupOf(o)==='urgent'),g2=all.filter(o=>groupOf(o)==='normal'),g3=all.filter(o=>groupOf(o)==='done');
   const late=all.filter(o=>riskOf(o).k==='late').length,soon=all.filter(o=>['urgent','watch'].includes(riskOf(o).k)).length;
@@ -473,7 +529,8 @@ function render(){
     <div class="stat"><div class="n">${soon}</div><div class="l">ควรติดตาม</div></div>`;
   $('summary').innerHTML=`<div class="ot-group">🔴 ด่วน / เสี่ยงล่าช้า (${g1.length})</div><div class="ot-sum">เรียงตามความเร่งด่วน · ต้องติดตามวันนี้</div>${table(g1)}
     <div class="ot-group">🔵 กำลังดำเนินการตามปกติ (${g2.length})</div>${table(g2)}
-    <div class="ot-group">🟢 เสร็จสิ้นแล้ว (${g3.length})</div>${table(g3)}`}
+    <div class="ot-group">🟢 เสร็จสิ้นแล้ว (${g3.length})</div>${table(g3)}`;
+  renderReport(allOrders)}
 function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
 $('scrim').onclick=closeSheet;
 function openEditor(id){
@@ -489,6 +546,7 @@ function openEditor(id){
       <div class="f"><label>วันนัดส่งมอบ</label><input id="o_due" type="date" value="${esc(o.due||'')}"></div>
       <div class="f"><label>ผู้รับผิดชอบ</label><input id="o_owner" value="${esc(o.owner)}"></div>
       <div class="f"><label>สถานะ</label><select id="o_status">${ST.map(s=>`<option value="${s[0]}" ${o.status===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
+      <div class="f"><label>การชำระเงิน</label><select id="o_paid">${PAY.map(s=>`<option value="${s[0]}" ${(o.paid||'unknown')===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></div>
       <div class="f full"><label>สิ่งที่ต้องทำถัดไป</label><input id="o_next" value="${esc(o.next)}"></div>
       <div class="f full"><label>หมายเหตุ</label><textarea id="o_note" rows="2">${esc(o.note)}</textarea></div>
     </div>
@@ -496,7 +554,7 @@ function openEditor(id){
     ${isNew?'':`<div class="actions"><button class="btn del" id="o_del">ลบออเดอร์นี้</button></div>`}`);
   $('o_cancel').onclick=closeSheet;
   $('o_save').onclick=async()=>{
-    const d={...o};for(const k of ['no','customer','phone','email','items','owner','ordered','due','status','next','note']){
+    const d={...o};for(const k of ['no','customer','phone','email','items','owner','ordered','due','status','paid','next','note']){
       const el=$('o_'+k);if(el)d[k]=el.value.trim()}
     if(!d.no){toast('กรอกหมายเลขออเดอร์ก่อน');$('o_no').focus();return}
     let id=isNew?sanitize(d.no):id;if(isNew){let n=2;while(orders[id])id=sanitize(d.no)+'_'+n++}
@@ -506,11 +564,14 @@ function openSheet(html){const s=$('sheet');s.innerHTML=html;s.classList.add('on
 $('addBtn').onclick=()=>openEditor(null);
 $('q').oninput=e=>{query=e.target.value.trim();render()};
 $('list').onclick=e=>{const r=e.target.closest('[data-od]');if(r)openEditor(r.dataset.od)};
+$('report').onclick=e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+  const text=reportMsgs[+b.dataset.copy]||'';
+  navigator.clipboard.writeText(text).then(()=>toast('คัดลอกข้อความแล้ว')).catch(()=>toast('คัดลอกไม่สำเร็จ'))};
 $('menuBtn').onclick=()=>{document.getElementById('nvmore')?.click()};
 init();
 
 /* ===== auto-update ===== */
-const SK_BUILD='2026-11-29.49';
+const SK_BUILD='2026-11-29.50';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'ordertrack.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
