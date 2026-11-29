@@ -477,11 +477,16 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .sd-total,.sd-summary{color:var(--sub);font-size:14px}
 .sd-total b{color:var(--ink);font-size:29px;line-height:1;font-variant-numeric:tabular-nums}
 .sd-navline,.sd-listbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.sd-nav-actions{display:flex;flex-wrap:wrap;gap:8px}.sd-nav-actions .cmbtn{flex:none}
 .sd-navline a{color:var(--acc-ink);font-size:14px;font-weight:600;line-height:2}
-.sd-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:11px;background:var(--fill)}
-.sd-segments button{min-height:44px;padding:5px;border:1px solid transparent;border-radius:8px;color:var(--sub);font-size:15px;font-weight:600}
+.sd-segments{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:11px;background:var(--fill)}
+.sd-segments button{flex:1 1 125px;min-width:0;min-height:44px;overflow-wrap:anywhere;padding:5px;border:1px solid transparent;border-radius:8px;color:var(--sub);font-size:15px;font-weight:600}
 .sd-segments button[aria-pressed=true]{background:var(--card);border-color:var(--line);color:var(--ink)}
 .sd-segments span{color:var(--sub);font-variant-numeric:tabular-nums}
+.sd-tab-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}
+.sd-tab-row+.sd-tab-row{border-top:1px solid var(--line)}
+.sd-tab-row span{overflow-wrap:anywhere;min-width:0}.sd-tab-row small{display:block;color:var(--sub)}
+.sd-tab-row .cmbtn{flex:none}
 .sd-search,.sd-filter-fields,.sd-listbar>div{display:flex;align-items:center;gap:8px;min-width:0}
 .sd-search label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--sub)}
 .sd-search input{width:100%;min-width:0;min-height:44px;border:0;background:transparent;font-size:16px}
@@ -1343,13 +1348,23 @@ const SD_FILTERS={};
 const sdSafeLink=value=>{
   try{const url=new URL(value);return url.protocol==='https:'?url.href:''}catch(_){return ''}
 };
-const sdSegment=file=>file.path[0]===SD_SEGS[1]?SD_SEGS[1]:SD_SEGS[0];
-const sdFolder=(key,file)=>(key==='forms'&&SD_SEGS.includes(file.path[0])?file.path.slice(1):file.path).join(' / ')||'ทั่วไป';
+const sdTabKey=(item,name)=>SD_SEGS.includes(name)?name:item;
+const sdSegment=file=>file.tab||SD_SEGS[0];
+const sdTabLabel=id=>(DATA.salekpi||[]).find(r=>r.type==='sdtab'&&r.tab===id);
+const sdSearchName=value=>cmSearchText(value).trim();
+function sdTabs(){
+  const top=(SD_DATA.forms.folders||[]).filter(f=>f.path.length===1);
+  const tabs=SD_SEGS.map(name=>({id:name,name,folder:top.find(f=>f.path[0]===name)}));
+  tabs.push(...top.filter(f=>!SD_SEGS.includes(f.path[0])).map(folder=>({id:folder.tab,name:folder.path[0],folder}))
+    .sort((a,b)=>sdNameSort(a.name,b.name)));
+  return tabs.map(tab=>({...tab,label:sdTabLabel(tab.id)?.label||tab.name}));
+}
+const sdFolder=(key,file)=>(key==='forms'?file.path.slice(1):file.path).join(' / ')||'ทั่วไป';
 const sdCount=n=>n.toLocaleString('th');
 const sdAvailable=key=>DEMO||Boolean(lists[SD_LIBS[key].list]);
-function sdRecord(item,path){
+function sdRecord(item,path,tab){
   const ext=(item.name.match(/\.([a-z0-9]+)$/i)?.[1]||'').toLowerCase();
-  return {id:item.id,name:item.name,ext,path,size:item.size||0,mod:item.lastModifiedDateTime||'',web:sdSafeLink(item.webUrl),etag:item.eTag||''};
+  return {id:item.id,name:item.name,ext,path,tab,size:item.size||0,mod:item.lastModifiedDateTime||'',web:sdSafeLink(item.webUrl),etag:item.eTag||''};
 }
 
 async function sdLoad(key,force=false){
@@ -1361,9 +1376,9 @@ async function sdLoad(key,force=false){
     if(DEMO){state.files=[];return}
     const list=encodeURIComponent(lists[SD_LIBS[key].list]);
     const drive=(await g(`/sites/${siteId}/lists/${list}/drive?$select=id`)).id;
-    const folders=[{item:'root',path:[]}],readable=[],files=new Map(),seen=new Set();
+    const folders=[{item:'root',path:[],tab:SD_SEGS[0]}],readable=[],files=new Map(),seen=new Set();
     for(const folder of folders){
-      const {item,path}=folder;
+      const {item,path,tab}=folder;
       let opened=false;
       let next=`/drives/${encodeURIComponent(drive)}/${item}/children?$select=id,name,size,file,folder,lastModifiedDateTime,webUrl,eTag&$top=200`;
       while(next){
@@ -1373,9 +1388,10 @@ async function sdLoad(key,force=false){
         for(const child of page.value){
           if(child.folder&&!(item==='root'&&child.name==='Forms')&&!seen.has(child.id)){
             seen.add(child.id);
-            folders.push({item:'items/'+encodeURIComponent(child.id),path:[...path,child.name]});
+            const childItem='items/'+encodeURIComponent(child.id);
+            folders.push({item:childItem,path:[...path,child.name],tab:path.length?tab:sdTabKey(childItem,child.name)});
           }else if(child.file){
-            files.set(child.id,sdRecord(child,path));
+            files.set(child.id,sdRecord(child,path,tab));
           }
         }
         next=page['@odata.nextLink'];
@@ -1405,7 +1421,7 @@ function sdPaintCards(){
   const focused=host.contains(document.activeElement)?document.activeElement.dataset.sdView:'';
   host.innerHTML=Object.entries(SD_LIBS).map(([key,lib])=>{
     const {files,error}=SD_DATA[key];
-    const summary=key==='forms'&&files?SD_SEGS.map(seg=>seg+' '+sdCount(files.filter(f=>sdSegment(f)===seg).length)).join(' · '):lib.desc;
+    const summary=key==='forms'&&files?sdTabs().map(tab=>esc(tab.label)+' '+sdCount(files.filter(f=>sdSegment(f)===tab.id).length)).join(' · '):lib.desc;
     const count=files?`<span class="sd-total"><b>${sdCount(files.length)}</b> ไฟล์</span>`:
       `<span class="sd-summary">${error||(sdAvailable(key)?'กำลังโหลดรายการ…':'ไม่พบคลังหรือไม่มีสิทธิ์เข้าถึง')}</span>`;
     return `<a class="sd-card sd-${lib.icon}" href="./${SK_HASH[key]}" data-sd-view="${key}">
@@ -1519,9 +1535,9 @@ function sdOpenUpload(key){
   if(!folders.length){toast('ไม่พบโฟลเดอร์สำหรับอัปโหลดในหมวดนี้');return}
   const lib=SD_LIBS[key];
   const preferred=folders.findIndex(f=>state.folder?sdFolder(key,f)===state.folder:
-    key==='forms'&&f.path.length===1&&f.path[0]===state.seg);
+    key==='forms'&&f.path.length===1&&f.tab===state.seg);
   openSheet(`${shh('<button type="button" class="x" id="sd_ux">ยกเลิก</button>','อัปโหลดไฟล์','<button type="button" class="x b" id="sd_ugo" disabled>อัปโหลด</button>')}
-    <div class="vpnote">${lib.title}${key==='forms'?' · '+esc(state.seg):''}</div>
+    <div class="vpnote">${lib.title}${key==='forms'?' · '+esc(sdTabLabel(state.seg)?.label||folders.find(f=>f.path.length===1)?.path[0]||state.seg):''}</div>
     <div class="formg">
       <div class="f area"><label for="sd_up_folder">โฟลเดอร์ปลายทาง</label>
         <select id="sd_up_folder">${folders.map((f,i)=>`<option value="${i}">${esc(f.path.join(' / ')||lib.title+' (ระดับหลัก)')}</option>`).join('')}</select></div>
@@ -1558,7 +1574,7 @@ function sdOpenUpload(key){
         try{
           progress(0);
           const item=await sdUploadFile(data.drive,folder,file,progress);
-          const entry=sdRecord(item,folder.path);
+          const entry=sdRecord(item,folder.path,folder.tab);
           data.files=data.files.filter(current=>current.id!==entry.id).concat(entry);
           uploaded++;
         }catch(error){
@@ -1633,12 +1649,87 @@ function sdConfirmDelete(key,file,trigger){
   };
 }
 
+function sdManageTabs(){
+  const data=SD_DATA.forms;
+  if(!data.drive||data.loading||data.writing)return;
+  openSheet(`${shh('<button type="button" class="x" id="sd_tab_close">ปิด</button>','จัดการหมวด Form Format','<button type="button" class="x b" id="sd_tab_add">+ เพิ่มหมวด</button>')}
+    <div class="formg">${sdTabs().map((tab,i)=>`<div class="sd-tab-row">
+      <span><b>${esc(tab.label)}</b>${tab.label!==tab.name?`<small>โฟลเดอร์ ${esc(tab.name)}</small>`:''}</span>
+      <button type="button" class="cmbtn" data-sd-edit-tab="${i}" aria-label="เปลี่ยนชื่อ ${esc(tab.label)}">เปลี่ยนชื่อ</button>
+    </div>`).join('')}</div>`);
+  const tabs=sdTabs();
+  $('sd_tab_close').onclick=()=>{closeSheet();$('sd_manage')?.focus({preventScroll:true})};
+  $('sd_tab_add').onclick=()=>sdEditTab(null);
+  $('sheet').querySelectorAll('[data-sd-edit-tab]').forEach(button=>{
+    button.onclick=()=>sdEditTab(tabs[Number(button.dataset.sdEditTab)]);
+  });
+}
+function sdEditTab(tab){
+  const data=SD_DATA.forms,state=SD_FILTERS.forms;
+  if(!data.drive||data.loading||data.writing)return;
+  openSheet(`${shh('<button type="button" class="x" id="sd_tab_back">กลับ</button>',tab?'เปลี่ยนชื่อหมวด':'เพิ่มหมวดใหม่','<button type="button" class="x b" id="sd_tab_save">บันทึก</button>')}
+    <form id="sd_tab_form" class="formg"><div class="f area"><label for="sd_tab_name">ชื่อหมวด</label>
+      <input type="text" id="sd_tab_name" maxlength="255" value="${esc(tab?.label||'')}" placeholder="เช่น ฝ่ายขาย" autocomplete="off" required></div></form>
+    <div class="vpnote">${tab?'ใช้ชื่อนี้แสดงใน Sale Center ส่วนไฟล์ยังอยู่ในโฟลเดอร์เดิม':'สร้างโฟลเดอร์สำหรับหมวดนี้ใน Form Format'}</div>
+    <div class="vpnote" id="sd_tab_message" role="status"></div>`);
+  const input=$('sd_tab_name'),save=$('sd_tab_save'),back=$('sd_tab_back'),message=$('sd_tab_message');
+  back.onclick=sdManageTabs;
+  const finish=async()=>{
+    if(data.writing||data.loading)return;
+    const name=input.value.trim(),folded=sdSearchName(name);
+    if(!name){message.textContent='ใส่ชื่อหมวด';input.focus();return}
+    if(tab&&name===tab.label){sdManageTabs();return}
+    if(!tab&&(/[:"*<>?/\\|]/.test(name)||/[.]$/.test(name)||folded==='forms')){
+      message.textContent='ชื่อนี้ใช้สร้างโฟลเดอร์ SharePoint ไม่ได้';input.focus();return;
+    }
+    const duplicate=sdTabs().some(other=>other.id!==tab?.id&&sdSearchName(other.label)===folded&&
+      (tab||other.folder||other.name!==name));
+    if(duplicate){message.textContent='มีหมวดชื่อนี้อยู่แล้ว';input.focus();return}
+    const previous=tab&&sdTabLabel(tab.id);
+    if(tab&&!Array.isArray(DATA.salekpi)){message.textContent='บัญชีนี้ไม่สามารถบันทึกชื่อหมวดได้';return}
+    data.writing=true;
+    save.disabled=back.disabled=input.disabled=true;
+    message.textContent='กำลังบันทึก…';
+    const active=()=>$('sd_tab_save')===save&&$('sheet').classList.contains('on');
+    try{
+      if(tab){
+        await store.save('salekpi',{...previous,type:'sdtab',tab:tab.id,label:name});
+      }else{
+        const folder=await g(sdDrivePath(data.drive,'root/children'),{
+          method:'POST',json:{name,folder:{},'@microsoft.graph.conflictBehavior':'fail'}
+        });
+        const item='items/'+encodeURIComponent(folder.id);
+        const id=sdTabKey(item,folder.name);
+        data.folders=data.folders.filter(current=>current.item!==item).concat({item,path:[folder.name],tab:id});
+        state.seg=id;state.q=state.folder=state.ext='';state.limit=60;
+      }
+    }catch(error){
+      if(active()){
+        message.textContent=error.status===409?'มีชื่อหมวดหรือโฟลเดอร์นี้อยู่แล้ว':sdWriteError(error,'บันทึกหมวด');
+        save.disabled=back.disabled=input.disabled=false;
+      }
+      return;
+    }finally{
+      data.writing=false;
+    }
+    sdUpdateLists('forms');
+    if(active()){
+      closeSheet();
+      $('sd_manage')?.focus({preventScroll:true});
+      toast(tab?'เปลี่ยนชื่อหมวดแล้ว':'เพิ่มหมวดแล้ว');
+    }
+  };
+  save.onclick=finish;
+  $('sd_tab_form').onsubmit=e=>{e.preventDefault();finish()};
+  if(matchMedia('(pointer:fine)').matches)input.focus();
+}
+
 function renderDocumentList(key){
   const data=SD_DATA[key],main=$('main');
   const state=SD_FILTERS[key]||(SD_FILTERS[key]={q:'',seg:SD_SEGS[0],folder:'',ext:'',sort:'name',limit:60,filters:false});
   const canManage=!DEMO&&Boolean(data.drive)&&!data.loading&&!data.writing;
   const controls=`<div class="sd-navline"><a class="sd-link" id="sd_back" href="./#downloads">‹ ${SD_TITLE}</a>
-    ${data.drive?`<button type="button" class="cmbtn" id="sd_add" ${canManage?'':'disabled'}>+ อัปโหลดไฟล์</button>`:''}</div>`;
+    ${data.drive?`<div class="sd-nav-actions">${key==='forms'?`<button type="button" class="cmbtn" id="sd_manage" ${canManage?'':'disabled'}>จัดการหมวด</button>`:''}<button type="button" class="cmbtn" id="sd_add" ${canManage?'':'disabled'}>+ อัปโหลดไฟล์</button></div>`:''}</div>`;
   if(!data.files){
     const message=!sdAvailable(key)?'ไม่พบคลังเอกสารหรือบัญชีนี้ไม่มีสิทธิ์เข้าถึง':data.error||'กำลังโหลดเอกสาร…';
     main.innerHTML=`${controls}<div class="empty" role="status">${message}${data.error?'<div><button type="button" class="cmbtn" id="sd_reload">ลองอีกครั้ง</button></div>':''}</div>`;
@@ -1649,7 +1740,8 @@ function renderDocumentList(key){
   }
   const focused=main.contains(document.activeElement)?document.activeElement.id:'';
   const selection=focused==='sd_q'?[$('sd_q').selectionStart,$('sd_q').selectionEnd]:null;
-  const files=data.files;
+  const files=data.files,tabs=key==='forms'?sdTabs():[];
+  if(key==='forms'&&!tabs.some(tab=>tab.id===state.seg)){state.seg=SD_SEGS[0];state.folder=''}
   const group=key==='forms'?files.filter(file=>sdSegment(file)===state.seg):files;
   const folders=[...new Set(group.map(file=>sdFolder(key,file)))].sort(sdNameSort);
   const types=[...new Set(group.map(file=>file.ext).filter(Boolean))].sort(sdNameSort);
@@ -1657,7 +1749,7 @@ function renderDocumentList(key){
   if(!folders.includes(state.folder))state.folder='';
   if(!types.includes(state.ext))state.ext='';
   main.innerHTML=`${controls}${key==='forms'?`<div class="sd-segments" role="group" aria-label="หมวด Form Format">
-    ${SD_SEGS.map(seg=>`<button type="button" data-sd-seg="${seg}" aria-pressed="${state.seg===seg}">${seg} <span>${sdCount(files.filter(file=>sdSegment(file)===seg).length)}</span></button>`).join('')}</div>`:''}
+    ${tabs.map(tab=>`<button type="button" data-sd-seg="${esc(tab.id)}" aria-pressed="${state.seg===tab.id}">${esc(tab.label)} <span>${sdCount(files.filter(file=>sdSegment(file)===tab.id).length)}</span></button>`).join('')}</div>`:''}
     <div class="sd-search"><label>${sdIcon('search')}<input type="search" id="sd_q" aria-label="ค้นหาเอกสาร" placeholder="ค้นหาชื่อ รหัส หรือหมวด" value="${esc(state.q)}"></label>
       <button type="button" class="cmbtn" id="sd_filters" aria-controls="sd_filter_fields" aria-expanded="${state.filters}">ตัวกรอง</button></div>
     <div class="sd-filter-fields" id="sd_filter_fields" ${state.filters?'':'hidden'}>
@@ -1702,6 +1794,7 @@ function renderDocumentList(key){
   }
   $('sd_reload').onclick=()=>{sdLoad(key,true);renderDocumentList(key)};
   if($('sd_add'))$('sd_add').onclick=()=>sdOpenUpload(key);
+  if($('sd_manage'))$('sd_manage').onclick=sdManageTabs;
   $('sd_results').onclick=e=>{
     const button=e.target.closest('[data-sd-share],[data-sd-download],[data-sd-delete]');
     if(!button)return;
@@ -1719,7 +1812,7 @@ function renderDocumentList(key){
 }
 
 /* ===== KPI แผนก Sale Center (FM-QMS-01-03 · list 'Sale KPI' · นับจำนวนครั้ง ผ่านเมื่อ ≤ เป้า) ===== */
-MODS.salekpi={kind:'salekpi',list:'Sale KPI',title:'KPI Sale Center',icon:['chart','#ff9f0a'],desc:'ตัวชี้วัด · FM-QMS-01-03 · Sale Center',titleOf:r=>r.type==='cmread'?'cmread '+(r.user||''):r.type==='cm'?('CM '+(r.sum&&r.sum.cust||r.from||'')+' '+(r.sum&&r.sum.title||r.subject||'')).trim():r.type==='cmcfg'?'cmcfg':r.type==='req'?((r.no||'REQ')+' '+(r.job||'')).trim():r.type==='jd'?'JD-'+(r.code||'')+'-'+(r.title||''):r.type==='mt'?'MT-'+(r.date||''):r.type==='m'?'M-'+r.ym:r.type==='cfg'?'cfg':'CA-'+(r.date||''),fields:[],filters:[],sorts:[['x','']],search:[]};
+MODS.salekpi={kind:'salekpi',list:'Sale KPI',title:'KPI Sale Center',icon:['chart','#ff9f0a'],desc:'ตัวชี้วัด · FM-QMS-01-03 · Sale Center',titleOf:r=>r.type==='sdtab'?'Form Format · '+r.tab:r.type==='cmread'?'cmread '+(r.user||''):r.type==='cm'?('CM '+(r.sum&&r.sum.cust||r.from||'')+' '+(r.sum&&r.sum.title||r.subject||'')).trim():r.type==='cmcfg'?'cmcfg':r.type==='req'?((r.no||'REQ')+' '+(r.job||'')).trim():r.type==='jd'?'JD-'+(r.code||'')+'-'+(r.title||''):r.type==='mt'?'MT-'+(r.date||''):r.type==='m'?'M-'+r.ym:r.type==='cfg'?'cfg':'CA-'+(r.date||''),fields:[],filters:[],sorts:[['x','']],search:[]};
 const SL_DEF=[
   {n:1,name:'ความผิดพลาดของการให้ราคาขาย',full:'1. ความผิดพลาดของการให้ราคาขายจากต้นทุนประเมิน ไม่เกิน 1 ครั้ง /เดือน',proc:'ความผิดพลาดของการให้ราคาขายจากต้นทุนประเมิน ไม่เกิน 1 ครั้ง /เดือน',target:1,sheet:'การประเมินผิด'},
   {n:2,name:'ความผิดพลาดของการตรวจสอบข้อมูล',full:'2. ความผิดพลาดของการตรวจสอบข้อมูล ไม่เกิน 3 ครั้ง/เดือน',proc:'ความผิดพลาดของการตรวจสอบข้อมูล ไม่เกิน 3 ครั้ง /เดือน',target:3,sheet:'ตรวจสอบข้อมูลผิด'}
@@ -2517,7 +2610,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.26';
+const SK_BUILD='2026-11-29.27';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
