@@ -664,9 +664,79 @@ function pinPopupAction(id){
   if(row.classList.contains('actions')&&!row.children.length&&row.id!=='exActs')row.remove();
 }
 function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');editing=null;attachCtx=null;if(pdfCtl){pdfCtl.abort();pdfCtl=null}}
-function openCatalogSheet(){openSheet(`<h2>Catalog Roller · Interroll</h2><div class="meta">คลังความรู้ · Catalog PDF, ตาราง Roller, EC5000, สูตรคำนวณมอเตอร์</div>
-  <iframe src="./interroll.html" title="Catalog Roller" style="width:100%;height:70vh;border:0;border-radius:12px;background:var(--bg)"></iframe>
-  <div class="actions"><button class="btn" onclick="closeSheet()">ปิด</button></div>`)}
+function openCatalogSheet(){
+  const PDFS=[
+   ['Conveyor Rollers Catalog (EN)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Rollers/Conveyor_Roller_Catalog_EN.pdf'],
+   ['RollerDrive & Controls Catalog','https://www.interroll.com/fileadmin/Downloads/Catalogs/RollerDrive_and_Controls/DC_Platform_EN.pdf'],
+   ['Technical Information (Planning)','https://www.interroll.com/fileadmin/products/product_data/Rollers_Technical_Information_Planning/Technical_information.pdf'],
+   ['High Performance Platform (HPP)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_MCP/HPP/Katalog_HighPerformanceConveyorPlatform_EN.pdf'],
+   ['Modular Conveyor Platform (MCP)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_MCP/Interroll_Foerdermodule_MCP-Katalog_EN.pdf'],
+   ['Special Hygienic Conveyor (SHC)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_SHC/Catalogs/SHC_Catalog_EN.pdf'],
+   ['Series 1700 Universal Roller','https://www.interroll.com/fileadmin/products/product_data/Roller-series-1700/Series_1700_EN.pdf']];
+  const CLASSES=[['Lightweight','1100, 1500, 1700 light, 3500 light','150–180 N','16–50'],['Medium-duty','1200, 1700, 3500, 3800, 3870','500–2000 N','30–80'],['Heavy-duty','1450, 3950','5000 N','60–89']];
+  const TYPES=[['Gravity','1100','Non-driven, low cost'],['Universal','1700','Driven & non-driven, มากที่สุด'],['Fixed Drive','3500','Driven conveyors'],['Friction','3800','Friction conveyor'],['Tapered','1700KXO, 3500KXO','Curves'],['Steel','1200','Extreme temperature'],['Magnetic Speed Controller','MSC 50','Gravity speed control']];
+  const PLATFORMS=[['1100','Gravity, polymer wheels'],['1200','Steel, extreme temp'],['1450','Heavy-duty'],['1700','Universal, มากที่สุด']];
+  const SPEC=[['Mechanical power','32 W'],['Rated voltage','24 V DC (18–28 V)'],['Rated current','2.0 A'],['Noise','55 dB(A)'],['Protection','IP54 / IP66']];
+  const STEPS=[['Q = ρ × A × v × 3600 (kg/hr)','น้ำหนักบรรทุกต่อชั่วโมง'],['F = μ × W × g × cos(θ) + W × g × sin(θ)','แรงเสียดทานและแรงตามความลาดเอียง'],['P = (F × v) / 1000 (kW)','กำลังที่ต้องใช้ ไม่รวมประสิทธิภาพ'],['P_motor = P / η (kW)','กำลังมอเตอร์จริง η = 0.85–0.92'],['T = P × 60 / (2π × n) (N·m)','แรงบิดที่ต้องการ'],['v = π × D × n / 60 (m/s)','ความเร็วสายพานจากเส้นผ่านศูนย์กลางและรอบ'],['P_selected ≥ P_motor × SF','กำลังขั้นต่ำที่เลือก SF = 1.25–1.5']];
+  const REFS=[['μ (belt-roller)','0.02–0.05'],['μ (belt-material)','0.3–0.6'],['η (gearbox+motor)','0.85–0.92'],['Safety Factor','1.25–1.5'],['Belt speed','0.5–4 m/s'],['Roller diameter','50–200 mm']];
+  const FIELDS=[['rho','ρ (kg/m³)',300],['area','A (m²)',0.5],['v','v (m/s)',1],['mu','μ',0.04],['w','W (kg)',50],['theta','θ (องศา)',0],['eta','η',0.9],['sf','SF',1.3],['d','D (m)',0.05],['n','n (rpm)',60]];
+  const cell=c=>typeof c==='string'?'<td>'+esc(c)+'</td>':'<td>'+c.h+'</td>';
+  const row=r=>'<tr>'+r.map(cell).join('')+'</tr>';
+  const table=(h,rows)=>`<div class="irw"><table><thead><tr>${h.map(x=>'<th>'+esc(x)+'</th>').join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
+  const pdfRows=PDFS.map(p=>[p[0],{h:`<a href="${esc(p[1])}" target="_blank" rel="noopener">เปิด PDF ↗</a>`}]);
+  const css=`<style>
+  #sheet .irhead{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 10px;margin-bottom:6px}
+  #sheet .irhead h2{flex:1;margin:0;font-size:18px;font-weight:800}
+  #sheet .irclose{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  #sheet .irmeta{color:var(--muted);font-size:12.5px;margin-bottom:8px}
+  #sheet .irc{font-size:13px;line-height:1.55;padding-bottom:8px}
+  #sheet .irc h3{font-size:15px;margin:18px 0 8px;font-weight:800}
+  #sheet .irc .irw{overflow:auto;border:1px solid var(--line);border-radius:12px}
+  #sheet .irc table{border-collapse:collapse;width:100%;font-size:13px}
+  #sheet .irc th,#sheet .irc td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  #sheet .irc th{background:var(--card);color:var(--muted);font-size:12px;white-space:nowrap}
+  #sheet .irc tr:last-child td{border-bottom:0}
+  #sheet .irc .irspec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  #sheet .irc .irspec div{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card)}
+  #sheet .irc .irspec b{display:block;font-size:17px}
+  #sheet .irc .irspec span{color:var(--muted);font-size:12px}
+  #sheet .irc .irsteps{counter-reset:s;margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  #sheet .irc .irsteps li{counter-increment:s;position:relative;padding:9px 12px 9px 42px;border-bottom:1px solid var(--line)}
+  #sheet .irc .irsteps li:before{content:counter(s);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#0a7a45;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+  #sheet .irc .irsteps li:last-child{border-bottom:0}
+  #sheet .irc code{background:var(--card);border-radius:6px;padding:2px 6px;font-size:12.5px}
+  #sheet .irc .irgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  #sheet .irc .irgrid label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+  #sheet .irc .irgrid input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:var(--bg);color:var(--ink);font:inherit}
+  #sheet .irc .ircalc{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  #sheet .irc .irbtn{border:0;background:#0a7a45;color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}
+  #sheet .irc .irout{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap}
+  #sheet .irc .irnote{font-size:12px;color:var(--muted);margin-top:8px}
+  @media(max-width:600px){#sheet .irc .irw table{min-width:560px}}
+  </style>`;
+  openSheet(css+`<div class="irhead"><h2>Catalog Roller · Interroll</h2><button class="irclose" id="irc_x" type="button">ปิด</button></div>
+  <div class="irmeta">คลังความรู้ · ข้อมูลอ้างอิงสำหรับทีมขาย/ฝ่ายปฏิบัติการ</div>
+  <div class="irc">
+  <h3>📄 ลิงก์ Catalog PDF</h3>${table(['รายการ','ลิงก์'],pdfRows)}
+  <h3>⚖️ กลุ่มผลิตภัณฑ์ (Weight Class)</h3>${table(['น้ำหนัก','Series','Max Load','เส้นผ่านศูนย์กลาง (mm)'],CLASSES)}
+  <h3>⚙️ ประเภท Roller</h3>${table(['ประเภท','Series','การใช้งาน'],TYPES)}
+  <h3>🧩 แพลตฟอร์ม (Platform)</h3>${table(['Platform','ใช้กับ'],PLATFORMS)}
+  <h3>🔋 RollerDrive EC5000 (24/48V)</h3><div class="irspec">${SPEC.map(s=>`<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
+  <h3>🧮 ขั้นตอนคำนวณมอเตอร์ Conveyor</h3><ol class="irsteps">${STEPS.map(s=>`<li><code>${esc(s[0])}</code><br><span class="irnote">${esc(s[1])}</span></li>`).join('')}</ol>
+  <div class="ircalc"><b>เครื่องคำนวณอย่างรวดเร็ว</b><div class="irgrid" style="margin-top:10px">${FIELDS.map(f=>`<div><label>${esc(f[1])}</label><input id="irc_f_${f[0]}" type="number" step="any" value="${f[2]}"></div>`).join('')}</div><button class="irbtn" id="irc_calc" type="button">คำนวณ</button><div class="irout" id="irc_out">กรอกค่าด้านบนแล้วกดคำนวณ</div><div class="irnote">ผลลัพธ์เป็นการประมาณการเบื้องต้น ต้องตรวจสอบโดยวิศวกรก่อนเลือกมอเตอร์จริง</div></div>
+  <h3>📌 ค่าอ้างอิง</h3>${table(['พารามิเตอร์','ค่า'],REFS)}<div class="irnote">ข้อมูลสรุปจากไฟล์ <code>interroll-catalog.md</code> ที่ Friday ส่งมา</div>
+  </div>`);
+  $('irc_x').onclick=closeSheet;
+  $('irc_calc').onclick=()=>{
+    const V=k=>Number($('irc_f_'+k).value)||0,g=9.81,rad=V('theta')*Math.PI/180;
+    const Q=V('rho')*V('area')*V('v')*3600;
+    const F=V('mu')*V('w')*g*Math.cos(rad)+V('w')*g*Math.sin(rad);
+    const P=F*V('v')/1000,Pm=P/V('eta'),T=V('v')>0?Pm*1000*60/(2*Math.PI*(V('v')/(Math.PI*V('d'))*60)):0;
+    const vCheck=Math.PI*V('d')*V('n')/60,Ps=Pm*V('sf');
+    $('irc_out').textContent=`Q = ${Q.toFixed(0)} kg/hr\nF = ${F.toFixed(1)} N\nP = ${P.toFixed(3)} kW\nP_motor = ${Pm.toFixed(3)} kW\nT = ${T.toFixed(2)} N·m\nv (จาก D,n) = ${vCheck.toFixed(2)} m/s\nP_selected ≥ ${Ps.toFixed(3)} kW`;
+  };
+}
+
 $('scrim').onclick=closeSheet;
 
 function openEditor(id){
@@ -1407,7 +1477,7 @@ $('menuBtn').onclick=openMenu;
 init();
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.59';
+const SK_BUILD='2026-11-29.60';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
