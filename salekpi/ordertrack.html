@@ -662,7 +662,7 @@ document.addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();d
 init();
 
 /* ===== auto-update ===== */
-const SK_BUILD='2026-11-29.56';
+const SK_BUILD='2026-11-29.57';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'ordertrack.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -687,7 +687,7 @@ const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#c
  {k:'orders',href:'./ordertrack.html',t:'ติดตามออเดอร์',s:'ออเดอร์',ic:'so',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
-];
+ {k:'catalog',href:'./interroll.html',t:'Catalog Roller',s:'Catalog',ic:'req',g:3}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
@@ -698,7 +698,8 @@ const it=m=>`<li><a class="nvit" href="${m.href}" data-nv="${m.k}" data-tip="${m
 const html=`<nav class="nvside" id="nvside" aria-label="เมนูหลัก"><div class="nvhead"><div class="nvbrand"><b>Sale Center</b><span>Union Belt · UNB</span></div><span class="nvmono" role="img" aria-label="Sale Center">SC</span>
 <button type="button" class="nvtog" id="nvtog" aria-controls="nvside"></button><button type="button" class="nvx" id="nvclose" aria-label="ปิดเมนู">${svg('x')}</button></div>
 <div class="nvgh" id="nvg1">งานหลัก</div><ul aria-labelledby="nvg1">${M.filter(m=>m.g===1).map(it).join('')}</ul>
-<div class="nvgh" id="nvg2">เอกสารแผนก</div><ul aria-labelledby="nvg2">${M.filter(m=>m.g===2).map(it).join('')}</ul></nav>
+<div class="nvgh" id="nvg2">เอกสารแผนก</div><ul aria-labelledby="nvg2">${M.filter(m=>m.g===2).map(it).join('')}</ul>
+<div class="nvgh" id="nvg3">คลังความรู้</div><ul aria-labelledby="nvg3">${M.filter(m=>m.g===3).map(it).join('')}</ul></nav>
 <nav class="nvbar" aria-label="เมนูด่วน">${M.filter(m=>m.g===1).map(m=>`<a class="nvtab" href="${m.href}" data-nv="${m.k}">${svg(m.ic)}<span>${m.s}</span></a>`).join('')}<button type="button" class="nvtab" id="nvmore" aria-haspopup="dialog" aria-expanded="false" aria-controls="nvside">${svg('menu')}<span>เมนู</span></button></nav>
 <div class="nvscrim" id="nvscrim" hidden></div><div class="nvtip" id="nvtip" role="tooltip" hidden></div>`;
 document.body.insertAdjacentHTML('beforeend',html);document.body.classList.add('hasnav');
