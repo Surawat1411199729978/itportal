@@ -36,6 +36,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:640px){.node{width:190px}.canvas{width:4000px}}
 </style>
+<link rel="stylesheet" href="./apple.css?v=2026-11-29.62">
 </head>
 <body>
 <header>
@@ -198,7 +199,7 @@ $('canvas').addEventListener('pointermove',e=>{
   const L=$('lines');L.innerHTML=L.innerHTML});
 $('canvas').addEventListener('pointerup',()=>{if(drag){save();drag=null;render()}});
 load();setMode('view');
-const SK_BUILD='2026-11-29.52';
+const SK_BUILD='2026-11-29.62';
 </script>
 </body>
 </html>

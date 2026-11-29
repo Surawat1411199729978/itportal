@@ -398,7 +398,8 @@ main{max-width:1040px!important}
   header .search input{background:#1a2238!important;color:#eef1ff!important}
 }
 @media print{body{background:#fff!important}header{background:#15203a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ot-wrap,.ot-report,.stats .stat,.ot-drop{box-shadow:none!important}}
-</style></head>
+</style><link rel="stylesheet" href="./apple.css?v=2026-11-29.62">
+</head>
 <body>
 <header>
   <div class="top">
@@ -800,7 +801,7 @@ document.addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();d
 init();
 
 /* ===== auto-update ===== */
-const SK_BUILD='2026-11-29.61';
+const SK_BUILD='2026-11-29.62';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'ordertrack.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});

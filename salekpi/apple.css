@@ -1,0 +1,116 @@
+/* Sale Center · Apple-like design system (loaded last on every page) */
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --muted:#6e6e73;
+  --faint:#8e8e93; --line:rgba(60,60,67,.14); --fill:rgba(118,118,128,.12);
+  --acc:#0071e3; --acc-soft:rgba(0,113,227,.10);
+  --accent:#0071e3; --accent-ink:#ffffff; --blue:#0071e3;
+  --ok:#34c759; --warn:#ff9f0a; --bad:#ff3b30; --danger:#ff3b30;
+  --ap-radius:18px; --ap-shadow:0 6px 24px rgba(0,0,0,.06);
+  --ap-blur:saturate(180%) blur(20px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989f; --muted:#98989f;
+    --faint:#8d8d93; --line:rgba(84,84,88,.6); --fill:rgba(118,118,128,.24);
+    --acc:#0a84ff; --acc-soft:rgba(10,132,255,.18);
+    --accent:#0a84ff; --accent-ink:#ffffff; --blue:#0a84ff;
+    --ok:#30d158; --warn:#ff9f0a; --bad:#ff453a; --danger:#ff453a;
+    --ap-shadow:0 6px 24px rgba(0,0,0,.4);
+  }
+}
+html,body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Noto Sans Thai",sans-serif!important;
+  -webkit-font-smoothing:antialiased!important; letter-spacing:-.01em;
+}
+body{background:var(--bg)!important;color:var(--ink)!important}
+h1,h2,h3,h4{font-weight:600!important;letter-spacing:-.02em!important}
+a{color:var(--acc)!important}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid rgba(0,113,227,.45)!important;outline-offset:2px}
+
+/* Frosted navigation / header bars */
+header,.nvside,.nvbar{
+  background:color-mix(in srgb,var(--card) 78%,transparent)!important;
+  backdrop-filter:var(--ap-blur)!important; -webkit-backdrop-filter:var(--ap-blur)!important;
+  border-color:var(--line)!important;
+}
+.nvside{border-right:1px solid var(--line)!important}
+.nvit,.nvtab{border-radius:12px!important;color:var(--ink)!important}
+.nvit[aria-current="page"],.nvtab[aria-current="page"]{color:var(--acc)!important}
+header,header *{color:var(--ink)!important}
+header .eyebrow{color:var(--acc)!important}
+header .sync,header .sync *{color:var(--muted)!important}
+header .iconbtn{color:var(--ink)!important;background:var(--fill)!important}
+header .search input{color:var(--ink)!important;background:var(--fill)!important}
+.nvit[aria-current="page"],.nvtab[aria-current="page"]{background:var(--acc-soft)!important;color:var(--acc)!important}
+.nvgh{color:var(--faint)!important;letter-spacing:.06em!important;text-transform:uppercase!important;font-size:11px!important}
+
+/* Cards, panels, report sections */
+.stat,.stats .stat,.ot-wrap,.ot-report,.ot-drop,.table-card,.card,.ex,.ircalc,.ltable,.so,.fileitem{
+  background:var(--card)!important;
+  border:1px solid var(--line)!important;
+  border-radius:var(--ap-radius)!important;
+  box-shadow:var(--ap-shadow)!important;
+}
+.ot-report,.ot-wrap,.table-card,.card{overflow:hidden}
+.stat .n{font-weight:600!important;letter-spacing:-.03em!important}
+.stat .l,.ot-sum,.hint,.irnote,.note,.domain{color:var(--muted)!important}
+
+/* Tables */
+.ot-table th,#sheet .irc th,table thead th{
+  background:rgba(118,118,128,.06)!important;
+  color:var(--muted)!important;
+  font-size:11px!important; letter-spacing:.06em!important; text-transform:uppercase!important;
+  font-weight:600!important;
+}
+.ot-table tr:hover td,#sheet .irc tr:hover td,tbody tr:hover{background:rgba(0,113,227,.04)!important}
+.ot-no{color:var(--acc)!important}
+.ot-pill{border-radius:999px!important;background:var(--fill)!important;border:1px solid var(--line)!important;color:var(--muted)!important}
+.ot-pill.late{background:rgba(255,59,48,.12)!important;color:var(--bad)!important;border-color:transparent!important}
+.ot-pill.urgent{background:rgba(255,159,10,.14)!important;color:#a05a00!important;border-color:transparent!important}
+.ot-pill.watch{background:var(--acc-soft)!important;color:var(--acc)!important;border-color:transparent!important}
+.ot-pill.ok{background:rgba(52,199,89,.14)!important;color:#248a3d!important;border-color:transparent!important}
+
+/* Pill buttons in Apple blue */
+button,.btn{border-radius:999px!important}
+.btn.pri,.fab,.irbtn,.donebtn{
+  background:var(--acc)!important; color:#fff!important; border-color:transparent!important;
+  box-shadow:0 6px 20px rgba(0,113,227,.24)!important;
+  font-weight:600!important;
+}
+.ot-drop button{flex:none!important}
+#sheet .irc .irpb{
+  background:var(--acc-soft)!important; color:var(--acc)!important; border:0!important;
+  border-radius:999px!important; font-weight:600!important;
+}
+#sheet .irc .irpb:hover{background:rgba(0,113,227,.18)!important;text-decoration:none!important}
+#sheet .irc .irpb[data-view]::after{content:" ↗";font-size:12px}
+.link-po{color:var(--acc)!important}
+.count,.ot-pill{font-weight:600!important}
+
+/* Sheets / popups: frosted title bar */
+#sheet .irhead{
+  background:color-mix(in srgb,var(--card) 82%,transparent)!important;
+  backdrop-filter:var(--ap-blur)!important; -webkit-backdrop-filter:var(--ap-blur)!important;
+  border-bottom:1px solid var(--line)!important; color:var(--ink)!important;
+  border-radius:0!important; margin:0 0 12px!important; padding:10px 0!important;
+}
+#sheet .irhead h2{color:var(--ink)!important;font-weight:600!important}
+#sheet .irclose{background:var(--fill)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important}
+.sheet.sale-popup,.sale-popup{background:var(--card)!important;border-radius:22px!important;box-shadow:0 20px 70px rgba(0,0,0,.22)!important}
+
+/* Small details */
+.toast{border-radius:999px!important;box-shadow:0 8px 30px rgba(0,0,0,.18)!important}
+input,textarea,select{border-radius:12px!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(118,118,128,.35);border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+
+@media (max-width:720px){
+  header{padding-left:16px!important;padding-right:16px!important}
+  .stat,.ot-wrap,.ot-report{padding-left:14px!important;padding-right:14px!important}
+}
+@media print{
+  body{background:#fff!important}
+  header,.nvside,.nvbar{background:#fff!important;backdrop-filter:none!important}
+  .stat,.ot-wrap,.ot-report,.table-card,.card{box-shadow:none!important;border-color:#ddd!important}
+}
