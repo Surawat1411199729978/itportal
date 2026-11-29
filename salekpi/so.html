@@ -91,7 +91,6 @@ main{padding:20px 16px calc(var(--safe-b) + 100px);max-width:780px;margin:0 auto
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bg);border-radius:28px 28px 0 0;max-height:92vh;overflow-y:auto;
   transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:8px 20px calc(var(--safe-b) + 20px);max-width:780px;margin:0 auto}
 .sheet.on{transform:none}
-.grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 14px}
 .sheet h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
 .sheet .meta{font-size:12.5px;color:var(--muted);margin-bottom:18px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
@@ -337,6 +336,8 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .sheet:not(.on){box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.nvit,.nvtab,.nvit .nvl,.nvgh{transition:none!important}html.nvanim .nvside,html.nvanim body.hasnav,html.nvanim body.hasnav .sheet,.nvside,.nvside.open{transition:none!important}}
 </style>
+<link rel="stylesheet" href="./popup.css?v=2026-11-29.23">
+<script src="./popup.js?v=2026-11-29.23"></script>
 </head>
 <body>
 <header>
@@ -363,9 +364,9 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 <button class="fab" id="addBtn" aria-label="เพิ่มรายการ"><b>+</b><span id="fabTxt">เพิ่มรายการ</span></button>
 
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet"></div>
+<div class="sheet sale-popup" id="sheet" role="dialog"></div>
 <div class="toast" id="toast"></div>
-<div class="viewer" id="viewer"><div class="viewer-h"><b id="vName"></b><a id="vOpen" href="#" target="_blank" rel="noopener">เปิดนอกแอป</a><button id="vClose">ปิด</button></div><div class="viewer-b" id="vBody"></div></div>
+<div class="viewer sale-popup sale-popup-fill" id="viewer" role="dialog" aria-labelledby="vName"><div class="viewer-h"><b id="vName"></b><a id="vOpen" href="#" target="_blank" rel="noopener">เปิดนอกแอป</a><button id="vClose">ปิด</button></div><div class="viewer-b" id="vBody"></div></div>
 <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
 <input type="file" id="pdfIn" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="pdfRead" accept="application/pdf,.pdf" multiple hidden>
@@ -633,7 +634,32 @@ function rowHTML(it){
 }
 
 /* ---------- sheet: edit ---------- */
-function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheet').scrollTop=0;$('sheet').classList.add('on');$('scrim').classList.add('on')}
+function openSheet(html){
+  const sheet=$('sheet');
+  sheet.innerHTML=html;
+  const heading=sheet.firstElementChild;
+  if(heading?.tagName==='H2'){
+    heading.id='so_popup_title';
+    sheet.setAttribute('aria-labelledby',heading.id);
+    const header=document.createElement('div');
+    header.className='so-popup-head';
+    header.innerHTML='<button type="button" class="so-popup-close" id="so_popup_close">ปิด</button><span id="so_popup_action"></span>';
+    sheet.prepend(header);
+    $('so_popup_close').after(heading);
+    $('so_popup_close').onclick=closeSheet;
+  }
+  sheet.classList.add('on');
+  $('scrim').classList.add('on');
+  sheet.scrollTop=0;
+  SalePopup.fit();
+}
+function pinPopupAction(id){
+  const action=$(id),slot=$('so_popup_action');
+  if(!action||!slot)return;
+  const row=action.parentElement;
+  slot.replaceChildren(action);
+  if(row.classList.contains('actions')&&!row.children.length&&row.id!=='exActs')row.remove();
+}
 function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');editing=null;attachCtx=null;if(pdfCtl){pdfCtl.abort();pdfCtl=null}}
 $('scrim').onclick=closeSheet;
 
@@ -669,6 +695,7 @@ function openEditor(id){
     <div class="actions"><button class="btn" id="e_cancel">ยกเลิก</button>${isNew?'':`<button class="btn del" id="e_delbtn">ลบรายการ</button>`}</div>
     <div class="confirm" id="e_confirm">ลบรายการนี้ถาวร?<div class="actions"><button class="btn" id="e_no">ไม่ลบ</button><button class="btn del" id="e_yes">ลบ</button></div></div>
   `);
+  pinPopupAction('e_save');
   refreshFiles();
   const qtyOf=()=>isNew?num($('e_qty').value):num(it.qty);
   const upd=()=>{$('remainHint').textContent='คงค้าง '+fmt(Math.max(0,qtyOf()-num($('e_del').value)))};
@@ -798,6 +825,7 @@ function openSOPaste(){
   <div class="f"><textarea id="so_txt" style="min-height:40vh;font-size:13px" placeholder="13/11/2569	SOB6911-117	QT6911-04882	2112795925	C-2369	…	2,782.00	Open"></textarea></div>
   <div id="so_prev" class="hint" style="margin-top:8px"></div>
   <div class="actions"><button class="btn" id="so_cancel">ยกเลิก</button><button class="btn pri" id="so_go">นำเข้า</button></div>`);
+  pinPopupAction('so_go');
   $('so_cancel').onclick=closeSheet;
   const prev=()=>{const r=parseSO($('so_txt').value);$('so_prev').textContent=r.rows.length?`พบ ${r.rows.length} SO · ตรงกับรายการในแอป ${r.matchedItems.length} รายการ`+(r.unmatched.length?` · ไม่พบ P/O: ${r.unmatched.join(', ')}`:''):''};
   $('so_txt').oninput=prev;
@@ -919,6 +947,7 @@ function openSOEditor(id){
     <div class="actions"><button class="btn" id="s_cancel">ยกเลิก</button><button class="btn pri" id="s_save">บันทึก</button></div>
     <div class="actions"><button class="btn del" id="s_del">ลบ SO นี้</button></div>
     <div class="confirm" id="s_confirm">ลบ ${esc(s.so)} ออกจากเช็คลิสต์?<div class="actions"><button class="btn" id="s_no">ไม่ลบ</button><button class="btn del" id="s_yes">ลบ</button></div></div>`);
+  pinPopupAction('s_save');
   refreshFiles();
   $('sseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;st=b.dataset.s;
     $('sseg').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.style.background=on?`var(${SOMAP[x.dataset.s].v})`:''})};
@@ -1202,7 +1231,7 @@ async function openViewer(fid,name){
   const tok=++viewTok;
   $('vName').textContent=name||'PDF';$('vOpen').href=(fileRecOf(fid)||{}).url||spFolderUrl||'#';
   $('vBody').innerHTML='<div class="msg"><span class="spin"></span> กำลังเปิดไฟล์…</div>';
-  $('viewer').classList.add('on');document.body.style.overflow='hidden';
+  $('viewer').classList.add('on');SalePopup.fit();
   try{
     const lib=window.pdfjsLib;if(!lib)throw 0;
     lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -1220,7 +1249,7 @@ async function openViewer(fid,name){
     }
   }catch(e){if(tok===viewTok)$('vBody').innerHTML='<div class="msg">เปิดไฟล์ในแอปไม่ได้<br>กด “เปิดนอกแอป” ด้านบน</div>'}
 }
-function closeViewer(){viewTok++;$('viewer').classList.remove('on');document.body.style.overflow='';$('vBody').innerHTML=''}
+function closeViewer(){viewTok++;$('viewer').classList.remove('on');$('vBody').innerHTML=''}
 $('vClose').onclick=closeViewer;
 
 $('pdfRead').onchange=e=>{const fs=[...e.target.files];e.target.value='';readPdfFiles(fs)};
@@ -1267,7 +1296,10 @@ function showExtracted(results){
   $('exList').querySelectorAll('[data-on]').forEach(c=>c.onchange=()=>c.closest('.ex').classList.toggle('off',!c.checked));
   $('exActs').innerHTML=ok.length?`<button class="btn" id="exCancel">ยกเลิก</button><button class="btn pri" id="exSave">บันทึก ${ok.length} SO</button>`:`<button class="btn" id="exCancel">ปิด</button>`;
   $('exCancel').onclick=closeSheet;
-  if($('exSave'))$('exSave').onclick=()=>saveExtracted(results);
+  if($('exSave')){
+    pinPopupAction('exSave');
+    $('exSave').onclick=()=>saveExtracted(results);
+  }
 }
 async function saveExtracted(results){
   const picks=[];
@@ -1337,8 +1369,8 @@ $('menuBtn').onclick=openMenu;
 init();
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-25.9';
-async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
+const SK_BUILD='2026-11-29.23';
+async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
 </script>
