@@ -588,13 +588,13 @@ function openSheet(html,fill=false){
 function closeSheet(){skDirty=false;$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
 function openCatalogSheet(){
   const PDFS=[
-   ['Conveyor Rollers Catalog (EN)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Rollers/Conveyor_Roller_Catalog_EN.pdf'],
-   ['RollerDrive & Controls Catalog','https://www.interroll.com/fileadmin/Downloads/Catalogs/RollerDrive_and_Controls/DC_Platform_EN.pdf'],
-   ['Technical Information (Planning)','https://www.interroll.com/fileadmin/products/product_data/Rollers_Technical_Information_Planning/Technical_information.pdf'],
-   ['High Performance Platform (HPP)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_MCP/HPP/Katalog_HighPerformanceConveyorPlatform_EN.pdf'],
-   ['Modular Conveyor Platform (MCP)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_MCP/Interroll_Foerdermodule_MCP-Katalog_EN.pdf'],
-   ['Special Hygienic Conveyor (SHC)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_SHC/Catalogs/SHC_Catalog_EN.pdf'],
-   ['Series 1700 Universal Roller','https://www.interroll.com/fileadmin/products/product_data/Roller-series-1700/Series_1700_EN.pdf']];
+   ['Conveyor Rollers Catalog (EN)','./catalog/Conveyor_Roller_Catalog_EN.pdf'],
+   ['RollerDrive & Controls Catalog','./catalog/DC_Platform_EN.pdf'],
+   ['Technical Information (Planning)','./catalog/Technical_information.pdf'],
+   ['High Performance Platform (HPP)','./catalog/Katalog_HighPerformanceConveyorPlatform_EN.pdf'],
+   ['Modular Conveyor Platform (MCP)','./catalog/Interroll_Foerdermodule_MCP-Katalog_EN.pdf'],
+   ['Special Hygienic Conveyor (SHC)','./catalog/SHC_Catalog_EN.pdf'],
+   ['Series 1700 Universal Roller','./catalog/Series_1700_EN.pdf']];
   const CLASSES=[['Lightweight','1100, 1500, 1700 light, 3500 light','150–180 N','16–50'],['Medium-duty','1200, 1700, 3500, 3800, 3870','500–2000 N','30–80'],['Heavy-duty','1450, 3950','5000 N','60–89']];
   const TYPES=[['Gravity','1100','Non-driven, low cost'],['Universal','1700','Driven & non-driven, มากที่สุด'],['Fixed Drive','3500','Driven conveyors'],['Friction','3800','Friction conveyor'],['Tapered','1700KXO, 3500KXO','Curves'],['Steel','1200','Extreme temperature'],['Magnetic Speed Controller','MSC 50','Gravity speed control']];
   const PLATFORMS=[['1100','Gravity, polymer wheels'],['1200','Steel, extreme temp'],['1450','Heavy-duty'],['1700','Universal, มากที่สุด']];
@@ -652,7 +652,7 @@ function openCatalogSheet(){
   </div>`);
   $('irc_x').onclick=closeSheet;
   document.querySelectorAll('#sheet [data-view]').forEach(b=>b.onclick=()=>window.open(b.dataset.view,'_blank','noopener'));
-  document.querySelectorAll('#sheet [data-share]').forEach(b=>b.onclick=async()=>{const u=b.dataset.share,t=b.dataset.name||'Catalog PDF';if(navigator.share){try{await navigator.share({title:t,url:u});return}catch(_){}}try{await navigator.clipboard.writeText(u);toast('คัดลอกลิงก์แล้ว')}catch(_){prompt('คัดลอกลิงก์',u)}});
+  document.querySelectorAll('#sheet [data-share]').forEach(b=>b.onclick=async()=>{const u=new URL(b.dataset.share,location.href).href,t=b.dataset.name||'Catalog PDF';if(navigator.share){try{await navigator.share({title:t,url:u});return}catch(_){}}try{await navigator.clipboard.writeText(u);toast('คัดลอกลิงก์แล้ว')}catch(_){prompt('คัดลอกลิงก์',u)}});
   document.querySelectorAll('#sheet [data-dl]').forEach(b=>b.onclick=async()=>{const u=b.dataset.dl,n=(b.dataset.name||'catalog').replace(/[^\w\- ]+/g,'_');try{const r=await fetch(u);if(!r.ok)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=n+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}catch(_){window.open(u,'_blank','noopener');toast('เปิดไฟล์แล้ว · ใช้ “บันทึกเป็น” เพื่อดาวโหลด')}});
   $('irc_calc').onclick=()=>{
     const V=k=>Number($('irc_f_'+k).value)||0,g=9.81,rad=V('theta')*Math.PI/180;
@@ -2766,7 +2766,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.64';
+const SK_BUILD='2026-11-29.66';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});

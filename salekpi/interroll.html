@@ -83,13 +83,13 @@ code{background:var(--card);border-radius:6px;padding:2px 6px;font-size:12.5px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PDFS=[
- ['Conveyor Rollers Catalog (EN)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Rollers/Conveyor_Roller_Catalog_EN.pdf'],
- ['RollerDrive & Controls Catalog','https://www.interroll.com/fileadmin/Downloads/Catalogs/RollerDrive_and_Controls/DC_Platform_EN.pdf'],
- ['Technical Information (Planning)','https://www.interroll.com/fileadmin/products/product_data/Rollers_Technical_Information_Planning/Technical_information.pdf'],
- ['High Performance Platform (HPP)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_MCP/HPP/Katalog_HighPerformanceConveyorPlatform_EN.pdf'],
- ['Modular Conveyor Platform (MCP)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_MCP/Interroll_Foerdermodule_MCP-Katalog_EN.pdf'],
- ['Special Hygienic Conveyor (SHC)','https://www.interroll.com/fileadmin/Downloads/Catalogs/Conveyors_SHC/Catalogs/SHC_Catalog_EN.pdf'],
- ['Series 1700 Universal Roller','https://www.interroll.com/fileadmin/products/product_data/Roller-series-1700/Series_1700_EN.pdf']
+ ['Conveyor Rollers Catalog (EN)','./catalog/Conveyor_Roller_Catalog_EN.pdf'],
+ ['RollerDrive & Controls Catalog','./catalog/DC_Platform_EN.pdf'],
+ ['Technical Information (Planning)','./catalog/Technical_information.pdf'],
+ ['High Performance Platform (HPP)','./catalog/Katalog_HighPerformanceConveyorPlatform_EN.pdf'],
+ ['Modular Conveyor Platform (MCP)','./catalog/Interroll_Foerdermodule_MCP-Katalog_EN.pdf'],
+ ['Special Hygienic Conveyor (SHC)','./catalog/SHC_Catalog_EN.pdf'],
+ ['Series 1700 Universal Roller','./catalog/Series_1700_EN.pdf']
 ];
 const CLASSES=[
  ['Lightweight','1100, 1500, 1700 light, 3500 light','150–180 N','16–50'],
@@ -131,7 +131,7 @@ $('calcBtn').onclick=()=>{
   const P=F*V('v')/1000,Pm=P/V('eta'),T=V('v')>0?Pm*1000*60/(2*Math.PI*(V('v')/(Math.PI*V('d'))*60)):0;
   const vCheck=Math.PI*V('d')*V('n')/60,Ps=Pm*V('sf');
   $('calcOut').textContent=`Q = ${Q.toFixed(0)} kg/hr\nF = ${F.toFixed(1)} N\nP = ${P.toFixed(3)} kW\nP_motor = ${Pm.toFixed(3)} kW\nT = ${T.toFixed(2)} N·m\nv (จาก D,n) = ${vCheck.toFixed(2)} m/s\nP_selected ≥ ${Ps.toFixed(3)} kW`};
-const SK_BUILD='2026-11-29.62';
+const SK_BUILD='2026-11-29.66';
 </script>
 </body>
 </html>
