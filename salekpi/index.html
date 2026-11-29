@@ -620,7 +620,7 @@ function setHeader(){
     if(window.skNavSync)skNavSync();
     return;
   }
-  const mt=view==='meet',jd=view==='jd',rq=view==='req',cm=view==='cm';$('title').textContent=mt?'นัดหมายการประชุม':jd?'ใบกำหนดหน้าที่งาน':rq?'ใบคำขอพัฒนาระบบ':cm?'เมล':'KPI Sale Center';$('sub').textContent=mt?'FM-QMS-06-04 · แผนก Sale Center':jd?'FM-HRM-01-02 · แผนก Sale Center':rq?'FM-ITM-01-16 · ใบคำขอพัฒนาระบบ':cm?'เมลความต้องการ · แผนก Sale Center':'FM-QMS-01-03 · แผนก Sale Center';document.title=(mt?'นัดหมายการประชุม':jd?'JD Sale Center':rq?'ใบคำขอพัฒนาระบบ':cm?'เมล':'KPI Sale Center')+' · UNB';
+  const mt=view==='meet',jd=view==='jd',rq=view==='req',cm=view==='cm';$('title').textContent=mt?'นัดหมายการประชุม':jd?'ใบกำหนดหน้าที่งาน':rq?'ใบคำขอพัฒนาระบบ':cm?'Mail Sale Center':'KPI Sale Center';$('sub').textContent=mt?'FM-QMS-06-04 · แผนก Sale Center':jd?'FM-HRM-01-02 · แผนก Sale Center':rq?'FM-ITM-01-16 · ใบคำขอพัฒนาระบบ':cm?'Mail Sale Center · แผนก Sale Center':'FM-QMS-01-03 · แผนก Sale Center';document.title=(mt?'นัดหมายการประชุม':jd?'JD Sale Center':rq?'ใบคำขอพัฒนาระบบ':cm?'Mail Sale Center':'KPI Sale Center')+' · UNB';
   $('back').style.display='none';$('tools').innerHTML=(mt?meetTools():jd?jdTools():rq?rqTools():cm?cmTools():saleTools());if(window.skNavSync)skNavSync();
 }
 function render(){
@@ -648,7 +648,7 @@ async function boot(){
   }catch(e){errMsg=e.message;mode='err';render()}
 }
 
-/* ===== เมลความต้องการลูกค้า (list 'Sale KPI' · type 'cm' = เมลที่บันทึก, 'cmcfg' = ตั้งค่า) ===== */
+/* ===== Mail Sale Center (list 'Sale KPI' · type 'cm' = เมลที่บันทึก, 'cmcfg' = ตั้งค่า) ===== */
 const CM_GROUPS0=[
   {id:'19:808c0c517c3745279c91313a30416f6e@thread.v2',name:'กลุ่มอนุมัติ QT เพื่อส่ง QT ให้ลูกค้า'},
   {id:'19:156b8ddf2dbd4f34afe90306f70d0358@thread.v2',name:'กลุ่มอนุมัติ QT เพื่อเปิด SO'},
@@ -674,7 +674,7 @@ async function cmFetch(path,sc,opt={}){const t=await token(sc);const headers={Au
   if(!r.ok){let m='';try{m=JSON.parse(await r.text()).error.message}catch(_){};const e=new Error(m||('Graph '+r.status));e.status=r.status;throw e}
   return opt.raw?r:(r.status===202||r.status===204)?null:r.json()}
 const cmMail=(p,o)=>cmFetch(p,['Mail.Read'],o);
-function cmTools(){const n=cmNewList().length;return `<h1 style="font-size:30px;margin-top:0;display:flex;align-items:center;gap:12px">เมลความต้องการ<button type="button" class="cmbell" id="cm_bell" ${n?'':'hidden'} aria-label="มีเมลใหม่ ${n} ฉบับ"><span aria-hidden="true">🔔</span><b>${n}</b></button></h1><div class="sub">ตรวจเมลจากผู้ส่งที่กำหนด อ่านไฟล์แนบ แล้วเลือกส่งต่อทาง Mail หรือ Teams</div>`}
+function cmTools(){const n=cmNewList().length;return `<h1 style="font-size:30px;margin-top:0;display:flex;align-items:center;gap:12px">Mail Sale Center<button type="button" class="cmbell" id="cm_bell" ${n?'':'hidden'} aria-label="มีเมลใหม่ ${n} ฉบับ"><span aria-hidden="true">🔔</span><b>${n}</b></button></h1><div class="sub">ตรวจเมลจากผู้ส่งที่กำหนด อ่านไฟล์แนบ แล้วเลือกส่งต่อทาง Mail หรือ Teams</div>`}
 
 /* ---- inbox ---- */
 const cmFrom=m=>m.from?.emailAddress||{};
@@ -2660,7 +2660,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.44';
+const SK_BUILD='2026-11-29.45';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -2684,7 +2684,7 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
  pclose:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>',
  popen:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>'};
 const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[k]}</svg>`;
-const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'เมลความต้องการ',s:'เมล',ic:'mail',g:1},
+const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'Mail Sale Center',s:'Mail',ic:'mail',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
  {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2}];
