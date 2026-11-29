@@ -574,7 +574,7 @@ async function token(sc){sc=sc||SCOPES;
   try{return (await msal.acquireTokenSilent({scopes:sc,account})).accessToken}
   catch(e){await msal.acquireTokenRedirect({scopes:sc,account});throw e}}
 async function g(path,opt={}){
-  const t=await token();const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body;
+  const t=await token();const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body=opt.body;
   if(opt.json){headers['Content-Type']='application/json';body=JSON.stringify(opt.json)}
   const r=await fetch(path.startsWith('http')?path:'https://graph.microsoft.com/v1.0'+path,{method:opt.method||'GET',headers,body});
   if(!r.ok){let b='';try{b=await r.text()}catch(_){};let m='';try{m=JSON.parse(b).error.message}catch(_){};const err=new Error((opt.method||'GET')+' '+path.split('?')[0]+(m?' : '+m:''));err.status=r.status;throw err}
@@ -1484,6 +1484,8 @@ async function sdDownload(key,file,button){
 const sdDrivePath=(drive,item)=>`/drives/${encodeURIComponent(drive)}/${item}`;
 
 function sdWriteError(error,action){
+  if(error.code==='emptyFile')return 'ไฟล์ต้นฉบับมีขนาด 0 B';
+  if(error.code==='sizeMismatch')return 'ขนาดไฟล์ที่ SharePoint บันทึกไม่ตรงกับต้นฉบับ';
   if(error.status===401||error.status===403)return 'บัญชีนี้ไม่มีสิทธิ์'+action+'ใน SharePoint';
   if(error.status===409&&action==='อัปโหลด')return 'มีไฟล์ชื่อนี้ในโฟลเดอร์แล้ว';
   if(error.status===404&&action==='อัปโหลด')return 'ไม่พบโฟลเดอร์ปลายทาง';
@@ -1492,11 +1494,16 @@ function sdWriteError(error,action){
 }
 
 async function sdUploadFile(drive,folder,file,progress){
+  if(file.size===0)throw Object.assign(new Error('ไฟล์ต้นฉบับว่าง'),{code:'emptyFile'});
   const path=sdDrivePath(drive,folder.item)+`:/${encodeURIComponent(file.name)}:`;
   if(file.size<=4*1024*1024){
     const item=await g(path+'/content?@microsoft.graph.conflictBehavior=fail',{
       method:'PUT',body:file,headers:{'Content-Type':'application/octet-stream'}
     });
+    if(Number(item?.size)!==file.size){
+      if(item?.id)await g(sdDrivePath(drive,'items/'+encodeURIComponent(item.id)),{method:'DELETE'}).catch(()=>{});
+      throw Object.assign(new Error('ขนาดไฟล์ไม่ตรงกัน'),{code:'sizeMismatch'});
+    }
     progress(1);
     return item;
   }
@@ -2610,7 +2617,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.27';
+const SK_BUILD='2026-11-29.28';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
