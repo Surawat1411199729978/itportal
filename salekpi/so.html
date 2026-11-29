@@ -967,16 +967,21 @@ function openSOEditor(id){
     if(mode!=='db'||!notifyGroups.length){hint.textContent=mode!=='db'?'ต้องเข้าสู่ระบบก่อนจึงจะแจ้ง Teams ได้':'ยังไม่มีแชทแจ้งเตือน · ตั้งค่าได้ที่ Mail Sale Center';return}
     hint.hidden=true;
     list.innerHTML=notifyGroups.map(x=>`<label class="pick"><input type="checkbox" data-nt="${esc(x.id)}" checked><span>${x.t==='p'?'👤':'👥'} ${esc(x.name)}</span></label>`).join('');
+    const fnote=document.createElement('div');fnote.className='hint';fnote.textContent=(s.files||[]).filter(f=>f&&f.url).length?`📎 จะแนบไฟล์ SO ${(s.files||[]).filter(f=>f&&f.url).length} ไฟล์ไปด้วย`:'SO นี้ยังไม่มีไฟล์แนบ';list.appendChild(fnote);
     send.disabled=false;
     send.onclick=async()=>{
       const ids=[...document.querySelectorAll('[data-nt]:checked')].map(x=>x.dataset.nt);
       if(!ids.length){toast('เลือกแชทที่ต้องการแจ้งก่อน');return}
       const c={...s,due:$('s_due')?$('s_due').value:s.due,note:$('s_note')?$('s_note').value.trim():s.note};
       const label=(SOMAP[st]||SOMAP.prod).t;
-      const content=`<b>📌 แจ้งเตือน Check list SO</b><br>SO: <b>${esc(c.so)}</b><br>P/O: ${esc(c.po||'-')}${c.qt?' · '+esc(c.qt):''}<br>กำหนดส่ง: ${c.due?thDate(c.due):'-'}<br>สถานะ: ${esc(label)}${c.note?'<br>หมายเหตุ: '+esc(c.note):''}`;
+      const fs=(c.files||[]).filter(f=>f&&f.url);
+      const att=fs.map((f,i)=>({id:String(f.id||i+1),contentType:'reference',contentUrl:f.url,name:f.name}));
+      const links=fs.map(f=>`<a href="${esc(f.url)}">${esc(f.name)}</a>`);
+      const content=`<b>📌 แจ้งเตือน Check list SO</b><br>SO: <b>${esc(c.so)}</b><br>P/O: ${esc(c.po||'-')}${c.qt?' · '+esc(c.qt):''}<br>กำหนดส่ง: ${c.due?thDate(c.due):'-'}<br>สถานะ: ${esc(label)}${c.note?'<br>หมายเหตุ: '+esc(c.note):''}`+
+        (links.length?`<br><b>ไฟล์ SO</b><br>${links.join('<br>')}`:'')+att.map(a=>`<attachment id="${esc(a.id)}"></attachment>`).join('');
       send.disabled=true;send.textContent='กำลังส่ง…';let ok=0,fail=0;
       for(const id of ids){
-        try{await g(`/chats/${encodeURIComponent(id)}/messages`,{method:'POST',json:{body:{contentType:'html',content}},sc:['ChatMessage.Send']});ok++}
+        try{await g(`/chats/${encodeURIComponent(id)}/messages`,{method:'POST',json:{body:{contentType:'html',content},attachments:att},sc:['ChatMessage.Send']});ok++}
         catch(e){fail++}
       }
       send.disabled=false;send.textContent='ส่งแจ้งเตือน';
@@ -1399,7 +1404,7 @@ $('menuBtn').onclick=openMenu;
 init();
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.47';
+const SK_BUILD='2026-11-29.48';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
