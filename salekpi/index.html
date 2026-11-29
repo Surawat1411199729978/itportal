@@ -503,6 +503,13 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .sd-file-actions{display:flex;gap:6px}
 .sd-icon-btn{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:9px;color:var(--acc-ink)}
 .sd-icon-btn:disabled{opacity:.5}
+.sd-icon-btn.sd-delete{color:var(--bad)}
+.sd-upload-errors{padding-inline-start:20px;color:var(--bad);font-size:14px;overflow-wrap:anywhere}
+.sd-upload-errors:empty{display:none}
+#sd_up_folder{appearance:auto}
+#sd_up_files::file-selector-button{min-height:36px;margin-inline-end:8px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--fill);color:var(--ink);font:inherit;cursor:pointer}
+.sd-delete-name{margin:12px 0 4px;overflow-wrap:anywhere}
+#sd_add{flex:none;color:#fff;background:var(--acc);border-color:var(--acc)}
 .sd-more{width:100%;margin-top:10px}
 @media(max-width:450px){.sd-file{grid-template-columns:auto minmax(0,1fr);gap:7px 10px}.sd-file-actions{grid-column:2}.sd-card{padding:12px}.sd-card strong{font-size:15px}}
 </style>
@@ -1327,7 +1334,8 @@ const SD_ICONS={
   book:'<path d="M12 5v16M12 5C9 2.5 5 2.5 2 4v16c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1V4c-3-1.5-7-1.5-10 1Z"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
   share:'<path d="M12 15V3m-4 4 4-4 4 4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/>',
-  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>'
+  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>'
 };
 const sdIcon=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SD_ICONS[name]}</svg>`;
 const SD_DATA={forms:{},docs:{}};
@@ -1339,35 +1347,42 @@ const sdSegment=file=>file.path[0]===SD_SEGS[1]?SD_SEGS[1]:SD_SEGS[0];
 const sdFolder=(key,file)=>(key==='forms'&&SD_SEGS.includes(file.path[0])?file.path.slice(1):file.path).join(' / ')||'ทั่วไป';
 const sdCount=n=>n.toLocaleString('th');
 const sdAvailable=key=>DEMO||Boolean(lists[SD_LIBS[key].list]);
+function sdRecord(item,path){
+  const ext=(item.name.match(/\.([a-z0-9]+)$/i)?.[1]||'').toLowerCase();
+  return {id:item.id,name:item.name,ext,path,size:item.size||0,mod:item.lastModifiedDateTime||'',web:sdSafeLink(item.webUrl),etag:item.eTag||''};
+}
 
 async function sdLoad(key,force=false){
   const state=SD_DATA[key];
-  if(!sdAvailable(key)||state.loading||(!force&&(state.files||state.error)))return;
+  if(!sdAvailable(key)||state.loading||state.writing||(!force&&(state.files||state.error)))return;
   state.loading=true;
   state.error='';
   try{
     if(DEMO){state.files=[];return}
     const list=encodeURIComponent(lists[SD_LIBS[key].list]);
     const drive=(await g(`/sites/${siteId}/lists/${list}/drive?$select=id`)).id;
-    const folders=[{item:'root',path:[]}],files=new Map(),seen=new Set();
-    for(const {item,path} of folders){
-      let next=`/drives/${encodeURIComponent(drive)}/${item}/children?$select=id,name,size,file,folder,lastModifiedDateTime,webUrl&$top=200`;
+    const folders=[{item:'root',path:[]}],readable=[],files=new Map(),seen=new Set();
+    for(const folder of folders){
+      const {item,path}=folder;
+      let opened=false;
+      let next=`/drives/${encodeURIComponent(drive)}/${item}/children?$select=id,name,size,file,folder,lastModifiedDateTime,webUrl,eTag&$top=200`;
       while(next){
         let page;
         try{page=await g(next)}catch(e){if(e.status===403&&item!=='root')break;throw e}
+        opened=true;
         for(const child of page.value){
           if(child.folder&&!(item==='root'&&child.name==='Forms')&&!seen.has(child.id)){
             seen.add(child.id);
             folders.push({item:'items/'+encodeURIComponent(child.id),path:[...path,child.name]});
           }else if(child.file){
-            const ext=(child.name.match(/\.([a-z0-9]+)$/i)?.[1]||'').toLowerCase();
-            files.set(child.id,{id:child.id,name:child.name,ext,path,size:child.size||0,mod:child.lastModifiedDateTime||'',web:sdSafeLink(child.webUrl)});
+            files.set(child.id,sdRecord(child,path));
           }
         }
         next=page['@odata.nextLink'];
       }
+      if(opened)readable.push(folder);
     }
-    Object.assign(state,{drive,files:[...files.values()]});
+    Object.assign(state,{drive,folders:readable,files:[...files.values()]});
   }catch(e){
     state.error=e.status===403?'บัญชีนี้ไม่มีสิทธิ์เปิดคลังเอกสาร':'โหลดรายการเอกสารไม่สำเร็จ';
     if(e.status===403){state.files=null;state.drive=null}
@@ -1418,7 +1433,7 @@ function sdFileBadge(ext){
   if(['doc','docx','docm'].includes(ext))return ['word','DOC'];
   return [ext==='pdf'?'pdf':'other',ext.slice(0,4).toUpperCase()||'FILE'];
 }
-function sdFileCard(file,folder){
+function sdFileCard(file,folder,canManage){
   const [color,label]=sdFileBadge(file.ext);
   const size=file.size<1024?file.size+' B':cmKB(file.size);
   return `<article class="sd-file"><span class="sd-type sd-type-${color}" aria-hidden="true">${esc(label)}</span>
@@ -1427,6 +1442,7 @@ function sdFileCard(file,folder){
     <div class="sd-file-actions">
       ${file.web?`<button type="button" class="sd-icon-btn" data-sd-share="${esc(file.id)}" aria-label="แชร์ลิงก์ ${esc(file.name)}" title="แชร์ลิงก์">${sdIcon('share')}</button>`:''}
       <button type="button" class="sd-icon-btn" data-sd-download="${esc(file.id)}" aria-label="ดาวน์โหลด ${esc(file.name)}" title="ดาวน์โหลด">${sdIcon('download')}</button>
+      ${canManage?`<button type="button" class="sd-icon-btn sd-delete" data-sd-delete="${esc(file.id)}" aria-label="ลบ ${esc(file.name)}" title="ลบไฟล์">${sdIcon('trash')}</button>`:''}
     </div></article>`;
 }
 async function sdShare(file){
@@ -1449,10 +1465,180 @@ async function sdDownload(key,file,button){
   }catch(e){toast(e.status===403?'ไม่มีสิทธิ์ดาวน์โหลดไฟล์นี้':'ดาวน์โหลดไม่สำเร็จ')}
   finally{button.disabled=false}
 }
+const sdDrivePath=(drive,item)=>`/drives/${encodeURIComponent(drive)}/${item}`;
+
+function sdWriteError(error,action){
+  if(error.status===401||error.status===403)return 'บัญชีนี้ไม่มีสิทธิ์'+action+'ใน SharePoint';
+  if(error.status===409&&action==='อัปโหลด')return 'มีไฟล์ชื่อนี้ในโฟลเดอร์แล้ว';
+  if(error.status===404&&action==='อัปโหลด')return 'ไม่พบโฟลเดอร์ปลายทาง';
+  if(error.status===423)return 'ไฟล์กำลังถูกใช้งานหรือล็อกอยู่';
+  return action+'ไม่สำเร็จ'+(error.status?' (HTTP '+error.status+')':'');
+}
+
+async function sdUploadFile(drive,folder,file,progress){
+  const path=sdDrivePath(drive,folder.item)+`:/${encodeURIComponent(file.name)}:`;
+  if(file.size<=4*1024*1024){
+    const item=await g(path+'/content?@microsoft.graph.conflictBehavior=fail',{
+      method:'PUT',body:file,headers:{'Content-Type':'application/octet-stream'}
+    });
+    progress(1);
+    return item;
+  }
+  const session=await g(path+'/createUploadSession',{
+    method:'POST',json:{item:{'@microsoft.graph.conflictBehavior':'fail'}}
+  });
+  const uploadUrl=sdSafeLink(session.uploadUrl);
+  if(!uploadUrl)throw new Error('ไม่พบที่อยู่อัปโหลด');
+  const chunkSize=10*320*1024;
+  try{
+    for(let start=0;start<file.size;start+=chunkSize){
+      const end=Math.min(file.size,start+chunkSize);
+      const response=await fetch(uploadUrl,{
+        method:'PUT',headers:{'Content-Range':`bytes ${start}-${end-1}/${file.size}`},body:file.slice(start,end)
+      });
+      if(!response.ok)throw Object.assign(new Error('อัปโหลดไม่สำเร็จ'),{status:response.status});
+      progress(end/file.size);
+      if(response.status!==202)return await response.json();
+    }
+    throw new Error('SharePoint ยังไม่ยืนยันไฟล์');
+  }catch(error){
+    fetch(uploadUrl,{method:'DELETE'}).catch(()=>{});
+    throw error;
+  }
+}
+
+function sdUpdateLists(key){
+  if($('sd_cards'))sdPaintCards();
+  if(view===key)renderDocumentList(key);
+}
+
+function sdOpenUpload(key){
+  const data=SD_DATA[key],state=SD_FILTERS[key];
+  if(data.loading||data.writing||!data.drive)return;
+  const folders=data.folders.filter(f=>key!=='forms'||sdSegment(f)===state.seg);
+  if(!folders.length){toast('ไม่พบโฟลเดอร์สำหรับอัปโหลดในหมวดนี้');return}
+  const lib=SD_LIBS[key];
+  const preferred=folders.findIndex(f=>state.folder?sdFolder(key,f)===state.folder:
+    key==='forms'&&f.path.length===1&&f.path[0]===state.seg);
+  openSheet(`${shh('<button type="button" class="x" id="sd_ux">ยกเลิก</button>','อัปโหลดไฟล์','<button type="button" class="x b" id="sd_ugo" disabled>อัปโหลด</button>')}
+    <div class="vpnote">${lib.title}${key==='forms'?' · '+esc(state.seg):''}</div>
+    <div class="formg">
+      <div class="f area"><label for="sd_up_folder">โฟลเดอร์ปลายทาง</label>
+        <select id="sd_up_folder">${folders.map((f,i)=>`<option value="${i}">${esc(f.path.join(' / ')||lib.title+' (ระดับหลัก)')}</option>`).join('')}</select></div>
+      <div class="f area"><label for="sd_up_files">เลือกไฟล์</label><input type="file" id="sd_up_files" multiple></div>
+    </div>
+    <div class="vpnote">หากมีชื่อไฟล์ซ้ำ ระบบจะเก็บไฟล์เดิมไว้</div>
+    <div class="vpnote" id="sd_up_status" role="status"></div><ul class="sd-upload-errors" id="sd_up_errors"></ul>`);
+  const input=$('sd_up_files'),dest=$('sd_up_folder'),go=$('sd_ugo'),close=$('sd_ux');
+  const status=$('sd_up_status'),errors=$('sd_up_errors');
+  const active=()=>$('sd_ugo')===go&&$('sheet').classList.contains('on');
+  let pending=[];
+  dest.value=String(Math.max(0,preferred));
+  close.onclick=()=>{closeSheet();$('sd_add')?.focus({preventScroll:true})};
+  input.onchange=()=>{
+    pending=[...input.files];
+    go.disabled=!pending.length;
+    go.textContent='อัปโหลด';
+    errors.replaceChildren();
+    status.textContent=pending.length?'เลือกแล้ว '+sdCount(pending.length)+' ไฟล์':'';
+  };
+  go.onclick=async()=>{
+    const folder=folders[Number(dest.value)];
+    if(!folder||!pending.length||data.loading||data.writing)return;
+    data.writing=true;
+    go.disabled=close.disabled=input.disabled=dest.disabled=true;
+    errors.replaceChildren();
+    const failed=[];
+    let uploaded=0;
+    try{
+      for(const [index,file] of pending.entries()){
+        const progress=fraction=>{
+          status.textContent=`กำลังอัปโหลด ${index+1}/${pending.length} · ${file.name} · ${Math.round(fraction*100)}%`;
+        };
+        try{
+          progress(0);
+          const item=await sdUploadFile(data.drive,folder,file,progress);
+          const entry=sdRecord(item,folder.path);
+          data.files=data.files.filter(current=>current.id!==entry.id).concat(entry);
+          uploaded++;
+        }catch(error){
+          failed.push(file);
+          const line=document.createElement('li');
+          line.textContent=file.name+' · '+sdWriteError(error,'อัปโหลด');
+          errors.append(line);
+        }
+      }
+    }finally{
+      data.writing=false;
+      sdUpdateLists(key);
+    }
+    if(!active())return;
+    if(!failed.length){
+      closeSheet();
+      toast('อัปโหลดแล้ว '+sdCount(uploaded)+' ไฟล์');
+      $('sd_add')?.focus({preventScroll:true});
+      return;
+    }
+    pending=failed;
+    input.value='';
+    go.disabled=close.disabled=input.disabled=dest.disabled=false;
+    status.textContent=`อัปโหลดแล้ว ${sdCount(uploaded)} ไฟล์ · ยังไม่สำเร็จ ${sdCount(failed.length)} ไฟล์`;
+    go.textContent='ลองอีกครั้ง';
+    go.focus();
+  };
+}
+
+function sdConfirmDelete(key,file,trigger){
+  const data=SD_DATA[key];
+  if(data.loading||data.writing||!data.drive)return;
+  openSheet(`${shh('<button type="button" class="x" id="sd_dx">ยกเลิก</button>','ลบไฟล์','')}
+    <p class="sd-delete-name"><b>${esc(file.name)}</b></p>
+    <div class="vpnote">${esc(SD_LIBS[key].title)} · ${esc(file.path.join(' / ')||'ทั่วไป')}<br>ไฟล์จะถูกย้ายไปถังรีไซเคิลของ SharePoint</div>
+    <div class="btnlist"><button type="button" class="d" id="sd_dgo">ย้ายไปถังรีไซเคิล</button></div>
+    <div class="vpnote" id="sd_dmsg" role="status"></div>`);
+  const close=$('sd_dx'),go=$('sd_dgo'),message=$('sd_dmsg');
+  const active=()=>$('sd_dgo')===go&&$('sheet').classList.contains('on');
+  close.onclick=()=>{closeSheet();trigger.focus({preventScroll:true})};
+  close.focus();
+  go.onclick=async()=>{
+    if(data.loading||data.writing)return;
+    data.writing=true;
+    go.disabled=close.disabled=true;
+    message.textContent='กำลังย้ายไฟล์…';
+    let removed=false,missing=false,refresh=false;
+    try{
+      await g(sdDrivePath(data.drive,'items/'+encodeURIComponent(file.id)),{
+        method:'DELETE',headers:file.etag?{'If-Match':file.etag}:{}
+      });
+      removed=true;
+    }catch(error){
+      missing=error.status===404;
+      refresh=error.status===412;
+      if(active())message.textContent=refresh?'ไฟล์มีการเปลี่ยนแปลง กรุณาตรวจรายการล่าสุดก่อนลบ':sdWriteError(error,'ลบไฟล์');
+    }finally{
+      data.writing=false;
+    }
+    if(removed||missing){
+      data.files=data.files.filter(entry=>entry.id!==file.id);
+      sdUpdateLists(key);
+      if(active()){
+        closeSheet();
+        $('sd_add')?.focus({preventScroll:true});
+        toast(removed?'ย้ายไฟล์ไปถังรีไซเคิลแล้ว':'ไม่พบไฟล์นี้ในคลังแล้ว');
+      }
+      return;
+    }
+    if(active()){close.disabled=false;go.disabled=refresh}
+    if(refresh)sdLoad(key,true);
+  };
+}
+
 function renderDocumentList(key){
   const data=SD_DATA[key],main=$('main');
   const state=SD_FILTERS[key]||(SD_FILTERS[key]={q:'',seg:SD_SEGS[0],folder:'',ext:'',sort:'name',limit:60,filters:false});
-  const controls=`<div class="sd-navline"><a class="sd-link" id="sd_back" href="./#downloads">‹ ${SD_TITLE}</a></div>`;
+  const canManage=!DEMO&&Boolean(data.drive)&&!data.loading&&!data.writing;
+  const controls=`<div class="sd-navline"><a class="sd-link" id="sd_back" href="./#downloads">‹ ${SD_TITLE}</a>
+    ${data.drive?`<button type="button" class="cmbtn" id="sd_add" ${canManage?'':'disabled'}>+ อัปโหลดไฟล์</button>`:''}</div>`;
   if(!data.files){
     const message=!sdAvailable(key)?'ไม่พบคลังเอกสารหรือบัญชีนี้ไม่มีสิทธิ์เข้าถึง':data.error||'กำลังโหลดเอกสาร…';
     main.innerHTML=`${controls}<div class="empty" role="status">${message}${data.error?'<div><button type="button" class="cmbtn" id="sd_reload">ลองอีกครั้ง</button></div>':''}</div>`;
@@ -1491,7 +1677,7 @@ function renderDocumentList(key){
     }).sort((a,b)=>(state.sort==='recent'?b.mod.localeCompare(a.mod):0)||sdNameSort(a.name,b.name));
     $('sd_count').textContent=sdCount(results.length)+' รายการ';
     $('sd_filters').textContent='ตัวกรอง'+(state.folder||state.ext?' ('+(Number(Boolean(state.folder))+Number(Boolean(state.ext)))+')':'');
-    $('sd_results').innerHTML=results.length?`<div class="sd-list">${results.slice(0,state.limit).map(file=>sdFileCard(file,sdFolder(key,file))).join('')}</div>
+    $('sd_results').innerHTML=results.length?`<div class="sd-list">${results.slice(0,state.limit).map(file=>sdFileCard(file,sdFolder(key,file),canManage)).join('')}</div>
       ${results.length>state.limit?'<button type="button" class="cmbtn sd-more" id="sd_more">แสดงเพิ่มเติม</button>':''}`:
       (group.length?'<div class="empty">ไม่พบเอกสารที่ตรงกับตัวกรอง</div>':'<div class="empty">ยังไม่มีเอกสารในหมวดนี้</div>');
     if($('sd_more'))$('sd_more').onclick=()=>{
@@ -1515,12 +1701,14 @@ function renderDocumentList(key){
     $(id).value=state[k];$(id).onchange=e=>{state[k]=e.target.value;state.limit=60;paint()};
   }
   $('sd_reload').onclick=()=>{sdLoad(key,true);renderDocumentList(key)};
+  if($('sd_add'))$('sd_add').onclick=()=>sdOpenUpload(key);
   $('sd_results').onclick=e=>{
-    const button=e.target.closest('[data-sd-share],[data-sd-download]');
+    const button=e.target.closest('[data-sd-share],[data-sd-download],[data-sd-delete]');
     if(!button)return;
-    const file=files.find(entry=>entry.id===(button.dataset.sdShare||button.dataset.sdDownload));
+    const file=files.find(entry=>entry.id===(button.dataset.sdShare||button.dataset.sdDownload||button.dataset.sdDelete));
     if(!file)return;
     if(button.hasAttribute('data-sd-share'))sdShare(file);
+    else if(button.hasAttribute('data-sd-delete'))sdConfirmDelete(key,file,button);
     else sdDownload(key,file,button);
   };
   paint();
@@ -2329,7 +2517,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.25';
+const SK_BUILD='2026-11-29.26';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
