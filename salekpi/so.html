@@ -363,6 +363,35 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 @media print{#sheet .irc .irw{box-shadow:none}}
 </style>
 <link rel="stylesheet" href="./apple.css?v=2026-11-29.62">
+<style id="washi-nav">
+/* ===== Washi theme · navigation (identical in index.html and so.html) ===== */
+.nvside,.nvbar{--nvacc:#3a5a80;--nvsoft:#e9eef4;--nvsub:#6a655e;color:#2b2b2b}
+.nvside,.nvbar{background:#f7f5f0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:#e6e1d7!important;box-shadow:none}
+.nvside{border-right:1px solid #e6e1d7!important}
+.nvbar{border-top:1px solid #e6e1d7!important}
+.nvbrand b{font-weight:600;letter-spacing:.04em;color:#2b2b2b}
+.nvbrand span{color:#77716a;letter-spacing:.03em}
+.nvmono{background:#e9eef4;color:#3a5a80;border-radius:8px}
+.nvgh{color:#8a847b!important;font-size:11.5px!important;font-weight:500!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+.nvit,.nvtab{border-radius:8px!important;color:#2b2b2b!important;font-weight:400;transition:background-color .2s ease,color .2s ease}
+.nvit .nvi{color:#6a655e}
+.nvit:hover{background:#efebe3!important}
+.nvit[aria-current="page"]{background:#e9eef4!important;color:#2f4a6b!important;font-weight:600;box-shadow:inset 2px 0 0 #3a5a80}
+.nvit[aria-current="page"] .nvi{color:#3a5a80}
+.nvtab{color:#6a655e!important}
+.nvtab[aria-current="page"],.nvtab.on{background:none!important;color:#2f4a6b!important;font-weight:600}
+.nvtab .nvi{border-radius:8px}
+.nvtab[aria-current="page"] .nvi,.nvtab.on .nvi{background:#e9eef4}
+.nvtog,.nvx{border-radius:8px!important;color:#6a655e}
+.nvtog:hover,.nvx:hover{background:#efebe3;color:#2b2b2b}
+.nvbadge{background:#b5483b}
+.nvtip{background:#2b2b2b;color:#f7f5f0;border-radius:6px;font-weight:500}
+.nvscrim{background:rgba(43,43,43,.28)}
+.nvit:focus-visible,.nvtab:focus-visible,.nvtog:focus-visible,.nvx:focus-visible{outline:2px solid #3a5a80!important;outline-offset:2px}
+@media (max-width:759.98px){.nvside{box-shadow:4px 0 24px rgba(43,40,32,.10)}}
+.nvside [hidden],.nvbar [hidden],.nvtip[hidden],.nvscrim[hidden]{display:none!important}
+@media print{.nvside,.nvbar{background:#fff!important}}
+</style>
 </head>
 <body>
 <header>
@@ -1506,7 +1535,7 @@ $('menuBtn').onclick=openMenu;
 init();
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-29.67';
+const SK_BUILD='2026-11-30.1';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
