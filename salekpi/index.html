@@ -468,7 +468,7 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .sheet:not(.on){box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.nvit,.nvtab,.nvit .nvl,.nvgh{transition:none!important}html.nvanim .nvside,html.nvanim body.hasnav,html.nvanim body.hasnav .sheet,.nvside,.nvside.open{transition:none!important}}
 /* ===== Sale Center access: sign-in gate, user chip, admin menu, read-only (SK_BUILD 2026-11-30.3) ===== */
-.skgate,.nvfoot,.sknotice,.skdemo,.nvav,.nvrole{--sk-paper:#f7f5f0;--sk-card:#fffefb;--sk-ink:#2b2b2b;--sk-sub:#5f5a53;--sk-line:#e6e1d7;--sk-ind:#3a5a80;--sk-ind-ink:#2f4a6b;--sk-ind-soft:#e9eef4;--sk-sakura:#d9a5ac;--sk-sakura-soft:#f8ecec;--sk-bad:#a5463a;--sk-bad-soft:#f7e8e4;--sk-matcha:#4d7340;--sk-matcha-soft:#ebf1e4}
+.skgate,.nvfoot,.sknotice,.skdemo,.nvav,.nvrole,.skblock,.sksig{--sk-paper:#f7f5f0;--sk-card:#fffefb;--sk-ink:#2b2b2b;--sk-sub:#5f5a53;--sk-line:#e6e1d7;--sk-ind:#3a5a80;--sk-ind-ink:#2f4a6b;--sk-ind-soft:#e9eef4;--sk-sakura:#d9a5ac;--sk-sakura-soft:#f8ecec;--sk-bad:#a5463a;--sk-bad-soft:#f7e8e4;--sk-matcha:#4d7340;--sk-matcha-soft:#ebf1e4}
 .skgate{position:fixed;inset:0;z-index:46;display:grid;place-items:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);color:var(--sk-ink);
  background:radial-gradient(1200px 600px at 85% -10%,var(--sk-sakura-soft),transparent 60%),radial-gradient(900px 500px at -10% 110%,var(--sk-ind-soft),transparent 60%),var(--sk-paper)}
 .skgate[hidden]{display:none!important}
@@ -522,7 +522,56 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 body:has(.nvside.open) .skdemo{display:none}
 /* read-only (viewer): write controls are hidden; the code also refuses writes */
 body.skro .sk-w{display:none!important}
+/* menu access: items an admin turned off for this role */
+.nvside li[hidden],.nvtab[hidden],.nvgh[hidden]{display:none!important}
+.skblock{display:grid;place-items:center;padding:40px 0 24px;color:var(--sk-ink)}
+.skblock .skcard{max-width:440px}
+.skblock .skbtn{text-decoration:none;color:#fff!important}
 body .toast{z-index:80!important}
+/* ===== signatures (SK_BUILD 2026-11-30.6) ===== */
+body:not(.sksign) .sk-sign{display:none!important}
+.nvsig{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--sk-sub);cursor:pointer;-webkit-appearance:none;appearance:none}
+.nvsig:hover{background:var(--sk-ind-soft);color:var(--sk-ind)}
+.nvsig:focus-visible{outline:2px solid var(--nvacc);outline-offset:2px}
+.sksig{position:fixed;inset:0;z-index:48;display:grid;place-items:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(43,40,32,.42);color:var(--sk-ink);font-size:15px}
+.sksig[hidden]{display:none!important}
+.sksig-card{position:relative;width:100%;max-width:460px;box-sizing:border-box;background:var(--sk-card);border:1px solid var(--sk-line);border-radius:12px;padding:24px 22px 20px;box-shadow:0 18px 50px rgba(43,40,32,.22)}
+.sksig-card.wide{max-width:820px}
+.sksig-card:before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--sk-ind),var(--sk-sakura))}
+.sksig-h{margin:0 0 10px;font-size:18px;font-weight:600}
+.sksig-file{margin:-4px 0 10px;color:var(--sk-sub);font-size:13.5px;overflow-wrap:anywhere}
+.sksig-hint,.sksig-meta{margin:10px 0 0;color:var(--sk-sub);font-size:13.5px;line-height:1.65}
+.sksig-perm{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:#efebe3;color:var(--sk-sub);font-size:13.5px}
+.sksig-perm.ok{background:var(--sk-matcha-soft);color:var(--sk-matcha);font-weight:600}
+.sksig-prev{display:grid;place-items:center;min-height:130px;padding:12px;border:1px dashed var(--sk-line);border-radius:10px;background:#fff linear-gradient(45deg,#f1eee8 25%,transparent 25%,transparent 75%,#f1eee8 75%) 0 0/16px 16px,linear-gradient(45deg,#f1eee8 25%,#fff 25%,#fff 75%,#f1eee8 75%) 8px 8px/16px 16px}
+.sksig-prev.sm{min-height:90px}
+.sksig-prev img{max-width:100%;max-height:150px}
+.sksig-prev span{color:var(--sk-sub)}
+.sksig-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sksig-acts .skbtn{flex:1 1 180px;width:auto;margin:0;min-height:44px;font-size:15px;text-decoration:none}
+.sksig-acts a.skbtn:not(.ghost){color:#fff}
+.sksig-acts .skbtn.bad{color:var(--sk-bad);border-color:var(--sk-bad)}
+.sksig-acts .skbtn.bad:hover{background:var(--sk-bad-soft)}
+.sksig-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sksig-grp{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sk-sub)}
+.sksig-ib{min-width:44px;min-height:44px;border:1px solid var(--sk-line);border-radius:8px;background:var(--sk-card);color:var(--sk-ink);font:inherit;font-size:20px;cursor:pointer}
+.sksig-ib:disabled{opacity:.4;cursor:default}
+.sksig-ib:focus-visible{outline:2px solid var(--sk-ind);outline-offset:2px}
+.sksig-stagewrap{display:flex;justify-content:center;overflow:auto;padding:8px;border-radius:10px;background:#e9e5dc}
+.sksig-stage{position:relative;flex:none;background:#fff;box-shadow:0 2px 10px rgba(43,40,32,.18)}
+.sksig-stage canvas{display:block;cursor:crosshair}
+.sksig-stage img{position:absolute;box-sizing:border-box;border:1.5px dashed var(--sk-ind);border-radius:4px;background:rgba(233,238,244,.35);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.sksig-stage img:active{cursor:grabbing}
+.sksig-stage img:focus-visible{outline:2px solid var(--sk-sakura);outline-offset:2px}
+.sksig-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14px}
+.sksig-dl dt{color:var(--sk-sub)}
+.sksig-dl dd{margin:0;overflow-wrap:anywhere}
+.sksig-opts{display:grid;gap:8px}
+.sksig-opt{display:block;width:100%;min-height:56px;box-sizing:border-box;padding:10px 14px;border:1px solid var(--sk-line);border-radius:10px;background:var(--sk-card);color:var(--sk-ink);font:inherit;text-align:left;cursor:pointer}
+.sksig-opt:hover{border-color:var(--sk-ind);background:var(--sk-ind-soft)}
+.sksig-opt:focus-visible{outline:2px solid var(--sk-ind);outline-offset:2px}
+.sksig-opt b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.sksig-opt small{display:block;margin-top:2px;font-size:13px;color:var(--sk-sub);line-height:1.5}
 </style>
 <style id="sd-docs">
 @media (min-width:721px){
@@ -788,6 +837,38 @@ body.skro :is(#sl_now,#mt_new,#jd_new,#rq_new,#cm_set,#cm_add,#cm_add_file,#cm_s
   .skus-ra{grid-column:2/-1;justify-content:flex-start}
   .skus-card{padding:16px 14px}
 }
+/* menu access tab (SK_BUILD 2026-11-30.5) */
+.skus-tabs{display:flex;gap:4px;padding:4px;margin:0 0 16px;border:1px solid var(--line);border-radius:11px;background:var(--fill)}
+.skus-tabs button{flex:1;min-height:44px;border:1px solid transparent;border-radius:8px;background:none;color:var(--sub);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.skus-tabs button[aria-selected=true]{background:var(--card);border-color:var(--line);color:var(--ink)}
+.skus-mhint{margin:-4px 0 14px;color:var(--sub);font-size:14px;line-height:1.7}
+.skus-mwrap{overflow-x:auto;margin:0 -4px}
+.skus-mx{width:100%;border-collapse:collapse;font-size:15px}
+.skus-mx th,.skus-mx td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.skus-mx thead th{font-weight:500;padding-bottom:10px}
+.skus-mx thead th small{display:block;margin-top:4px;font-size:12px;color:var(--sub)}
+.skus-mx tbody th{text-align:left;font-weight:600;min-width:120px}
+.skus-mx tbody th small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.skus-mx thead th:first-child{text-align:left}
+.skus-mg th{background:var(--fill);font-size:12.5px!important;font-weight:600!important;color:var(--sub);padding:6px 10px!important;text-align:left!important}
+.skus-sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 6px;border:0;border-radius:var(--r2);background:none;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.skus-sw:hover{background:var(--fill)}
+.skus-swt{position:relative;flex:none;width:42px;height:24px;border-radius:999px;background:var(--line2);transition:background .15s}
+.skus-swt i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.skus-sw[aria-checked=true] .skus-swt{background:var(--acc)}
+.skus-sw[aria-checked=true] .skus-swt i{transform:translateX(18px)}
+.skus-sw[aria-checked=false] .skus-swl{color:var(--bad)}
+.skus-swl{min-width:2.4em;text-align:left}
+.skus-lock{display:inline-flex;flex-direction:column;align-items:center;color:var(--ok);font-weight:700;line-height:1.1}
+.skus-lock small,.skus-na{color:var(--sub);font-weight:400;font-size:11.5px}
+.skus-sg .skus-row{grid-template-columns:auto minmax(0,1fr) auto}
+.skus-sg .skus-who b .nvrole{margin-left:4px;vertical-align:1px}
+.skus-sg .skus-who b{white-space:normal;overflow-wrap:anywhere}
+.skus-ok{color:var(--ok);font-weight:600}
+.skus-log li{display:block;padding:10px 14px;border-top:1px solid var(--line)}.skus-log li:first-child{border-top:0}
+.skus-log b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.skus-log small{display:block;margin-top:2px;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.skus-log a{color:var(--acc)}
+@media (max-width:620px){.skus-mx{font-size:14px}.skus-mx th,.skus-mx td{padding:4px 2px}.skus-swl{display:none}.skus-mx tbody th{min-width:0}.skus-mx thead .nvrole{font-size:11px;padding:1px 6px}}
 </style>
 <style id="gm-cmail">
 /* ===== Mail Sale Center · Gmail-style layout on the washi theme (SK_BUILD 2026-11-30.2) ===== */
@@ -1136,6 +1217,7 @@ function render(){
   /* sign-in, no-access and connection errors are shown full-screen by the shared gate (SKACL.gate) */
   if(mode==='signin'||mode==='denied'||mode==='err'){M.innerHTML='';skShowGate();return}
   if(window.SKACL&&!$('skgate').hidden)SKACL.gate(null);
+  if(!SKACL.allowed(view)){SKACL.blocked(M,view);return}
   if(view==='users'){renderUsers();return}
   if(view==='downloads'){renderDownloads();return}
   if(SD_LIBS[view]){renderDocumentList(view);return}
@@ -1143,12 +1225,19 @@ function render(){
 }
 /* ===== Access: sign-in → allowed-user list → role (shared rules live in SKACL, in the navigation script) ===== */
 let SK_ACL=null,SK_ME={email:'',name:''},SK_DEMO='';
-const SK_DEMO_OPTS=[['admin','ผู้ดูแลระบบ'],['sale','Sale'],['viewer','ดูอย่างเดียว'],['denied','ไม่มีสิทธิ์'],['unset','ยังไม่ตั้งค่าสิทธิ์'],['signin','หน้าเข้าสู่ระบบ']];
+const SK_DEMO_OPTS=[['reset','↺ ล้างการตั้งค่าทดลอง'],['admin','ผู้ดูแลระบบ'],['sale','Sale'],['viewer','ดูอย่างเดียว'],['denied','ไม่มีสิทธิ์'],['unset','ยังไม่ตั้งค่าสิทธิ์'],['signin','หน้าเข้าสู่ระบบ']];
 const SK_DEMO_WHO={admin:{email:'Surawat@unboffice.onmicrosoft.com',name:'Surawat Suktachai'},sale:{email:'sale.demo@unboffice.onmicrosoft.com',name:'ทดลอง ฝ่ายขาย'},viewer:{email:'viewer.demo@unboffice.onmicrosoft.com',name:'ทดลอง ดูอย่างเดียว'},denied:{email:'guest.demo@example.com',name:'บุคคลภายนอก (ทดลอง)'},unset:{email:'sale.demo@unboffice.onmicrosoft.com',name:'ทดลอง ฝ่ายขาย'}};
 const SK_DEMO_DIR=[{name:'Surawat Suktachai',email:'Surawat@unboffice.onmicrosoft.com',title:'IT'},{name:'ทดลอง ฝ่ายขาย',email:'sale.demo@unboffice.onmicrosoft.com',title:'Sale'},{name:'ทดลอง ดูอย่างเดียว',email:'viewer.demo@unboffice.onmicrosoft.com',title:'Accounting'},{name:'สมชาย ทดลอง',email:'somchai.demo@unboffice.onmicrosoft.com',title:'Sale Outsite'},{name:'สมหญิง ทดลอง',email:'somying.demo@unboffice.onmicrosoft.com',title:'Engineering'}];
 /* demo only: access list kept in memory (never written anywhere) */
-const skDemoAcl=()=>SK_DEMO==='unset'?null:{type:'acl',users:[{email:SK_DEMO_WHO.admin.email,name:SK_DEMO_WHO.admin.name,role:'admin'},{email:SK_DEMO_WHO.sale.email,name:SK_DEMO_WHO.sale.name,role:'sale'},{email:SK_DEMO_WHO.viewer.email,name:SK_DEMO_WHO.viewer.name,role:'viewer'}],updatedAt:'2026-11-30T00:00:00.000Z',by:'demo'};
-function skApplyRole(r){isIT=r==='admin'||r==='sale';SKACL.user({name:SK_ME.name,email:SK_ME.email,role:r},skLogout)}
+const SK_DEMO_KEY='sk-demo-acl';
+const skDemoAcl=()=>{if(SK_DEMO==='unset')return null;try{const j=JSON.parse(localStorage.getItem(SK_DEMO_KEY)||'null');if(j&&j.type==='acl'&&Array.isArray(j.users))return j}catch(_){}return {type:'acl',users:[{email:SK_DEMO_WHO.admin.email,name:SK_DEMO_WHO.admin.name,role:'admin'},{email:SK_DEMO_WHO.sale.email,name:SK_DEMO_WHO.sale.name,role:'sale'},{email:SK_DEMO_WHO.viewer.email,name:SK_DEMO_WHO.viewer.name,role:'viewer'}],updatedAt:'2026-11-30T00:00:00.000Z',by:'demo'};}
+/* signatures: records live in list "Sale KPI" (type 'sig' = one per user, 'sigaudit' = who signed what); demo = local placeholder store */
+const SK_SIGIO={demo:DEMO,
+  async list(){await ensureSale();return (DATA.salekpi||[]).filter(r=>r.type==='sig')},
+  async save(r){await ensureSale();await store.save('salekpi',r);const e=SKACL.norm(r.email);return (DATA.salekpi||[]).filter(x=>x.type==='sig'&&SKACL.norm(x.email)===e).pop()||r},
+  async del(r){if(r&&r._id)await store.del('salekpi',r._id)},
+  async audit(e){await ensureSale();await store.save('salekpi',e)}};
+function skApplyRole(r){isIT=r==='admin'||r==='sale';if(window.SKSIG)SKSIG.io=SK_SIGIO;SKACL.user({name:SK_ME.name,email:SK_ME.email,role:r},skLogout)}
 async function skAuth(){
   let acl=DEMO?skDemoAcl():SKACL.pick(DATA.salekpi);
   let r=SKACL.resolve(acl,SK_ME.email);
@@ -1161,7 +1250,7 @@ async function skAuth(){
   }
   SK_ACL=acl;
   if(r.state==='denied'){isIT=false;SKACL.user(null);mode='denied';render();return false}
-  skApplyRole(r.role);
+  skApplyRole(r.role);SKACL.applyMenus(acl);
   /* FALLBACK (no access list yet): everyone is let in as before, with this notice */
   if(r.state==='unset')SKACL.notice('<b>ระบบยังไม่ได้ตั้งค่าสิทธิ์</b> · ตอนนี้ทุกคนในบริษัทเข้าใช้ได้ตามปกติ จนกว่าผู้ดูแลระบบจะเพิ่มรายชื่อผู้ใช้');
   return true;
@@ -1182,7 +1271,7 @@ async function boot(){
   await skDom(); /* the shared SKACL helpers are defined by the navigation script, which runs after this one */
   if(DEMO){
     const q=new URLSearchParams(location.search);SK_DEMO=q.get('role')||(q.get('gate')==='signin'?'signin':'admin');if(!SK_DEMO_OPTS.some(o=>o[0]===SK_DEMO))SK_DEMO='admin';
-    SKACL.demo(SK_DEMO,SK_DEMO_OPTS,v=>{const u=new URL(location.href);u.searchParams.delete('gate');u.searchParams.set('role',v);location.replace(u.toString())});
+    SKACL.demo(SK_DEMO,SK_DEMO_OPTS,v=>{if(v==='reset'){localStorage.removeItem(SK_DEMO_KEY);v='admin'}const u=new URL(location.href);u.searchParams.delete('gate');u.searchParams.set('role',v);location.replace(u.toString())});
     if(SK_DEMO==='signin'){mode='signin';render();return}
     SK_ME={...SK_DEMO_WHO[SK_DEMO]};me=SK_ME.name+' (demo)';
     lists={'Sale KPI':'demo'};await ensureSale();
@@ -1205,13 +1294,69 @@ async function boot(){
 }
 
 /* ===== จัดการผู้ใช้ (#users · admin only) ===== */
+/* ---- tab: สิทธิ์เข้าถึงเมนู (stored as acl.menuDeny, a deny-list per role) ---- */
+let SK_UTAB='users',SK_MDRAFT=null;
+const SK_MROLES=['sale','viewer'];
+const skMenuNow=()=>({sale:new Set(SKACL.denyOf(SK_ACL,'sale')),viewer:new Set(SKACL.denyOf(SK_ACL,'viewer'))});
+const SK_MSEP={orders:'หน้าแยก · ซ่อนจากเมนูเท่านั้น',pcs:'หน้าแยก · ซ่อนจากเมนูเท่านั้น'};
+function skUserTabs(){return `<div class="skus-tabs" role="tablist" aria-label="จัดการผู้ใช้"><button type="button" role="tab" id="u_tab_users" aria-selected="${SK_UTAB==='users'}">ผู้ใช้</button><button type="button" role="tab" id="u_tab_menus" aria-selected="${SK_UTAB==='menus'}">สิทธิ์เข้าถึงเมนู</button><button type="button" role="tab" id="u_tab_sigs" aria-selected="${SK_UTAB==='sigs'}">ลายเซ็น</button></div>`}
+function skBindTabs(){$('u_tab_users').onclick=()=>{SK_UTAB='users';renderUsers()};$('u_tab_menus').onclick=()=>{SK_UTAB='menus';renderUsers()};$('u_tab_sigs').onclick=()=>{SK_UTAB='sigs';renderUsers()}}
+/* signers: acl.signers = [email] (missing on older records → nobody signs) · audit = records type 'sigaudit' */
+const SK_SIGKIND={mail:'ไฟล์แนบเมล',so:'ไฟล์ SO',sosum:'ใบสรุป SO',local:'ไฟล์จากเครื่อง',pdf:'PDF'};
+function renderSigAccess(M){
+  const U=(SK_ACL&&SK_ACL.users)||[],sg=new Set(SKSIG.signers(SK_ACL)),R=DATA.salekpi||[];
+  const has=e=>R.some(r=>r.type==='sig'&&SKACL.norm(r.email)===SKACL.norm(e)&&r.img);
+  const ord={admin:0,sale:1,viewer:2},L=U.slice().sort((a,b)=>(ord[a.role]??3)-(ord[b.role]??3)||String(a.name||a.email).localeCompare(String(b.name||b.email),'th'));
+  const A=R.filter(r=>r.type==='sigaudit').sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,30);
+  const nOn=L.filter(u=>u.role!=='viewer'&&sg.has(SKACL.norm(u.email))).length;
+  M.innerHTML=`${skUserTabs()}
+  ${!SK_ACL?'<div class="skus-warn"><b>ยังไม่มีรายชื่อผู้ใช้</b> · เพิ่มผู้ใช้ในแท็บ “ผู้ใช้” ก่อน แล้วค่อยกำหนดผู้เซ็นเอกสาร</div>':''}
+  <section class="skus-card" aria-labelledby="u_sh"><h2 id="u_sh">ผู้ที่เซ็นเอกสารได้ <span class="skus-sum">${nOn} คน</span></h2>
+  <p class="skus-mhint">เปิด “เซ็นเอกสารได้” ให้คนที่มีสิทธิ์ลงนาม · เฉพาะคนที่เปิดไว้จึงเห็นปุ่ม “เซ็นเอกสาร” · สิทธิ์ดูอย่างเดียวเซ็นไม่ได้ · ผู้ใช้อัปโหลดรูปลายเซ็นเองที่ปุ่ม ✎ “ลายเซ็นของฉัน” ในแถบเมนู</p>
+  ${L.length?`<ul class="skus-list skus-sg">${L.map(u=>{const e=SKACL.norm(u.email),ro=u.role==='viewer',on=!ro&&sg.has(e);
+    return `<li class="skus-row"><span class="nvav" aria-hidden="true">${esc(SKACL.initial(u.name,u.email))}</span><span class="skus-who"><b>${esc(u.name||u.email)} <span class="nvrole r-${esc(u.role)}">${esc(SKACL.ROLES[u.role]||u.role)}</span></b><small>${esc(u.email)} · ${has(u.email)?'<span class="skus-ok">มีรูปลายเซ็นแล้ว</span>':'ยังไม่มีรูปลายเซ็น'}</small></span>
+    ${ro?'<span class="skus-na">ดูอย่างเดียว · เซ็นไม่ได้</span>':`<button type="button" class="skus-sw" role="switch" aria-checked="${on}" data-sg="${esc(e)}" aria-label="เซ็นเอกสารได้ · ${esc(u.name||u.email)}" ${SK_ACL?'':'disabled'}><span class="skus-swt" aria-hidden="true"><i></i></span><span class="skus-swl">${on?'เซ็นได้':'ปิด'}</span></button>`}</li>`}).join('')}</ul>`:'<div class="skus-empty">ยังไม่มีผู้ใช้</div>'}
+  </section>
+  <section class="skus-card" aria-labelledby="u_ah"><h2 id="u_ah">ประวัติการเซ็นเอกสาร <span class="skus-sum">ล่าสุด ${A.length} รายการ</span></h2>
+  ${A.length?`<ul class="skus-list skus-log">${A.map(a=>`<li><b>${esc(a.title||a.file||'-')}</b><small>${esc(a.name||a.by)} · ${esc(new Date(a.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}))} · ${esc(SK_SIGKIND[a.kind]||a.kind||'')}${a.page?' · หน้า '+esc(a.page):''}${a.ref?' · '+esc(a.ref):''}</small><small>${a.out==='พิมพ์'?'พิมพ์/บันทึก PDF จากหน้าพิมพ์':'สำเนาที่เซ็น: '+(a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.out)}</a>`:esc(a.out||'-'))}</small></li>`).join('')}</ul>`:'<div class="skus-empty">ยังไม่มีการเซ็นเอกสาร</div>'}
+  </section>
+  <p class="skus-note">ลายเซ็นในระบบนี้เป็นรูปภาพที่ประทับลงบนเอกสาร พร้อมชื่อและวันเวลา ไม่ใช่ลายมือชื่ออิเล็กทรอนิกส์ที่มีใบรับรอง (Digital Certificate) · การจำกัดสิทธิ์ทำงานในหน้าเว็บ · ไฟล์ต้นฉบับไม่ถูกแก้ไข ระบบบันทึกสำเนาใหม่เสมอ</p>`;
+  skBindTabs();
+  M.querySelectorAll('[data-sg]').forEach(b=>b.onclick=async()=>{const e=b.dataset.sg,cur=SKSIG.signers(SK_ACL),on=cur.includes(e);b.disabled=true;
+    const nx=on?cur.filter(x=>x!==e):cur.concat(e);
+    try{await skAclSave({signers:nx},on?'ปิดสิทธิ์เซ็นเอกสารแล้ว':'เปิดสิทธิ์เซ็นเอกสารแล้ว');const n=document.querySelector(`[data-sg="${CSS.escape(e)}"]`);if(n)n.focus({preventScroll:true})}catch(err){b.disabled=false;toast('บันทึกไม่สำเร็จ: '+err.message)}});
+}
+function renderMenuAccess(M){
+  if(!SK_MDRAFT)SK_MDRAFT=skMenuNow();
+  const now=skMenuNow(),D=SK_MDRAFT;
+  const diff=SK_MROLES.reduce((n,r)=>n+SKACL.MENU.filter(m=>D[r].has(m.k)!==now[r].has(m.k)).length,0);
+  const sw=(r,m)=>{const on=!D[r].has(m.k);return `<button type="button" class="skus-sw" role="switch" aria-checked="${on}" data-sw="${r}:${m.k}" aria-label="${esc(SKACL.ROLES[r])} · ${esc(m.t)}"><span class="skus-swt" aria-hidden="true"><i></i></span><span class="skus-swl">${on?'เห็น':'ซ่อน'}</span></button>`};
+  const seen=r=>SKACL.MENU.filter(m=>!D[r].has(m.k)).length;
+  M.innerHTML=`${skUserTabs()}
+  ${!SK_ACL?'<div class="skus-warn"><b>ยังไม่มีรายชื่อผู้ใช้</b> · เพิ่มผู้ใช้ในแท็บ “ผู้ใช้” ก่อน แล้วค่อยตั้งสิทธิ์เมนู (ถ้าบันทึกตอนนี้ คนที่ไม่อยู่ในรายชื่อจะเข้าไม่ได้)</div>':''}
+  <section class="skus-card" aria-labelledby="u_mh"><h2 id="u_mh">สิทธิ์เข้าถึงเมนู</h2>
+  <p class="skus-mhint">เลือกว่าแต่ละสิทธิ์เห็นเมนูไหนบ้าง · เมนูที่ปิดจะหายจากแถบเมนู และเปิดตรงด้วยลิงก์ไม่ได้ (ขึ้น “ไม่มีสิทธิ์เข้าหน้านี้”) · ผู้ดูแลระบบเห็นทุกเมนูเสมอ</p>
+  <div class="skus-mwrap"><table class="skus-mx"><thead><tr><th scope="col">เมนู</th><th scope="col"><span class="nvrole r-admin">${SKACL.ROLES.admin}</span></th>${SK_MROLES.map(r=>`<th scope="col"><span class="nvrole r-${r}">${SKACL.ROLES[r]}</span><small>เห็น ${seen(r)}/${SKACL.MENU.length}</small></th>`).join('')}</tr></thead>
+  <tbody>${[1,2,3].map(g=>`<tr class="skus-mg"><th colspan="4" scope="colgroup">${SKACL.GROUPS[g]}</th></tr>`+SKACL.MENU.filter(m=>m.g===g).map(m=>`<tr><th scope="row">${esc(m.t)}${SK_MSEP[m.k]?`<small>${SK_MSEP[m.k]}</small>`:''}</th><td><span class="skus-lock" title="ผู้ดูแลระบบเห็นเสมอ">✓<small>เสมอ</small></span></td>${SK_MROLES.map(r=>`<td>${sw(r,m)}</td>`).join('')}</tr>`).join('')).join('')}
+  <tr><th scope="row">จัดการผู้ใช้<small>เฉพาะผู้ดูแลระบบ ปิดไม่ได้</small></th><td><span class="skus-lock">✓<small>เสมอ</small></span></td><td><span class="skus-na">—</span></td><td><span class="skus-na">—</span></td></tr></tbody></table></div>
+  <div class="skus-acts"><button type="button" class="skus-btn pri" id="u_msave" ${diff&&SK_ACL?'':'disabled'}>บันทึกสิทธิ์เมนู${diff?` (${diff})`:''}</button><button type="button" class="skus-btn" id="u_mreset" ${diff?'':'disabled'}>ยกเลิกการเปลี่ยนแปลง</button></div>
+  </section>
+  <p class="skus-note">การจำกัดสิทธิ์นี้ทำงานในหน้าเว็บ (ซ่อนเมนู/ปุ่ม และกันการเปิดหน้าใน Sale Center) · Order (SO) และ PCS Pricing เป็นหน้าแยก จึงซ่อนได้จากเมนูเท่านั้น · ถ้าต้องการล็อกข้อมูลจริง ต้องตั้งสิทธิ์ที่ SharePoint list “Sale KPI” ด้วย</p>`;
+  skBindTabs();
+  M.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const [r,k]=b.dataset.sw.split(':');D[r].has(k)?D[r].delete(k):D[r].add(k);const y=scrollY;renderUsers();scrollTo(0,y);const n=document.querySelector(`[data-sw="${r}:${k}"]`);if(n)n.focus({preventScroll:true})});
+  $('u_mreset').onclick=()=>{SK_MDRAFT=null;renderUsers()};
+  $('u_msave').onclick=async()=>{const b=$('u_msave');b.disabled=true;
+    const md={};SK_MROLES.forEach(r=>md[r]=SKACL.MENU.map(m=>m.k).filter(k=>D[r].has(k)));
+    try{SK_MDRAFT=null;await skAclSave({menuDeny:md},'บันทึกสิทธิ์เมนูแล้ว')}catch(e){SK_MDRAFT=D;b.disabled=false;toast('บันทึกไม่สำเร็จ: '+e.message)}};
+}
 let SK_UEDIT=null,SK_UROLE='sale',SK_UF='';
 const SK_RDESC={admin:'ทุกอย่าง + จัดการผู้ใช้',sale:'ใช้งานปกติ บันทึก ส่งเมล/Teams',viewer:'ดูได้อย่างเดียว แก้ไขหรือส่งไม่ได้'};
 const skEmailOK=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-async function skAclSave(users,msg){
-  const rec={...(SK_ACL||{}),type:'acl',users,updatedAt:new Date().toISOString(),by:SKACL.norm(SK_ME.email)};
-  if(DEMO)SK_ACL=rec;else{await store.save('salekpi',rec);SK_ACL=SKACL.pick(DATA.salekpi)||rec}
-  SKACL.notice(null);toast(msg);renderUsers()}
+async function skAclSave(patch,msg){
+  if(Array.isArray(patch))patch={users:patch};
+  const rec={users:[],...(SK_ACL||{}),...patch,type:'acl',updatedAt:new Date().toISOString(),by:SKACL.norm(SK_ME.email)};
+  if(DEMO){if(!SKACL.canWrite()||SKACL.role()!=='admin')throw SKACL.roError();SK_ACL=rec;localStorage.setItem(SK_DEMO_KEY,JSON.stringify(rec))}else{await store.save('salekpi',rec);SK_ACL=SKACL.pick(DATA.salekpi)||rec}
+  SKACL.applyMenus(SK_ACL);SKACL.notice(null);toast(msg);renderUsers()}
 async function skPeople(q){
   if(DEMO){const s=q.toLowerCase();return SK_DEMO_DIR.filter(p=>(p.name+' '+p.email).toLowerCase().includes(s))}
   let t;try{t=(await msal.acquireTokenSilent({scopes:['User.ReadBasic.All'],account})).accessToken}catch(e){const x=new Error('consent');x.consent=true;throw x}
@@ -1221,12 +1366,14 @@ async function skPeople(q){
   return (await r.json()).value.map(u=>({name:u.displayName||'',email:u.mail||u.userPrincipalName||'',title:u.jobTitle||''})).filter(u=>u.email)}
 function renderUsers(){const M=$('main');
   if(SKACL.role()!=='admin'){M.innerHTML='<div class="empty">หน้านี้สำหรับผู้ดูแลระบบเท่านั้น</div>';return}
+  if(SK_UTAB==='menus'){renderMenuAccess(M);return}
+  if(SK_UTAB==='sigs'){renderSigAccess(M);return}
   const meE=SKACL.norm(SK_ME.email),U=(SK_ACL&&SK_ACL.users)||[];
   const ord={admin:0,sale:1,viewer:2},L=U.slice().sort((a,b)=>(ord[a.role]??3)-(ord[b.role]??3)||String(a.name||a.email).localeCompare(String(b.name||b.email),'th'));
   const ed=SK_UEDIT?U.find(x=>SKACL.norm(x.email)===SK_UEDIT):null;if(SK_UEDIT&&!ed)SK_UEDIT=null;
   const cnt=k=>U.filter(x=>x.role===k).length;
   const f=SK_UF.trim().toLowerCase(),shown=f?L.filter(x=>(x.name+' '+x.email).toLowerCase().includes(f)):L;
-  M.innerHTML=`${!SK_ACL?'<div class="skus-warn"><b>ยังไม่มีรายชื่อผู้ใช้</b> ตอนนี้ทุกคนในบริษัทเข้าใช้ได้ · เมื่อบันทึกรายชื่อแล้ว เฉพาะคนในรายชื่อเท่านั้นที่เข้าได้</div>':''}
+  M.innerHTML=`${skUserTabs()}${!SK_ACL?'<div class="skus-warn"><b>ยังไม่มีรายชื่อผู้ใช้</b> ตอนนี้ทุกคนในบริษัทเข้าใช้ได้ · เมื่อบันทึกรายชื่อแล้ว เฉพาะคนในรายชื่อเท่านั้นที่เข้าได้</div>':''}
   <section class="skus-card" id="u_form" aria-labelledby="u_fh">
     <h2 id="u_fh">${ed?'แก้ไขผู้ใช้':'เพิ่มผู้ใช้'}</h2>
     ${ed?'':`<div class="skus-f skus-search"><label for="u_q">ค้นหาคนในบริษัท</label><input id="u_q" type="search" placeholder="พิมพ์ชื่อหรืออีเมล อย่างน้อย 2 ตัวอักษร" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-controls="u_res"><div class="skus-res" id="u_res" hidden></div></div>`}
@@ -1241,6 +1388,7 @@ function renderUsers(){const M=$('main');
   ${U.length>6?`<div class="skus-f" style="margin-bottom:10px"><label for="u_f" class="sr">กรองรายชื่อ</label><input id="u_f" type="search" placeholder="กรองรายชื่อ" value="${esc(SK_UF)}" autocomplete="off"></div>`:''}
   <ul class="skus-list">${shown.map(x=>{const e=SKACL.norm(x.email),self=e===meE;return `<li class="skus-row${SKACL.norm(SK_UEDIT||'')===e?' on':''}"><span class="nvav" aria-hidden="true">${esc(SKACL.initial(x.name,x.email))}</span><span class="skus-who"><b>${esc(x.name||x.email)}${self?' <em>(คุณ)</em>':''}</b><small>${esc(x.email)}</small></span><span class="nvrole r-${esc(x.role)}">${esc(SKACL.ROLES[x.role]||x.role)}</span><span class="skus-ra"><button type="button" class="skus-btn sm" data-uedit="${esc(e)}" aria-label="แก้ไข ${esc(x.name||x.email)}">แก้ไข</button><button type="button" class="skus-btn sm bad" data-udel="${esc(e)}" aria-label="ลบ ${esc(x.name||x.email)}" ${self?'disabled title="ลบบัญชีตัวเองไม่ได้"':''}>ลบ</button></span></li>`}).join('')||'<li class="skus-empty">ไม่พบผู้ใช้</li>'}</ul>
   <p class="skus-note">การจำกัดสิทธิ์นี้ทำงานในหน้าเว็บ (ซ่อนปุ่มและกันการบันทึกจากหน้านี้) · ถ้าต้องการล็อกข้อมูลจริง ต้องตั้งสิทธิ์ที่ SharePoint list “Sale KPI” ด้วย</p>`;
+  skBindTabs();
   const role=()=>(document.querySelector('input[name=u_role]:checked')||{}).value||'sale';
   document.querySelectorAll('input[name=u_role]').forEach(r=>r.onchange=()=>{if(!SK_UEDIT)SK_UROLE=role()});
   if($('u_f'))$('u_f').oninput=e=>{SK_UF=e.target.value;const p=e.target.selectionStart;renderUsers();const n=$('u_f');n.focus();n.setSelectionRange(p,p)};
@@ -1854,7 +2002,7 @@ async function cmOpen(id){
   let panel='',feedback=[];
   const cmFileActs=(i,name)=>`<button type="button" class="cm-file-act" data-cmv="${i}" title="ดูไฟล์" aria-label="ดูไฟล์ ${esc(name)}">${sdIcon('view')}</button>
     <button type="button" class="cm-file-act" data-cms="${i}" title="แชร์ไฟล์" aria-label="แชร์ไฟล์ ${esc(name)}">${sdIcon('share')}</button>
-    <button type="button" class="cm-file-act" data-cmd="${i}" title="ดาวน์โหลดไฟล์" aria-label="ดาวน์โหลดไฟล์ ${esc(name)}">${sdIcon('download')}</button>`;
+    <button type="button" class="cm-file-act" data-cmd="${i}" title="ดาวน์โหลดไฟล์" aria-label="ดาวน์โหลดไฟล์ ${esc(name)}">${sdIcon('download')}</button>${/\.pdf$/i.test(name)?`<button type="button" class="cm-file-act sk-sign" data-cmsig="${i}" title="เซ็นเอกสาร" aria-label="เซ็นเอกสาร ${esc(name)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>`:''}`;
   const tabOn=(b,key)=>b.dataset.cmTab===key&&(!b.dataset.ch||(b.dataset.ch==='mail'?cmUsesMail(st.delivery):cmUsesTeams(st.delivery)));
   const markTabs=()=>document.querySelectorAll('[data-cm-tab]').forEach(b=>b.setAttribute('aria-expanded',tabOn(b,panel)));
   const activate=(key,focus=false)=>{
@@ -1980,6 +2128,10 @@ async function cmOpen(id){
     });
     $('cm_need').oninput=e=>{$('cm_need_label').textContent=e.target.value?thDate(e.target.value):''};
     document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{sync();const y=sy();cmView(files[+b.dataset.cf],()=>{draw();ssy(y)})});
+    document.querySelectorAll('[data-cmsig]').forEach(b=>b.onclick=async()=>{const f=files[+b.dataset.cmsig];if(!f)return;b.disabled=true;
+      try{const blob=await cmBlob(f);const ref=(st.sum&&st.sum.cust||st.fromName||st.from||'')+(st.subject?' · '+st.subject:'');
+        SKSIG.signPdf({blob,name:f.name,title:f.name,kind:'mail',ref:ref.slice(0,160),saveTo:DEMO?null:{label:`SharePoint › Repair Photos › ${CM_DIR}/Signed/${today().slice(0,7)} (ไฟล์ใหม่ ไม่ทับไฟล์เดิม)`,save:cmSaveSigned}})}
+      catch(e){toast(e.message||'เปิดไฟล์ไม่สำเร็จ')}finally{b.disabled=false}});
     document.querySelectorAll('[data-cmv],[data-cms],[data-cmd]').forEach(b=>b.onclick=async()=>{
       const index=[b.dataset.cmv,b.dataset.cms,b.dataset.cmd].find(v=>v!==undefined);
       const f=files[+index];if(!f)return;
@@ -2113,6 +2265,12 @@ async function cmOpen(id){
   draw()}
 
 /* save record (+ upload files once) */
+/* signed copy of a mail attachment → a NEW file in Customer Requests/Signed/<yyyy-mm>/ (rename on name clash, never replaces) */
+async function cmSaveSigned(blob,name){if(!SKACL.canWrite())throw SKACL.roError();const d=await rpDriveId(),p=`${CM_DIR}/Signed/${today().slice(0,7)}/${name.replace(/[\\/:*?"<>|#%]/g,'_')}`,q=p.split('/').map(encodeURIComponent).join('/');let it;
+  if(blob.size<3.9e6)it=await cmFetch(`/drives/${d}/root:/${q}:/content?@microsoft.graph.conflictBehavior=rename`,SCOPES,{method:'PUT',headers:{'Content-Type':'application/pdf'},body:blob});
+  else{const s=await g(`/drives/${d}/root:/${q}:/createUploadSession`,{method:'POST',json:{item:{'@microsoft.graph.conflictBehavior':'rename'}}});const C=3276800;
+    for(let o=0;o<blob.size;o+=C){const end=Math.min(o+C,blob.size);const r=await fetch(s.uploadUrl,{method:'PUT',headers:{'Content-Range':`bytes ${o}-${end-1}/${blob.size}`},body:blob.slice(o,end)});if(!r.ok&&r.status!==202)throw new Error('อัปโหลดไฟล์ไม่สำเร็จ');if(end===blob.size)it=await r.json()}}
+  return {name:it&&it.name||name,url:it&&it.webUrl||''}}
 async function cmSave(st,files){
   const have=new Set((st.files||[]).map(f=>f.name));const todo=(files||[]).filter(f=>!have.has(f.name));
   if(todo.length&&!DEMO){const d=await rpDriveId();const ym=String(st.received||today()).slice(0,7);const up=[];
@@ -2655,7 +2813,7 @@ function renderDocumentList(key){
 }
 
 /* ===== KPI แผนก Sale Center (FM-QMS-01-03 · list 'Sale KPI' · นับจำนวนครั้ง ผ่านเมื่อ ≤ เป้า) ===== */
-MODS.salekpi={kind:'salekpi',list:'Sale KPI',title:'KPI Sale Center',icon:['chart','#ff9f0a'],desc:'ตัวชี้วัด · FM-QMS-01-03 · Sale Center',titleOf:r=>r.type==='acl'?'ACL · สิทธิ์ผู้ใช้ Sale Center':r.type==='sdtab'?'Form Format · '+r.tab:r.type==='cmread'?'cmread '+(r.user||''):r.type==='cm'?('CM '+(r.sum&&r.sum.cust||r.from||'')+' '+(r.sum&&r.sum.title||r.subject||'')).trim():r.type==='cmcfg'?'cmcfg':r.type==='req'?((r.no||'REQ')+' '+(r.job||'')).trim():r.type==='jd'?'JD-'+(r.code||'')+'-'+(r.title||''):r.type==='mt'?'MT-'+(r.date||''):r.type==='m'?'M-'+r.ym:r.type==='cfg'?'cfg':'CA-'+(r.date||''),fields:[],filters:[],sorts:[['x','']],search:[]};
+MODS.salekpi={kind:'salekpi',list:'Sale KPI',title:'KPI Sale Center',icon:['chart','#ff9f0a'],desc:'ตัวชี้วัด · FM-QMS-01-03 · Sale Center',titleOf:r=>r.type==='sig'?'SIG · ลายเซ็น '+(r.email||''):r.type==='sigaudit'?('SIGLOG · '+(r.by||'')+' · '+(r.title||'')).slice(0,250):r.type==='acl'?'ACL · สิทธิ์ผู้ใช้ Sale Center':r.type==='sdtab'?'Form Format · '+r.tab:r.type==='cmread'?'cmread '+(r.user||''):r.type==='cm'?('CM '+(r.sum&&r.sum.cust||r.from||'')+' '+(r.sum&&r.sum.title||r.subject||'')).trim():r.type==='cmcfg'?'cmcfg':r.type==='req'?((r.no||'REQ')+' '+(r.job||'')).trim():r.type==='jd'?'JD-'+(r.code||'')+'-'+(r.title||''):r.type==='mt'?'MT-'+(r.date||''):r.type==='m'?'M-'+r.ym:r.type==='cfg'?'cfg':'CA-'+(r.date||''),fields:[],filters:[],sorts:[['x','']],search:[]};
 const SL_DEF=[
   {n:1,name:'ความผิดพลาดของการให้ราคาขาย',full:'1. ความผิดพลาดของการให้ราคาขายจากต้นทุนประเมิน ไม่เกิน 1 ครั้ง /เดือน',proc:'ความผิดพลาดของการให้ราคาขายจากต้นทุนประเมิน ไม่เกิน 1 ครั้ง /เดือน',target:1,sheet:'การประเมินผิด'},
   {n:2,name:'ความผิดพลาดของการตรวจสอบข้อมูล',full:'2. ความผิดพลาดของการตรวจสอบข้อมูล ไม่เกิน 3 ครั้ง/เดือน',proc:'ความผิดพลาดของการตรวจสอบข้อมูล ไม่เกิน 3 ครั้ง /เดือน',target:3,sheet:'ตรวจสอบข้อมูลผิด'}
@@ -3451,8 +3609,8 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-30.4';
-async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open],#cm_reader,#skgate:not([hidden])'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
+const SK_BUILD='2026-11-30.6';
+async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open],#cm_reader,#skgate:not([hidden]),#sksig:not([hidden])'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
 
@@ -3461,7 +3619,7 @@ boot();
 <script>
 /* ===== Sale Center navigation: collapsible sidebar (wide) / bottom bar + menu drawer (narrow) ===== */
 (function(){
-const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+const I={pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
  req:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
  so:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
@@ -3531,6 +3689,7 @@ function sync(){const key=cur(),c=key;document.body.dataset.nvpage=key;document.
   const inMore=M.some(m=>m.g>=2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!a)return;const k=a.dataset.nv;hideTip();
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
+  if(deny.has(k)&&k!=='users'){e.preventDefault();close(false);if(typeof toast==='function')toast('ไม่มีสิทธิ์เข้าหน้านี้');return}
   if(k==='catalog'){e.preventDefault();close(false);openCatalogSheet();return}
   if(!/\.html/.test(a.getAttribute('href')||'')&&window.SKNAV&&SKNAV.go&&k!=='so'){e.preventDefault();close(false);SKNAV.go(k);sync();const t=document.querySelector('main');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}else close(false)});
 let lastW=mq(WIDE),lastD=mq(DESK);window.addEventListener('resize',()=>{const w=mq(WIDE),d=mq(DESK);if(w&&isOpen())close(false);if(w!==lastW||d!==lastD){lastW=w;lastD=d;apply()}});
@@ -3540,8 +3699,9 @@ window.skNavSync=sync;window.skNavBadge=(k,n)=>document.querySelectorAll(`[data-
 const ADMIN0='surawat@unboffice.onmicrosoft.com',RO_MSG='สิทธิ์ดูอย่างเดียว';
 const ROLES={admin:'ผู้ดูแลระบบ',sale:'Sale',viewer:'ดูอย่างเดียว'};
 const norm=e=>String(e||'').trim().toLowerCase();
+const CONTACT=`<a href="mailto:${ADMIN0}?subject=${encodeURIComponent('ขอสิทธิ์ใช้งาน Sale Center')}">ติดต่อผู้ดูแลระบบ</a>`;
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let role=null,gateOff=[];
+let role=null,gateOff=[],deny=new Set();
 const ACL={ADMIN0,ROLES,RO_MSG,norm,
   /* the access list is a record {type:'acl',users:[{email,name,role}],updatedAt,by} in list "Sale KPI"; newest wins */
   pick:recs=>(recs||[]).filter(r=>r&&r.type==='acl'&&Array.isArray(r.users)).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0]||null,
@@ -3565,7 +3725,7 @@ const ACL={ADMIN0,ROLES,RO_MSG,norm,
     if(!state){g.hidden=true;g.innerHTML='';return}
     const brand=`<p class="skbrand">Sale Center<small>Union Belt · UNB</small></p><div class="skrule"></div>`;
     const ms='<span class="skms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
-    const contact=`<a href="mailto:${ADMIN0}?subject=${encodeURIComponent('ขอสิทธิ์ใช้งาน Sale Center')}">ติดต่อผู้ดูแลระบบ</a>`;
+    const contact=CONTACT;
     g.innerHTML=`<div class="skcard">${
       state==='loading'?`<div class="skseal" aria-hidden="true">SC</div>${brand}<div class="skspin" role="status" aria-label="กำลังโหลด"></div><p class="skp" id="skgh">${h(o.text||'กำลังตรวจสอบสิทธิ์การเข้าใช้…')}</p>`
       :state==='signin'?`<div class="skseal" aria-hidden="true">SC</div>${brand}<h1 class="skh" id="skgh">เข้าสู่ระบบ</h1><p class="skp">ใช้บัญชี Microsoft 365 ของบริษัท<br>อีเมลและรหัสผ่านเดียวกับ Outlook / Teams</p>${o.error?`<div class="skerr" role="alert">${h(o.error)}</div>`:''}<button type="button" class="skbtn" id="sk_login">${ms}<span>เข้าสู่ระบบด้วยบัญชี Microsoft</span></button><p class="sknote">ระบบจะพากลับมาหน้านี้หลังเข้าสู่ระบบ<br>ใช้ได้เฉพาะผู้ที่ได้รับสิทธิ์ · ${contact}</p>`
@@ -3580,23 +3740,202 @@ const ACL={ADMIN0,ROLES,RO_MSG,norm,
     if($('sk_retry'))$('sk_retry').onclick=()=>o.onRetry?o.onRetry():location.reload();
     setTimeout(()=>{const f=g.querySelector('button');if(f&&!g.hidden)f.focus({preventScroll:true})},30)},
   /* who is signed in: avatar initial, name, role badge, sign-out; admin menu; read-only body class */
-  user(u,onLogout){role=u&&u.role||null;
+  user(u,onLogout){role=u&&u.role||null;meU={email:norm(u&&u.email),name:u&&u.name||''};SIG.mine=null;SIG.mineImg=null;sigSync();
     document.body.classList.toggle('skro',role==='viewer');document.body.dataset.skrole=role||'';
     $('nvadm').hidden=role!=='admin';
     const f=$('nvfoot');if(!u){f.hidden=true;f.innerHTML='';return}
     const nm=u.name||u.email||'';
-    f.innerHTML=`<div class="nvme" title="${h(nm)}${u.email?' · '+h(u.email):''}"><span class="nvav" aria-hidden="true">${h(ACL.initial(u.name,u.email))}</span><span class="nvwho"><b>${h(nm)}</b><span class="nvrole r-${h(role)}">${h(ROLES[role]||role)}</span></span><button type="button" class="nvout" id="nvout" aria-label="ออกจากระบบ" data-tip="ออกจากระบบ">${svg('logout')}</button></div>`;
-    f.hidden=false;$('nvout').onclick=()=>{close(false);onLogout&&onLogout()};sync()},
+    f.innerHTML=`<div class="nvme" title="${h(nm)}${u.email?' · '+h(u.email):''}"><span class="nvav" aria-hidden="true">${h(ACL.initial(u.name,u.email))}</span><span class="nvwho"><b>${h(nm)}</b><span class="nvrole r-${h(role)}">${h(ROLES[role]||role)}</span></span>${role&&role!=='viewer'?`<button type="button" class="nvsig" id="nvsig" aria-label="ลายเซ็นของฉัน" data-tip="ลายเซ็นของฉัน">${svg('pen')}</button>`:''}<button type="button" class="nvout" id="nvout" aria-label="ออกจากระบบ" data-tip="ออกจากระบบ">${svg('logout')}</button></div>`;
+    f.hidden=false;$('nvout').onclick=()=>{close(false);onLogout&&onLogout()};if($('nvsig'))$('nvsig').onclick=()=>{close(false);SIG.manage()};sync()},
   /* thin notice under the page top; null hides it */
   notice(html){let n=$('sknotice');if(!html){if(n)n.hidden=true;return}
     if(!n){n=document.createElement('div');n.className='sknotice';n.id='sknotice';n.setAttribute('role','status');document.body.insertBefore(n,document.body.firstChild)}
     n.innerHTML=`<span>${html}</span><button type="button" aria-label="ปิดข้อความนี้">ปิด</button>`;n.hidden=false;n.querySelector('button').onclick=()=>{n.hidden=true}},
+  /* ---- menu access ----
+     acl.menuDeny = {sale:[menu keys], viewer:[menu keys]} : menus turned OFF for that role (a deny-list).
+     Field missing (older records) → every role sees every menu, as before. admin always sees everything. */
+  MENU:M.filter(m=>m.g<4).map(({k,t,g,href})=>({k,t,g,href})),
+  GROUPS:{1:'งานหลัก',2:'เอกสารแผนก',3:'คลังความรู้'},
+  denyOf(acl,r){r=r||role;if(!r||r==='admin'||!acl||!acl.menuDeny)return [];const d=acl.menuDeny[r];return Array.isArray(d)?d.filter(k=>k!=='users'&&M.some(m=>m.k===k)):[]},
+  applyMenus(acl){curAcl=acl||null;sigSync();deny=new Set(ACL.denyOf(acl));
+    document.querySelectorAll('.nvside [data-nv],.nvbar [data-nv]').forEach(a=>{if(a.dataset.nv==='users')return;(a.closest('li')||a).hidden=deny.has(a.dataset.nv)});
+    [1,2,3].forEach(g=>{const x=$('nvg'+g);if(x)x.hidden=M.filter(m=>m.g===g).every(m=>deny.has(m.k))});sync()},
+  allowed:k=>!deny.has(k),
+  /* friendly "no access to this page" card, rendered inside the page (the menu stays usable) */
+  blocked(el,k){const m=M.find(x=>x.k===k),f=M.find(x=>x.g<4&&x.k!=='catalog'&&x.k!==k&&!deny.has(x.k));
+    el.innerHTML=`<div class="skblock"><div class="skcard"><div class="skseal bad" aria-hidden="true">!</div><h1 class="skh">ไม่มีสิทธิ์เข้าหน้านี้</h1><p class="skp">หน้า “${h(m?m.t:'นี้')}” ไม่ได้เปิดให้สิทธิ์ ${h(ROLES[role]||'')} ใช้งาน<br>หากต้องการใช้ กรุณา${CONTACT}</p>${f?`<a class="skbtn" href="${f.href}" data-nv="${f.k}">ไปที่ ${h(f.t)}</a>`:''}</div></div>`},
   /* ?demo only: pick a role to see each state */
   demo(cur,opts,onChange){let d=$('skdemo');if(!d){d=document.createElement('label');d.className='skdemo';d.id='skdemo';document.body.appendChild(d)}
     d.innerHTML=`<span>ทดลองสิทธิ์</span><select id="skdemo_sel" aria-label="ทดลองสิทธิ์ (โหมดทดลอง)">${opts.map(([k,t])=>`<option value="${k}"${k===cur?' selected':''}>${t}</option>`).join('')}</select>`;
     $('skdemo_sel').onchange=e=>onChange(e.target.value)}
 };
 const gt=document.createElement('div');gt.className='skgate';gt.id='skgate';gt.hidden=true;gt.setAttribute('role','dialog');gt.setAttribute('aria-modal','true');gt.setAttribute('aria-labelledby','skgh');document.body.appendChild(gt);
+/* ===== Signatures (shared by index.html and so.html) =====
+   - my signature: an uploaded PNG/JPG, cleaned + shrunk to a small PNG data URL, kept as a record {type:'sig',email,name,img,w,h,updatedAt}
+   - who may sign: acl.signers = [email]; missing → nobody signs. Viewers never sign.
+   - every signing adds an audit record {type:'sigaudit',by,name,at,kind,ref,title,file,out,url,page}
+   - storage is done by the page through SIG.io (index: store / so: Graph) — never in the repo. */
+let curAcl=null,meU={email:'',name:''};
+const SIG={io:null,mine:null,mineImg:null,
+  canSign(){return (role==='admin'||role==='sale')&&!!meU.email&&!!curAcl&&Array.isArray(curAcl.signers)&&curAcl.signers.some(e=>norm(e)===norm(meU.email))},
+  signers:acl=>acl&&Array.isArray(acl.signers)?acl.signers.map(norm):[],
+  async load(force){if(!SIG.io)return null;if(SIG.mine&&!force)return SIG.mine;
+    const L=await SIG.io.list();SIG.mine=L.filter(r=>norm(r.email)===norm(meU.email)).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0]||null;
+    SIG.mineImg=null;if(SIG.mine&&SIG.mine.img){const im=new Image();im.src=SIG.mine.img;try{await im.decode();SIG.mineImg=im}catch(_){}}return SIG.mine}};
+const libLoad=(u,g)=>window[g]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('โหลดไลบรารี PDF ไม่สำเร็จ (ตรวจอินเทอร์เน็ต)'));document.head.appendChild(s)});
+async function pdfLibs(){const B='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';await libLoad(B+'pdf.min.js','pdfjsLib');
+  if(!window.pdfjsLib.GlobalWorkerOptions.workerSrc)window.pdfjsLib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js';
+  await libLoad('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','PDFLib')}
+const thNow=()=>{const d=new Date();return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+const stampName=()=>meU.name||meU.email;
+/* overlay used by every signature screen */
+const ov=document.createElement('div');ov.className='sksig';ov.id='sksig';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','sksig_h');document.body.appendChild(ov);
+let ovOff=[],ovBusy=false,ovBack=null;
+function ovOpen(html,wide){ov.innerHTML=`<div class="sksig-card${wide?' wide':''}">${html}</div>`;
+  if(ov.hidden){ovBack=document.activeElement;ov.hidden=false;ovOff=[...document.body.children].filter(n=>n!==ov&&!n.inert&&!/^(SCRIPT|STYLE)$/.test(n.tagName)&&!n.classList.contains('toast'));ovOff.forEach(n=>n.inert=true)}
+  setTimeout(()=>{const f=ov.querySelector('[data-first]')||ov.querySelector('button');if(f&&!ov.hidden)f.focus({preventScroll:true})},30)}
+function ovClose(){if(ovBusy)return;ov.hidden=true;ov.innerHTML='';ovOff.forEach(n=>n.inert=false);ovOff=[];if(ovBack&&ovBack.focus&&document.contains(ovBack))ovBack.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden&&!ovBusy){e.preventDefault();ovClose()}});
+const say=m=>{if(typeof toast==='function')toast(m)};
+/* uploaded image → trimmed, transparent, small PNG */
+function sigClean(im,jpg){const W0=im.naturalWidth,H0=im.naturalHeight,c=document.createElement('canvas'),k0=Math.min(1,1400/W0,1400/H0);
+  c.width=Math.max(1,Math.round(W0*k0));c.height=Math.max(1,Math.round(H0*k0));const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data;let x0=c.width,y0=c.height,x1=-1,y1=-1;
+  for(let i=0;i<p.length;i+=4){if(jpg){const l=(p[i]+p[i+1]+p[i+2])/3;p[i+3]=l>232?0:l>196?Math.round(p[i+3]*(232-l)/36):p[i+3]}
+    if(p[i+3]>16){const j=i/4,px=j%c.width,py=(j-px)/c.width;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
+  if(x1<0)return null;x.putImageData(d,0,0);
+  const pad=6;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(c.width-1,x1+pad);y1=Math.min(c.height-1,y1+pad);
+  const w=x1-x0+1,h=y1-y0+1;let s=Math.min(1,600/w,240/h),out=null;
+  for(let t=0;t<7;t++){const o=document.createElement('canvas');o.width=Math.max(1,Math.round(w*s));o.height=Math.max(1,Math.round(h*s));o.getContext('2d').drawImage(c,x0,y0,w,h,0,0,o.width,o.height);
+    out={img:o.toDataURL('image/png'),w:o.width,h:o.height};if(out.img.length<45000)break;s*=.78}
+  return out}
+/* demo only: a made-up signature drawn locally */
+function demoSigFile(){const c=document.createElement('canvas');c.width=520;c.height=170;const x=c.getContext('2d');x.strokeStyle='#1f3a66';x.fillStyle='#1f3a66';x.lineCap='round';x.lineJoin='round';
+  x.font='italic 600 62px "Segoe Script","Brush Script MT","Snell Roundhand",cursive';x.fillText('Demo Signer',36,100);
+  x.lineWidth=4;x.beginPath();x.moveTo(30,122);x.bezierCurveTo(160,150,300,96,480,128);x.stroke();
+  return new Promise(r=>c.toBlob(b=>r(new File([b],'demo-signature.png',{type:'image/png'})),'image/png'))}
+/* signature + name + date as one PNG (Thai text drawn by the browser, so the PDF needs no Thai font) */
+async function stampCanvas(){try{await document.fonts.ready}catch(_){}
+  const im=SIG.mineImg,c=document.createElement('canvas'),W=640,H=300;c.width=W;c.height=H;const x=c.getContext('2d');
+  if(im){const k=Math.min(560/im.naturalWidth,178/im.naturalHeight);const w=im.naturalWidth*k,h=im.naturalHeight*k;x.drawImage(im,(W-w)/2,192-h,w,h)}
+  x.strokeStyle='#2b2b2b';x.lineWidth=2;x.beginPath();x.moveTo(70,202);x.lineTo(570,202);x.stroke();
+  const ff=getComputedStyle(document.body).fontFamily||'sans-serif';x.textAlign='center';x.fillStyle='#2b2b2b';x.font=`600 30px ${ff}`;x.fillText('('+stampName()+')',W/2,242);
+  x.fillStyle='#5f5a53';x.font=`24px ${ff}`;x.fillText('ลงนาม '+thNow(),W/2,280);return c}
+async function audit(e){try{await SIG.io.audit({type:'sigaudit',by:norm(meU.email),name:meU.name||'',at:new Date().toISOString(),...e})}catch(err){say('บันทึกประวัติการเซ็นไม่สำเร็จ: '+err.message)}}
+const needSig=()=>{ovOpen(`<h2 class="sksig-h" id="sksig_h">ยังไม่มีลายเซ็น</h2><p class="sksig-hint">อัปโหลดรูปลายเซ็นของคุณก่อน แล้วจึงเซ็นเอกสารได้</p><div class="sksig-acts"><button type="button" class="skbtn" id="sks_go" data-first>อัปโหลดลายเซ็น</button><button type="button" class="skbtn ghost" id="sks_x">ปิด</button></div>`);
+  $('sks_go').onclick=()=>SIG.manage();$('sks_x').onclick=ovClose};
+const gateSign=async()=>{if(!SIG.canSign()){say('ยังไม่ได้รับสิทธิ์เซ็นเอกสาร');return false}if(!ACL.canWrite())return false;try{await SIG.load()}catch(e){say('โหลดลายเซ็นไม่สำเร็จ: '+e.message);return false}if(!SIG.mine||!SIG.mineImg){needSig();return false}return true};
+/* ---- ลายเซ็นของฉัน: preview, upload/replace, delete ---- */
+SIG.manage=async function(){if(!role||role==='viewer'){say(RO_MSG);return}
+  ovOpen('<div class="skspin" role="status" aria-label="กำลังโหลด"></div>');
+  try{await SIG.load(true)}catch(e){ovOpen(`<h2 class="sksig-h" id="sksig_h">ลายเซ็นของฉัน</h2><div class="skerr">${h(e.message)}</div><div class="sksig-acts"><button type="button" class="skbtn ghost" id="sks_x">ปิด</button></div>`);$('sks_x').onclick=ovClose;return}
+  const draw=()=>{const m=SIG.mine,can=SIG.canSign();
+    ovOpen(`<h2 class="sksig-h" id="sksig_h">ลายเซ็นของฉัน</h2>
+    <div class="sksig-prev">${m?`<img src="${h(m.img)}" alt="ลายเซ็นของ ${h(stampName())}">`:'<span>ยังไม่มีลายเซ็น</span>'}</div>
+    ${m?`<p class="sksig-meta">อัปเดตล่าสุด ${h(new Date(m.updatedAt||Date.now()).toLocaleString('th-TH'))}</p>`:''}
+    <p class="sksig-perm${can?' ok':''}">${can?'✓ คุณได้รับสิทธิ์เซ็นเอกสาร':'ยังไม่ได้รับสิทธิ์เซ็นเอกสาร · ผู้ดูแลระบบเป็นผู้กำหนดในหน้า “จัดการผู้ใช้”'}</p>
+    <p class="sksig-hint">อัปโหลดรูปลายเซ็นเป็น PNG พื้นหลังโปร่งใส (แนะนำ) หรือ JPG บนกระดาษขาว · ไม่เกิน 5 MB · ระบบตัดขอบ ลบพื้นขาว และย่อขนาดให้อัตโนมัติ · รูปเก็บใน SharePoint ของบริษัท</p>
+    <input type="file" id="sks_file" accept="image/png,image/jpeg" hidden>
+    <div class="sksig-acts"><button type="button" class="skbtn" id="sks_up" data-first>${m?'เปลี่ยนรูปลายเซ็น':'อัปโหลดรูปลายเซ็น'}</button>
+    ${SIG.io&&SIG.io.demo?'<button type="button" class="skbtn ghost" id="sks_demo">ใช้ลายเซ็นตัวอย่าง (ทดลอง)</button>':''}
+    ${m&&can?'<button type="button" class="skbtn ghost" id="sks_local">เซ็นไฟล์ PDF จากเครื่อง</button><input type="file" id="sks_pdf" accept="application/pdf,.pdf" hidden>':''}
+    ${m?'<button type="button" class="skbtn ghost bad" id="sks_del">ลบลายเซ็น</button>':''}
+    <button type="button" class="skbtn ghost" id="sks_x">ปิด</button></div>`);
+    $('sks_x').onclick=ovClose;$('sks_up').onclick=()=>$('sks_file').click();
+    $('sks_file').onchange=e=>{const f=e.target.files[0];if(f)take(f)};
+    if($('sks_demo'))$('sks_demo').onclick=async()=>take(await demoSigFile());
+    if($('sks_local')){$('sks_local').onclick=()=>$('sks_pdf').click();$('sks_pdf').onchange=e=>{const f=e.target.files[0];if(f)SIG.signPdf({blob:f,name:f.name,title:f.name,kind:'local',ref:'ไฟล์จากเครื่อง',saveTo:null})}}
+    if($('sks_del'))$('sks_del').onclick=async()=>{if(!confirm('ลบลายเซ็นของคุณ? เอกสารที่เซ็นไปแล้วจะไม่เปลี่ยน'))return;
+      try{await SIG.io.del(SIG.mine);SIG.mine=null;SIG.mineImg=null;say('ลบลายเซ็นแล้ว');draw()}catch(err){say('ลบไม่สำเร็จ: '+err.message)}}};
+  const take=async f=>{if(!/^image\/(png|jpeg)$/.test(f.type)){say('ใช้ได้เฉพาะไฟล์ PNG หรือ JPG');return}if(f.size>5*1048576){say('ไฟล์ใหญ่เกิน 5 MB');return}
+    let r=null;try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();r=sigClean(im,f.type==='image/jpeg');URL.revokeObjectURL(u)}catch(_){}
+    if(!r){say('อ่านรูปไม่ได้ หรือรูปว่างเปล่า');return}
+    ovOpen(`<h2 class="sksig-h" id="sksig_h">ตรวจสอบลายเซ็นก่อนบันทึก</h2><div class="sksig-prev"><img src="${r.img}" alt="ตัวอย่างลายเซ็นใหม่"></div>
+      <p class="sksig-hint">ตัดขอบแล้ว ${r.w}×${r.h} px · ${Math.round(r.img.length/1024)} KB${SIG.mine?' · จะแทนที่ลายเซ็นเดิม':''}</p>
+      <div class="sksig-acts"><button type="button" class="skbtn" id="sks_save" data-first>บันทึกลายเซ็นนี้</button><button type="button" class="skbtn ghost" id="sks_back">ยกเลิก</button></div>`);
+    $('sks_back').onclick=draw;
+    $('sks_save').onclick=async()=>{const b=$('sks_save');b.disabled=true;
+      try{SIG.mine=await SIG.io.save({...(SIG.mine||{}),type:'sig',email:norm(meU.email),name:meU.name||'',img:r.img,w:r.w,h:r.h,updatedAt:new Date().toISOString()});
+        await SIG.load(true);say('บันทึกลายเซ็นแล้ว');draw()}catch(err){b.disabled=false;say('บันทึกไม่สำเร็จ: '+err.message)}}};
+  draw()};
+/* ---- sign an existing PDF: pick page + position, confirm, save a NEW signed copy (the original is never changed) ----
+   o = {blob, name, title, kind, ref, saveTo:{label, save:async(blob,name)=>({name,url})} | null, onSaved} */
+SIG.signPdf=async function(o){if(!await gateSign())return;
+  ovOpen('<h2 class="sksig-h" id="sksig_h">เซ็นเอกสาร</h2><div class="skspin" role="status" aria-label="กำลังเปิดไฟล์"></div><p class="sksig-hint" style="text-align:center">กำลังเปิดไฟล์…</p>',true);
+  let bytes,doc,stampURL,aspect;
+  try{await pdfLibs();bytes=new Uint8Array(await (o.blob.arrayBuffer?o.blob.arrayBuffer():new Response(o.blob).arrayBuffer()));
+    doc=await window.pdfjsLib.getDocument({data:bytes.slice()}).promise;const sc=await stampCanvas();stampURL=sc.toDataURL('image/png');aspect=sc.height/sc.width}
+  catch(e){ovOpen(`<h2 class="sksig-h" id="sksig_h">เปิดไฟล์ไม่สำเร็จ</h2><div class="skerr">${h(e.message||e)}</div><div class="sksig-acts"><button type="button" class="skbtn ghost" id="sks_x">ปิด</button></div>`);$('sks_x').onclick=ovClose;return}
+  const n=doc.numPages,S={pg:n-1,x:.58,y:.74,w:.32};let view=[0,0,595,842],cw=0,ch=0,tok=0;
+  const base=String(o.name||'document.pdf').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|#%]/g,'_'),d=new Date(),p2=v=>String(v).padStart(2,'0');
+  const outName=`${base}-signed-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.pdf`;
+  const place=()=>{const st=$('sks_st');if(!st)return;const fh=S.w*aspect*cw/ch;S.x=Math.min(Math.max(0,S.x),1-S.w);S.y=Math.min(Math.max(0,S.y),Math.max(0,1-fh));
+    st.style.left=S.x*cw+'px';st.style.top=S.y*ch+'px';st.style.width=S.w*cw+'px'};
+  async function paint(){const my=++tok,page=await doc.getPage(S.pg+1);if(my!==tok)return;view=page.view.slice();
+    const vp1=page.getViewport({scale:1,rotation:0}),box=$('sks_stage');if(!box)return;
+    const maxW=Math.min(box.parentElement.clientWidth,760),maxH=Math.max(260,innerHeight*.58),k=Math.min(maxW/vp1.width,maxH/vp1.height);
+    const vp=page.getViewport({scale:k,rotation:0}),dpr=Math.min(2,devicePixelRatio||1),cv=$('sks_cv');cw=vp.width;ch=vp.height;
+    cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);cv.style.width=cw+'px';cv.style.height=ch+'px';box.style.width=cw+'px';box.style.height=ch+'px';
+    await page.render({canvasContext:cv.getContext('2d'),viewport:page.getViewport({scale:k*dpr,rotation:0})}).promise;place()}
+  function editor(){ovOpen(`<h2 class="sksig-h" id="sksig_h">เซ็นเอกสาร</h2><p class="sksig-file">${h(o.title||o.name)}</p>
+    <div class="sksig-bar"><div class="sksig-grp"><button type="button" class="sksig-ib" id="sks_pp" aria-label="หน้าก่อนหน้า" ${S.pg?'':'disabled'}>‹</button><span aria-live="polite">หน้า ${S.pg+1}/${n}</span><button type="button" class="sksig-ib" id="sks_pn" aria-label="หน้าถัดไป" ${S.pg<n-1?'':'disabled'}>›</button></div>
+    <div class="sksig-grp"><span>ขนาด</span><button type="button" class="sksig-ib" id="sks_sm" aria-label="ลายเซ็นเล็กลง">−</button><button type="button" class="sksig-ib" id="sks_lg" aria-label="ลายเซ็นใหญ่ขึ้น">+</button></div></div>
+    <div class="sksig-stagewrap"><div class="sksig-stage" id="sks_stage"><canvas id="sks_cv"></canvas><img id="sks_st" src="${stampURL}" alt="ตำแหน่งลายเซ็น (ลากเพื่อย้าย หรือใช้ปุ่มลูกศร)" tabindex="0" draggable="false"></div></div>
+    <p class="sksig-hint">ลากลายเซ็นไปวางตรงที่ต้องการ หรือแตะบนหน้าเอกสาร · คีย์บอร์ดใช้ปุ่มลูกศรได้</p>
+    <div class="sksig-acts"><button type="button" class="skbtn" id="sks_next" data-first>ถัดไป: ตรวจสอบก่อนเซ็น</button><button type="button" class="skbtn ghost" id="sks_x">ยกเลิก</button></div>`,true);
+    $('sks_x').onclick=ovClose;
+    $('sks_pp').onclick=()=>{if(S.pg>0){S.pg--;editor()}};$('sks_pn').onclick=()=>{if(S.pg<n-1){S.pg++;editor()}};
+    $('sks_sm').onclick=()=>{S.w=Math.max(.12,S.w-.04);place()};$('sks_lg').onclick=()=>{S.w=Math.min(.7,S.w+.04);place()};
+    const st=$('sks_st'),stage=$('sks_stage');let drag=null;
+    st.addEventListener('pointerdown',e=>{e.preventDefault();st.setPointerCapture(e.pointerId);drag={px:e.clientX,py:e.clientY,x:S.x,y:S.y}});
+    st.addEventListener('pointermove',e=>{if(!drag)return;S.x=drag.x+(e.clientX-drag.px)/cw;S.y=drag.y+(e.clientY-drag.py)/ch;place()});
+    st.addEventListener('pointerup',()=>{drag=null});st.addEventListener('pointercancel',()=>{drag=null});
+    st.addEventListener('keydown',e=>{const m={ArrowLeft:[-.01,0],ArrowRight:[.01,0],ArrowUp:[0,-.01],ArrowDown:[0,.01]}[e.key];if(!m)return;e.preventDefault();S.x+=m[0]*(e.shiftKey?5:1);S.y+=m[1]*(e.shiftKey?5:1);place()});
+    $('sks_cv').addEventListener('click',e=>{const r=stage.getBoundingClientRect(),fh=S.w*aspect*cw/ch;S.x=(e.clientX-r.left)/cw-S.w/2;S.y=(e.clientY-r.top)/ch-fh/2;place()});
+    $('sks_next').onclick=review;
+    paint().catch(e=>say('แสดงหน้าไม่สำเร็จ: '+e.message))}
+  function review(){const where=o.saveTo?o.saveTo.label:'ดาวน์โหลดลงเครื่องนี้เท่านั้น (ไม่บันทึกขึ้น SharePoint)';
+    ovOpen(`<h2 class="sksig-h" id="sksig_h">ยืนยันการเซ็นเอกสาร</h2>
+    <div class="sksig-prev sm"><img src="${stampURL}" alt="ลายเซ็นที่จะประทับ"></div>
+    <dl class="sksig-dl"><dt>เอกสาร</dt><dd>${h(o.title||o.name)}</dd><dt>ต้นฉบับ</dt><dd>${h(o.name)} · <b>ไม่ถูกแก้ไข</b></dd><dt>ตำแหน่ง</dt><dd>หน้า ${S.pg+1} จาก ${n}</dd>
+    <dt>ผู้เซ็น</dt><dd>${h(stampName())} · ${h(thNow())}</dd><dt>บันทึกสำเนาใหม่เป็น</dt><dd><b>${h(outName)}</b></dd><dt>ที่</dt><dd>${h(where)}</dd></dl>
+    <p class="sksig-hint">ลายเซ็นนี้เป็นรูปภาพประทับบนเอกสาร ไม่ใช่ลายมือชื่ออิเล็กทรอนิกส์ที่มีใบรับรอง · ระบบบันทึกประวัติว่าใครเซ็นเมื่อไร</p>
+    <div class="sksig-acts"><button type="button" class="skbtn" id="sks_ok" data-first>ยืนยันเซ็นและบันทึกสำเนา</button><button type="button" class="skbtn ghost" id="sks_back">กลับไปแก้ตำแหน่ง</button></div>`,true);
+    $('sks_back').onclick=editor;$('sks_ok').onclick=go}
+  async function go(){const b=$('sks_ok');b.disabled=true;b.textContent='กำลังสร้างไฟล์ที่เซ็นแล้ว…';ovBusy=true;let blob,saved=null;
+    try{const P=window.PDFLib,pd=await P.PDFDocument.load(bytes,{ignoreEncryption:true,updateMetadata:false}),pg=pd.getPages()[S.pg];
+      const png=await pd.embedPng(stampURL),[x0,y0,x1,y1]=view,W=x1-x0,H=y1-y0,fh=S.w*aspect*cw/ch;
+      pg.drawImage(png,{x:x0+S.x*W,y:y1-(S.y+fh)*H,width:S.w*W,height:fh*H});
+      blob=new Blob([await pd.save()],{type:'application/pdf'});
+      if(o.saveTo)saved=await o.saveTo.save(blob,outName);
+      await audit({kind:o.kind||'pdf',ref:o.ref||'',title:o.title||o.name,file:o.name,out:saved&&saved.name||outName,url:saved&&saved.url||'',page:S.pg+1});
+      if(o.onSaved)try{await o.onSaved({blob,name:saved&&saved.name||outName,saved})}catch(_){}}
+    catch(e){ovBusy=false;b.disabled=false;b.textContent='ยืนยันเซ็นและบันทึกสำเนา';say('เซ็นไม่สำเร็จ: '+(e.message||e));return}
+    ovBusy=false;const u=URL.createObjectURL(blob);
+    ovOpen(`<h2 class="sksig-h" id="sksig_h">เซ็นเอกสารแล้ว ✓</h2><p class="sksig-hint">${saved?`บันทึกสำเนาที่เซ็นแล้วเป็น <b>${h(saved.name||outName)}</b> ที่ ${h(o.saveTo.label)} · ต้นฉบับยังอยู่เหมือนเดิม`:`สร้างสำเนาที่เซ็นแล้ว <b>${h(outName)}</b> · ต้นฉบับไม่ถูกแก้ไข`}</p>
+      <div class="sksig-acts"><a class="skbtn" id="sks_dl" href="${u}" download="${h(outName)}" data-first>ดาวน์โหลดไฟล์ที่เซ็นแล้ว</a>${saved&&saved.url?`<a class="skbtn ghost" href="${h(saved.url)}" target="_blank" rel="noopener">เปิดใน SharePoint</a>`:''}<button type="button" class="skbtn ghost" id="sks_x">ปิด</button></div>`);
+    $('sks_x').onclick=()=>{ovClose();setTimeout(()=>URL.revokeObjectURL(u),60000)};say('เซ็นเอกสารแล้ว')}
+  editor()};
+/* ---- sign a printable document (e.g. SO summary): confirm, then print with signature, name and date ----
+   o = {title, kind, ref, build:(stampHTML)=>full HTML document} */
+SIG.signPrint=async function(o){if(!await gateSign())return;const sc=await stampCanvas(),url=sc.toDataURL('image/png');
+  ovOpen(`<h2 class="sksig-h" id="sksig_h">ยืนยันการเซ็นเอกสาร</h2><div class="sksig-prev sm"><img src="${url}" alt="ลายเซ็นที่จะประทับ"></div>
+    <dl class="sksig-dl"><dt>เอกสาร</dt><dd>${h(o.title)}</dd><dt>ผู้เซ็น</dt><dd>${h(stampName())} · ${h(thNow())}</dd><dt>ผลลัพธ์</dt><dd>เปิดหน้าพิมพ์ (เลือก “บันทึกเป็น PDF” ได้) · ข้อมูลใน SharePoint ไม่ถูกแก้ไข</dd></dl>
+    <div class="sksig-acts"><button type="button" class="skbtn" id="sks_ok" data-first>ยืนยันเซ็นและพิมพ์</button><button type="button" class="skbtn ghost" id="sks_x">ยกเลิก</button></div>`);
+  $('sks_x').onclick=ovClose;
+  $('sks_ok').onclick=async()=>{const html=o.build(`<img class="sigimg" src="${url}" alt="ลายเซ็น ${h(stampName())}">`);
+    const f=document.createElement('iframe');f.title='พิมพ์เอกสารที่เซ็นแล้ว';f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+    f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();
+    await audit({kind:o.kind||'print',ref:o.ref||'',title:o.title,file:'',out:'พิมพ์',url:'',page:1});
+    ovClose();say('เซ็นแล้ว · กำลังเปิดหน้าพิมพ์');
+    setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){}setTimeout(()=>f.remove(),60000)},450)}};
+/* a short list of choices (e.g. which document of this SO to sign): o={title,sub,opts:[{t,d,run}]} */
+SIG.choose=async function(o){if(!await gateSign())return;
+  ovOpen(`<h2 class="sksig-h" id="sksig_h">${h(o.title)}</h2>${o.sub?`<p class="sksig-file">${h(o.sub)}</p>`:''}<div class="sksig-opts">${o.opts.map((x,i)=>`<button type="button" class="sksig-opt" data-sko="${i}"${i?'':' data-first'}><b>${h(x.t)}</b>${x.d?`<small>${h(x.d)}</small>`:''}</button>`).join('')}</div><div class="sksig-acts"><button type="button" class="skbtn ghost" id="sks_x">ยกเลิก</button></div>`);
+  $('sks_x').onclick=ovClose;ov.querySelectorAll('[data-sko]').forEach(b=>b.onclick=()=>o.opts[+b.dataset.sko].run())};
+SIG.libs=pdfLibs;SIG.close=ovClose;
+window.SKSIG=SIG;
+const sigSync=()=>document.body.classList.toggle('sksign',SIG.canSign());
 window.SKACL=ACL;
 paintTog();sync();
 })();
