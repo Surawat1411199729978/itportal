@@ -68,7 +68,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
   <div class="top"><h1>Flow Sale · แผนภาพสอนงาน</h1>
     <button class="btn" id="viewBtn">โหมดดู</button>
     <button class="btn" id="editBtn">โหมดแก้ไข</button>
-    <button class="btn" id="zoomOut">−</button><button class="btn" id="zoomIn">+</button>
+    <button class="btn" id="zoomOut">−</button><button class="btn" id="zoomIn">+</button><button class="btn" id="fitBtn">พอดีหน้าจอ</button>
     <button class="btn" id="resetBtn">รีเซ็ตของเดิม</button>
     <button class="btn" id="exportBtn">ส่งออก JSON</button>
     <button class="btn" id="importBtn">นำเข้า JSON</button>
@@ -78,7 +78,7 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
   <div class="hint">สำหรับพนักงานใหม่: อ่านตามลูกศรจากซ้ายไปขวา / บนลงล่าง · กดที่กล่องเพื่อดูรายละเอียขั้นตอนและเอกสารอ้างอิง · ถ้าต้องการแก้ไข ให้กด “โหมดแก้ไข” แล้วลากกล่องหรือแก้ข้อความด้านล่าง</div>
 </header>
 <main>
-  <div class="bar"><span id="stat"></span></div>
+  <div class="bar"><span id="stat"></span><input id="searchBox" placeholder="🔍 ค้นหาขั้นตอน/รหัสเอกสาร" style="flex:1;min-width:160px"><button class="btn" id="clearSearch">ล้าง</button></div>
   <div class="learnbar" id="learnbar"><label for="scenario">เส้นทางเรียนรู้</label><select id="scenario"></select>
     <button class="btn" id="prevBtn">← ย้อนกลับ</button><button class="btn" id="nextBtn">ขั้นตอนถัดไป →</button>
     <span id="lp"></span><div class="prog"><i id="lbar"></i></div><button class="btn" id="endLearn">จบการเรียน</button></div>
@@ -168,7 +168,7 @@ edges:[
  {from:'so',to:'sowh',label:'สายงาน'},{from:'sowh',to:'final',label:''},{from:'coord',to:'final',label:''}
 ]};
 const KEY='flowsale-v1';
-let nodes=[],edges=[],mode='view',sel=null,linking=null,scale=1,drag=null;
+let nodes=[],edges=[],mode='view',sel=null,linking=null,scale=1,drag=null,searchQuery='';
 function save(){try{localStorage.setItem(KEY,JSON.stringify({nodes,edges}))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.nodes&&o.edges){nodes=o.nodes;edges=o.edges;return}}catch(e){}resetData(false)}
 function resetData(saveIt=true){nodes=JSON.parse(JSON.stringify(ORIGINAL.nodes));edges=JSON.parse(JSON.stringify(ORIGINAL.edges));if(saveIt)save()}
@@ -185,6 +185,9 @@ function render(){
   C.querySelectorAll('.node').forEach(el=>el.remove());
   for(const n of nodes){
     const d=document.createElement('div');d.className='node '+n.type+(sel===n.id?' sel':'')+((learn&&sel===n.id)?' focus':'');d.dataset.id=n.id;d.style.left=n.x+'px';d.style.top=n.y+'px';
+    const q=searchQuery.trim().toLowerCase();
+    const match=!q || (n.label+n.code+n.desc).toLowerCase().includes(q);
+    if(q && !match) d.style.opacity='0.18';
     d.innerHTML='<b>'+esc(n.label)+'</b>'+(n.code?'<small>'+esc(n.code)+'</small>':'');
     C.appendChild(d)}
   $('stat').textContent=nodes.length+' ขั้นตอน · '+edges.length+' ความสัมพันธ์ · '+(mode==='edit'?'กำลังแก้ไข':'โหมดดู');
@@ -208,6 +211,9 @@ function renderPanel(){
 function setMode(m){mode=m;document.body.classList.toggle('editing',m==='edit');$('editBtn').classList.toggle('on',m==='edit');$('viewBtn').classList.toggle('on',m==='view');if(m==='edit'&&learn)exitLearn();render()}
 $('viewBtn').onclick=()=>setMode('view');$('editBtn').onclick=()=>setMode('edit');
 $('zoomIn').onclick=()=>{scale=Math.min(2,scale+.15);render()};$('zoomOut').onclick=()=>{scale=Math.max(.3,scale-.15);render()};
+$('fitBtn').onclick=()=>{if(!nodes.length)return;let minX=Infinity,minY=Infinity,maxX=0,maxY=0;for(const n of nodes){minX=Math.min(minX,n.x);minY=Math.min(minY,n.y);maxX=Math.max(maxX,n.x+220);maxY=Math.max(maxY,n.y+80)}const w=$('wrap');const sx=(w.clientWidth-40)/(maxX-minX+80);const sy=(w.clientHeight-40)/(maxY-minY+80);scale=Math.max(.25,Math.min(1.5,Math.min(sx,sy)));render();w.scrollLeft=0;w.scrollTop=0;toast('พอดีหน้าจอแล้ว')};
+$('searchBox').oninput=e=>{searchQuery=e.target.value;render()};
+$('clearSearch').onclick=()=>{searchQuery='';$('searchBox').value='';render()}
 $('resetBtn').onclick=()=>{if(mode==='edit'&&!confirm('รีเซ็ตแผนภาพกลับเป็นของเดิม?'))return;resetData();sel=null;render();toast('รีเซ็ตแล้ว')};
 $('exportBtn').onclick=()=>{const b=new Blob([JSON.stringify({nodes,edges},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='flow-sale.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('importBtn').onclick=()=>$('importFile').click();
@@ -283,7 +289,7 @@ $('printBtn').onclick=()=>{const sc=scenario(),rows=sc.ids.map(id=>node(id)).fil
   w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>ใบสรุป Flow Sale</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:-apple-system,sans-serif;color:#111}h1{font-size:20px;margin:0 0 4px}p{font-size:12px;color:#555;margin:0 0 10px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f2f2f7}</style></head><body><h1>ใบสรุป Flow Sale · '+esc(sc.name)+'</h1><p>ขั้นตอน '+sc.ids.length+' · พิมพ์จากข้อมูลแผนภาพเดียวกัน · ใช้คู่กับหน้า Flow Sale</p><table><thead><tr><th>#</th><th>ขั้นตอน</th><th>ผู้ทำ</th><th>เอกสาร</th><th>สิ่งที่ต้องระวัง</th></tr></thead><tbody>'+rows+'</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');w.document.close()};
 
 load();setMode('view');
-const SK_BUILD='2026-11-29.67';
+const SK_BUILD='2026-11-30.1';
 </script>
 </body>
 </html>
