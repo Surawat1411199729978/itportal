@@ -363,7 +363,7 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 .skspin{width:28px;height:28px;margin:6px auto 12px;border-radius:50%;border:2.5px solid var(--sk-line);border-top-color:var(--sk-ind);animation:skspin .9s linear infinite}
 @keyframes skspin{to{transform:rotate(360deg)}}
 /* user chip in the sidebar footer */
-.nvside .nvfoot{margin-top:auto;padding-top:14px}
+.nvside .nvfoot{margin-top:auto;padding-top:14px;position:sticky;bottom:0;z-index:1;background:var(--bg,#f6f4ef);box-shadow:0 -10px 12px -10px rgba(43,40,32,.18)}
 .nvfoot[hidden]{display:none!important}
 /* user chip (SK_BUILD 2026-11-30.7): row 1 avatar + full name, row 2 role badge on one line, then labelled actions */
 .nvme{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--sk-line);border-radius:10px;background:var(--sk-card);min-width:0}
@@ -403,6 +403,14 @@ body:has(.nvside.open) .skdemo{display:none}
 body.skro .sk-w{display:none!important}
 /* menu access: items an admin turned off for this role */
 .nvside li[hidden],.nvtab[hidden],.nvgh[hidden]{display:none!important}
+/* separate app in the menu (UNB PDF Stamp, opens in this tab — never framed: its Microsoft sign-in needs a top-level page): title + Thai subtitle */
+.nvside ul{grid-template-columns:minmax(0,1fr)}
+.nvit.nvext{min-height:52px;padding-top:4px;padding-bottom:4px}
+.nvext .nvl{display:flex;flex-direction:column;line-height:1.25}
+.nvext .nvlt{overflow:hidden;text-overflow:ellipsis}
+.nvext small{margin-top:1px;font-size:11.5px;font-weight:400;line-height:1.35;color:var(--sub,#6b665e);white-space:normal;overflow-wrap:anywhere}
+.nvsr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (min-width:760px){html.nvcol .nvit.nvext{min-height:44px;padding:0}html.nvcol .nvext .nvl{display:none}}
 .skblock{display:grid;place-items:center;padding:40px 0 24px;color:var(--sk-ink)}
 .skblock .skcard{max-width:440px}
 .skblock .skbtn{text-decoration:none;color:#fff!important}
@@ -728,7 +736,7 @@ async function skSigPut(d,_id,title){
   sigRecs=sigRecs.filter(x=>x._id!==id).concat({...d,_id:id});return id}
 const SK_SIGIO={demo:DEMO,
   async list(){return (DEMO?skSigLS():sigRecs).filter(r=>r.type==='sig')},
-  async save(r){if(!skCan())throw SKACL.roError();const {_id,...d}=r;const id=await skSigPut(d,_id,'SIG · ลายเซ็น '+(d.email||''));return {...d,_id:id}},
+  async save(r){if(!skCan()||SKACL.norm(r&&r.email)!==SKACL.norm(skMe.email))throw SKACL.roError();const {_id,...d}=r;const id=await skSigPut(d,_id,'SIG · ลายเซ็น '+(d.email||''));return {...d,_id:id}},
   async del(r){if(!skCan())throw SKACL.roError();if(!r||!r._id)return;
     if(DEMO){localStorage.setItem(SK_SIGLS,JSON.stringify(skSigLS().filter(x=>x._id!==r._id)));return}
     try{await g(`/sites/${siteId}/lists/${listId}/items/${r._id}`,{method:'DELETE'})}catch(e){if(e.status!==404)throw e}sigRecs=sigRecs.filter(x=>x._id!==r._id)},
@@ -1782,7 +1790,7 @@ $('menuBtn').onclick=openMenu;
 init();
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-30.7';
+const SK_BUILD='2026-11-30.8';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on,#skgate:not([hidden]),#sksig:not([hidden])'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
@@ -1790,7 +1798,7 @@ skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.vi
 <script>
 /* ===== Sale Center navigation: collapsible sidebar (wide) / bottom bar + menu drawer (narrow) ===== */
 (function(){
-const I={pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+const I={stamp:'<path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.69 0-3 1-3 3s1 2 1 3.5V13"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
  req:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
  so:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
@@ -1812,6 +1820,7 @@ const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#c
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
 
  {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2},
+ {k:'pdfstamp',href:'https://surawat1411199729978.github.io/pdf-stamp/',t:'UNB PDF Stamp',sub:'ประทับตรา DOCUMENT CONTROL + ลายเซ็น',s:'PDF Stamp',ic:'stamp',g:2,ext:1},
  {k:'catalog',href:'#catalog',t:'Catalog Roller',s:'Catalog',ic:'req',g:3},
  {k:'users',href:'./#users',t:'จัดการผู้ใช้',s:'ผู้ใช้',ic:'users',g:4}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
@@ -1820,7 +1829,8 @@ const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(
 const mq=w=>window.matchMedia(`(min-width:${w}px)`).matches;let mid=null,mem=null;
 const wantCol=()=>!mq(WIDE)?false:mq(DESK)?(ls.get()??mem)==='1':(mid!==null?mid:true);
 H.classList.toggle('nvcol',wantCol());
-const it=m=>`<li><a class="nvit" href="${m.href}" data-nv="${m.k}" data-tip="${m.t}">${svg(m.ic)}<span class="nvl">${m.t}</span></a></li>`;
+const it=m=>m.ext?`<li><a class="nvit nvext" href="${m.href}" data-ext data-nv="${m.k}" data-tip="${m.t}">${svg(m.ic)}<span class="nvl"><span class="nvlt">${m.t}</span>${m.sub?`<small>${m.sub}</small>`:''}<span class="nvsr"> (แอปแยก · ต้องเข้าสู่ระบบแยก)</span></span></a></li>`
+  :`<li><a class="nvit" href="${m.href}" data-nv="${m.k}" data-tip="${m.t}">${svg(m.ic)}<span class="nvl">${m.t}</span></a></li>`;
 const html=`<nav class="nvside" id="nvside" aria-label="เมนูหลัก"><div class="nvhead"><div class="nvbrand"><b>Sale Center</b><span>Union Belt · UNB</span></div><span class="nvmono" role="img" aria-label="Sale Center">SC</span>
 <button type="button" class="nvtog" id="nvtog" aria-controls="nvside"></button><button type="button" class="nvx" id="nvclose" aria-label="ปิดเมนู">${svg('x')}</button></div>
 <div class="nvgh" id="nvg1">งานหลัก</div><ul aria-labelledby="nvg1">${M.filter(m=>m.g===1).map(it).join('')}</ul>
@@ -1862,6 +1872,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
   if(deny.has(k)&&k!=='users'){e.preventDefault();close(false);if(typeof toast==='function')toast('ไม่มีสิทธิ์เข้าหน้านี้');return}
   if(k==='catalog'){e.preventDefault();close(false);openCatalogSheet();return}
+  if(a.hasAttribute('data-ext')){close(false);return} /* separate app: normal navigation in this tab */
   if(!/\.html/.test(a.getAttribute('href')||'')&&window.SKNAV&&SKNAV.go&&k!=='so'){e.preventDefault();close(false);SKNAV.go(k);sync();const t=document.querySelector('main');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}else close(false)});
 let lastW=mq(WIDE),lastD=mq(DESK);window.addEventListener('resize',()=>{const w=mq(WIDE),d=mq(DESK);if(w&&isOpen())close(false);if(w!==lastW||d!==lastD){lastW=w;lastD=d;apply()}});
 window.skNavSync=sync;window.skNavBadge=(k,n)=>document.querySelectorAll(`[data-nv="${k}"]`).forEach(a=>{let b=a.querySelector('.nvbadge');if(!n){if(b)b.remove();a.removeAttribute('aria-description');return}
@@ -1925,7 +1936,7 @@ const ACL={ADMIN0,ROLES,RO_MSG,norm,
   /* ---- menu access ----
      acl.menuDeny = {sale:[menu keys], viewer:[menu keys]} : menus turned OFF for that role (a deny-list).
      Field missing (older records) → every role sees every menu, as before. admin always sees everything. */
-  MENU:M.filter(m=>m.g<4).map(({k,t,g,href})=>({k,t,g,href})),
+  MENU:M.filter(m=>m.g<4).map(({k,t,g,href,ext})=>({k,t,g,href,ext:!!ext})),
   GROUPS:{1:'งานหลัก',2:'เอกสารแผนก',3:'คลังความรู้'},
   denyOf(acl,r){r=r||role;if(!r||r==='admin'||!acl||!acl.menuDeny)return [];const d=acl.menuDeny[r];return Array.isArray(d)?d.filter(k=>k!=='users'&&M.some(m=>m.k===k)):[]},
   applyMenus(acl){curAcl=acl||null;sigSync();deny=new Set(ACL.denyOf(acl));
@@ -1933,7 +1944,7 @@ const ACL={ADMIN0,ROLES,RO_MSG,norm,
     [1,2,3].forEach(g=>{const x=$('nvg'+g);if(x)x.hidden=M.filter(m=>m.g===g).every(m=>deny.has(m.k))});sync()},
   allowed:k=>!deny.has(k),
   /* friendly "no access to this page" card, rendered inside the page (the menu stays usable) */
-  blocked(el,k){const m=M.find(x=>x.k===k),f=M.find(x=>x.g<4&&x.k!=='catalog'&&x.k!==k&&!deny.has(x.k));
+  blocked(el,k){const m=M.find(x=>x.k===k),f=M.find(x=>x.g<4&&x.k!=='catalog'&&!x.ext&&x.k!==k&&!deny.has(x.k));
     el.innerHTML=`<div class="skblock"><div class="skcard"><div class="skseal bad" aria-hidden="true">!</div><h1 class="skh">ไม่มีสิทธิ์เข้าหน้านี้</h1><p class="skp">หน้า “${h(m?m.t:'นี้')}” ไม่ได้เปิดให้สิทธิ์ ${h(ROLES[role]||'')} ใช้งาน<br>หากต้องการใช้ กรุณา${CONTACT}</p>${f?`<a class="skbtn" href="${f.href}" data-nv="${f.k}">ไปที่ ${h(f.t)}</a>`:''}</div></div>`},
   /* ?demo only: pick a role to see each state */
   demo(cur,opts,onChange){let d=$('skdemo');if(!d){d=document.createElement('label');d.className='skdemo';d.id='skdemo';document.body.appendChild(d)}
@@ -1972,7 +1983,15 @@ const say=m=>{if(typeof toast==='function')toast(m)};
 function sigClean(im,jpg){const W0=im.naturalWidth||im.width,H0=im.naturalHeight||im.height,c=document.createElement('canvas'),k0=Math.min(1,1400/W0,1400/H0);
   c.width=Math.max(1,Math.round(W0*k0));c.height=Math.max(1,Math.round(H0*k0));const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);
   const d=x.getImageData(0,0,c.width,c.height),p=d.data;let x0=c.width,y0=c.height,x1=-1,y1=-1;
-  for(let i=0;i<p.length;i+=4){if(jpg){const l=(p[i]+p[i+1]+p[i+2])/3;p[i+3]=l>232?0:l>196?Math.round(p[i+3]*(232-l)/36):p[i+3]}
+  let op=true;for(let i=3;i<p.length;i+=16)if(p[i]<250){op=false;break}
+  const wh=jpg||op,W=c.width,Hh=c.height;let bg=null,gs=0,gw=0,gh=0;
+  if(wh){/* paper brightness per cell (70th pct), spread over neighbours → follows uneven phone lighting */
+    gs=Math.max(8,Math.round(Math.max(W,Hh)/36));gw=Math.ceil(W/gs);gh=Math.ceil(Hh/gs);const cl=new Float32Array(gw*gh);
+    for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){const a=[];for(let y=gy*gs;y<Math.min(Hh,gy*gs+gs);y+=2)for(let xx=gx*gs;xx<Math.min(W,gx*gs+gs);xx+=2){const k=(y*W+xx)*4;a.push((p[k]+p[k+1]+p[k+2])/3)}a.sort((m,n)=>m-n);cl[gy*gw+gx]=a[Math.floor(a.length*.7)]||255}
+    bg=new Float32Array(gw*gh);for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){let m=0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const yy=gy+dy,xx=gx+dx;if(yy>=0&&yy<gh&&xx>=0&&xx<gw&&cl[yy*gw+xx]>m)m=cl[yy*gw+xx]}bg[gy*gw+gx]=m}}
+  const bgAt=(px,py)=>{const fx=Math.min(gw-1,Math.max(0,px/gs-.5)),fy=Math.min(gh-1,Math.max(0,py/gs-.5)),ax=Math.floor(fx),ay=Math.floor(fy),bx=Math.min(gw-1,ax+1),by=Math.min(gh-1,ay+1),tx=fx-ax,ty=fy-ay;
+    return (bg[ay*gw+ax]*(1-tx)+bg[ay*gw+bx]*tx)*(1-ty)+(bg[by*gw+ax]*(1-tx)+bg[by*gw+bx]*tx)*ty};
+  for(let i=0;i<p.length;i+=4){if(wh){const j=i/4,px=j%W,py=(j-px)/W,l=(p[i]+p[i+1]+p[i+2])/3,dk=bgAt(px,py)-l;p[i+3]=dk<22?0:dk<62?Math.round(p[i+3]*(dk-22)/40):p[i+3]}
     if(p[i+3]>16){const j=i/4,px=j%c.width,py=(j-px)/c.width;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
   if(x1<0)return null;x.putImageData(d,0,0);
   const pad=6;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(c.width-1,x1+pad);y1=Math.min(c.height-1,y1+pad);
@@ -1993,6 +2012,7 @@ async function stampCanvas(){try{await document.fonts.ready}catch(_){}
   const ff=getComputedStyle(document.body).fontFamily||'sans-serif';x.textAlign='center';x.fillStyle='#2b2b2b';x.font=`600 30px ${ff}`;x.fillText('('+stampName()+')',W/2,242);
   x.fillStyle='#5f5a53';x.font=`24px ${ff}`;x.fillText('ลงนาม '+thNow(),W/2,280);return c}
 async function audit(e){try{await SIG.io.audit({type:'sigaudit',by:norm(meU.email),name:meU.name||'',at:new Date().toISOString(),...e})}catch(err){say('บันทึกประวัติการเซ็นไม่สำเร็จ: '+err.message)}}
+const sigErr=e=>e&&e.readOnly?(e.message||RO_MSG):e&&(e.status===403||e.status===401||/access ?denied|unauthori/i.test(e.message||''))?'บันทึกไม่สำเร็จ: บัญชีนี้ยังไม่มีสิทธิ์แก้ไขข้อมูลใน SharePoint (list “Sale KPI”) · แจ้งผู้ดูแลระบบให้เพิ่มสิทธิ์แก้ไข (Edit) ในไซต์ ITPortal':'บันทึกไม่สำเร็จ: '+(e&&e.message||e);
 const needSig=()=>{ovOpen(`<h2 class="sksig-h" id="sksig_h">ยังไม่มีลายเซ็น</h2><p class="sksig-hint">อัปโหลดรูปลายเซ็นของคุณก่อน แล้วจึงเซ็นเอกสารได้</p><div class="sksig-acts"><button type="button" class="skbtn" id="sks_go" data-first>อัปโหลดลายเซ็น</button><button type="button" class="skbtn ghost" id="sks_x">ปิด</button></div>`);
   $('sks_go').onclick=()=>SIG.manage();$('sks_x').onclick=ovClose};
 const gateSign=async()=>{if(!SIG.canSign()){say('ยังไม่ได้รับสิทธิ์เซ็นเอกสาร');return false}if(!ACL.canWrite())return false;try{await SIG.load()}catch(e){say('โหลดลายเซ็นไม่สำเร็จ: '+e.message);return false}if(!SIG.mine||!SIG.mineImg){needSig();return false}return true};
@@ -2005,8 +2025,8 @@ SIG.manage=async function(){if(!role||role==='viewer'){say(RO_MSG);return}
     <div class="sksig-prev">${m?`<img src="${h(m.img)}" alt="ลายเซ็นของ ${h(stampName())}">`:'<span>ยังไม่มีลายเซ็น</span>'}</div>
     ${m?`<p class="sksig-meta">อัปเดตล่าสุด ${h(new Date(m.updatedAt||Date.now()).toLocaleString('th-TH'))}</p>`:''}
     <p class="sksig-perm${can?' ok':''}">${can?'✓ คุณได้รับสิทธิ์เซ็นเอกสาร':'ยังไม่ได้รับสิทธิ์เซ็นเอกสาร · ผู้ดูแลระบบเป็นผู้กำหนดในหน้า “จัดการผู้ใช้”'}</p>
-    <p class="sksig-hint">อัปโหลดลายเซ็นเป็น PNG / JPG / PDF · PNG พื้นหลังโปร่งใสดีที่สุด · JPG หรือ PDF ที่เซ็นบนกระดาษขาวก็ได้ (PDF เลือกหน้าและตีกรอบเฉพาะลายเซ็นได้) · ไม่เกิน 5 MB · ระบบตัดขอบ ลบพื้นขาว และย่อขนาดให้อัตโนมัติ · รูปเก็บใน SharePoint ของบริษัท</p>
-    <input type="file" id="sks_file" accept="image/png,image/jpeg,application/pdf,.pdf" hidden>
+    <p class="sksig-hint">อัปโหลดลายเซ็นเป็น PNG / JPG / PDF · PNG พื้นหลังโปร่งใสดีที่สุด · รูปถ่ายจากมือถือ (เซ็นบนกระดาษขาว) หรือ PDF ก็ได้ (PDF เลือกหน้าและตีกรอบเฉพาะลายเซ็นได้) · รูปไม่เกิน 25 MB · PDF ไม่เกิน 5 MB · ระบบตัดขอบ ลบพื้นขาว และย่อขนาดให้อัตโนมัติ · รูปเก็บใน SharePoint ของบริษัท</p>
+    <input type="file" id="sks_file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" hidden>
     <div class="sksig-acts"><button type="button" class="skbtn" id="sks_up" data-first>${m?'เปลี่ยนลายเซ็น (รูป/PDF)':'อัปโหลดลายเซ็น (รูป/PDF)'}</button>
     ${SIG.io&&SIG.io.demo?'<button type="button" class="skbtn ghost" id="sks_demo">ใช้ลายเซ็นตัวอย่าง (ทดลอง)</button>':''}
     ${m&&can?'<button type="button" class="skbtn ghost" id="sks_local">เซ็นไฟล์ PDF จากเครื่อง</button><input type="file" id="sks_pdf" accept="application/pdf,.pdf" hidden>':''}
@@ -2017,12 +2037,14 @@ SIG.manage=async function(){if(!role||role==='viewer'){say(RO_MSG);return}
     if($('sks_demo'))$('sks_demo').onclick=async()=>take(await demoSigFile());
     if($('sks_local')){$('sks_local').onclick=()=>$('sks_pdf').click();$('sks_pdf').onchange=e=>{const f=e.target.files[0];if(f)SIG.signPdf({blob:f,name:f.name,title:f.name,kind:'local',ref:'ไฟล์จากเครื่อง',saveTo:null})}}
     if($('sks_del'))$('sks_del').onclick=async()=>{if(!confirm('ลบลายเซ็นของคุณ? เอกสารที่เซ็นไปแล้วจะไม่เปลี่ยน'))return;
-      try{await SIG.io.del(SIG.mine);SIG.mine=null;SIG.mineImg=null;say('ลบลายเซ็นแล้ว');draw()}catch(err){say('ลบไม่สำเร็จ: '+err.message)}}};
+      try{await SIG.io.del(SIG.mine);SIG.mine=null;SIG.mineImg=null;say('ลบลายเซ็นแล้ว');draw()}catch(err){say(sigErr(err).replace('บันทึก','ลบ'))}}};
   const isPdf=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name||'');
-  const take=async f=>{if(!isPdf(f)&&!/^image\/(png|jpeg)$/.test(f.type)){say('ใช้ได้เฉพาะไฟล์ PNG, JPG หรือ PDF');return}if(f.size>5*1048576){say('ไฟล์ใหญ่เกิน 5 MB');return}
+  const take=async f=>{const img=/^image\/(png|jpeg|webp|heic|heif)$/.test(f.type)||/\.(png|jpe?g|webp|heic|heif)$/i.test(f.name||'');if(!isPdf(f)&&!img){say('ใช้ได้เฉพาะไฟล์รูป PNG, JPG หรือ PDF');return}
+    if(isPdf(f)?f.size>5*1048576:f.size>25*1048576){say(isPdf(f)?'ไฟล์ PDF ใหญ่เกิน 5 MB':'รูปใหญ่เกิน 25 MB');return}
     if(isPdf(f)){fromPdf(f);return}
-    let r=null;try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();r=sigClean(im,f.type==='image/jpeg');URL.revokeObjectURL(u)}catch(_){}
-    if(!r){say('อ่านรูปไม่ได้ หรือรูปว่างเปล่า');return}
+    let r=null,bad=false;try{const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}catch(_){bad=true}if(!bad)r=sigClean(im,f.type!=='image/png');URL.revokeObjectURL(u)}catch(_){}
+    if(bad){say(/hei[cf]/i.test(f.type+f.name)?'เบราว์เซอร์นี้เปิดไฟล์ HEIC ไม่ได้ · ใช้ JPG/PNG หรือแคปหน้าจอแทน':'เปิดรูปนี้ไม่ได้ · ลองใช้ JPG หรือ PNG');return}
+    if(!r){say('ไม่พบลายเซ็นในรูป (รูปว่างหรือสีอ่อนเกินไป)');return}
     review(r)};
   /* PDF → pick a page → drag a box around the signature (zoom for small signatures) → same clean-up as images */
   const fromPdf=async f=>{ovOpen('<h2 class="sksig-h" id="sksig_h">เลือกลายเซ็นจาก PDF</h2><div class="skspin" role="status" aria-label="กำลังเปิดไฟล์"></div>',true);
@@ -2076,7 +2098,7 @@ SIG.manage=async function(){if(!role||role==='viewer'){say(RO_MSG);return}
     $('sks_back').onclick=draw;if(back)$('sks_again').onclick=back;
     $('sks_save').onclick=async()=>{const b=$('sks_save');b.disabled=true;
       try{SIG.mine=await SIG.io.save({...(SIG.mine||{}),type:'sig',email:norm(meU.email),name:meU.name||'',img:r.img,w:r.w,h:r.h,updatedAt:new Date().toISOString()});
-        await SIG.load(true);say('บันทึกลายเซ็นแล้ว');draw()}catch(err){b.disabled=false;say('บันทึกไม่สำเร็จ: '+err.message)}}};
+        await SIG.load(true);say('บันทึกลายเซ็นแล้ว');draw()}catch(err){b.disabled=false;const m=sigErr(err);say(m);let n=$('sks_err');if(!n){n=document.createElement('div');n.id='sks_err';n.className='skerr';n.setAttribute('role','alert');b.parentElement.before(n)}n.textContent=m}}};
   draw()};
 /* ---- sign an existing PDF: pick page + position, confirm, save a NEW signed copy (the original is never changed) ----
    o = {blob, name, title, kind, ref, saveTo:{label, save:async(blob,name)=>({name,url})} | null, onSaved} */
@@ -2154,6 +2176,12 @@ SIG.choose=async function(o){if(!await gateSign())return;
   ovOpen(`<h2 class="sksig-h" id="sksig_h">${h(o.title)}</h2>${o.sub?`<p class="sksig-file">${h(o.sub)}</p>`:''}<div class="sksig-opts">${o.opts.map((x,i)=>`<button type="button" class="sksig-opt" data-sko="${i}"${i?'':' data-first'}><b>${h(x.t)}</b>${x.d?`<small>${h(x.d)}</small>`:''}</button>`).join('')}</div><div class="sksig-acts"><button type="button" class="skbtn ghost" id="sks_x">ยกเลิก</button></div>`);
   $('sks_x').onclick=ovClose;ov.querySelectorAll('[data-sko]').forEach(b=>b.onclick=()=>o.opts[+b.dataset.sko].run())};
 SIG.libs=pdfLibs;SIG.close=ovClose;
+/* every user writes ONLY their own signature record (and audits only as themselves) — enforced for any page adapter */
+{let raw=null;const own=e=>{if(!meU.email||norm(e)!==norm(meU.email)){const x=new Error('แก้ไขได้เฉพาะลายเซ็นของตัวเอง');x.status=403;x.readOnly=true;throw x}};
+  Object.defineProperty(SIG,'io',{configurable:true,get:()=>raw,set(v){raw=v&&{...v,
+    save:async r=>{own(r&&r.email);if(!ACL.canWrite(true))throw ACL.roError();return v.save(r)},
+    del:async r=>{own(r&&r.email);if(!ACL.canWrite(true))throw ACL.roError();return v.del(r)},
+    audit:async e=>{own(e&&e.by);return v.audit(e)}}}})}
 window.SKSIG=SIG;
 const sigSync=()=>document.body.classList.toggle('sksign',SIG.canSign());
 window.SKACL=ACL;
