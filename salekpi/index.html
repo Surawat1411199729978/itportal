@@ -1011,6 +1011,17 @@ main:has(.gm){max-width:1240px}
 .gm-rbtn[aria-expanded=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
 .gm-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:6px 18px 18px;margin-top:10px;box-shadow:0 1px 3px rgba(43,40,32,.08);scroll-margin-top:70px}
 .gm-panel[hidden]{display:none}
+/* extra mailboxes (SK_BUILD 2026-12-01.1): switcher, per-message badge, error card */
+.gm-mbx{flex:none;display:inline-flex;align-items:center;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 7px;border-radius:6px;font-size:12px;font-weight:600;line-height:20px;background:hsl(var(--h) 40% 92%);color:hsl(var(--h) 45% 28%);border:1px solid hsl(var(--h) 30% 80%)}
+.gm-lab .gm-bxe{flex:none;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;background:var(--bad);color:#fff;font-size:12px;font-weight:700;line-height:1}
+.gm-bxerr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:12px 14px;border:1px solid rgba(178,60,48,.35);border-left:4px solid var(--bad);border-radius:var(--r2,10px);background:rgba(178,60,48,.06)}
+.gm-bxerr p{flex:1 1 320px;margin:0;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.gm-bxerr p b{color:var(--bad)}
+.gm-bxerr small{display:block;margin-top:4px;color:var(--sub);font-size:13px}
+.gm-bxerr .cmbtn{flex:none;min-height:44px;padding:0 16px}
+.cmbox-new{display:flex;flex-direction:column;gap:8px}
+.cmbox-new .f label.cmck{width:100%;flex:1;display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:10px 0;font-size:14.5px!important;line-height:1.45;color:var(--ink)!important;cursor:pointer}
+.cmbox-new .f label.cmck input[type=checkbox]{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;flex:none;min-width:22px;margin:0;padding:0;accent-color:var(--acc)}
 @media (max-width:860px){
   .gm-body{grid-template-columns:minmax(0,1fr);gap:8px}
   .gm-rail{position:static;flex-direction:row;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -1023,6 +1034,8 @@ main:has(.gm){max-width:1240px}
   .gm-set{display:none}
   .gm-only-m{display:inline-grid}
   .gm-lab{min-height:44px}
+  .gm-bxerr p{flex-basis:100%}
+  .gm-bxerr .cmbtn{flex:1}
 }
 @media (max-width:640px){
   .gm-top{margin-bottom:8px}
@@ -1463,10 +1476,41 @@ const CM_GROUPS0=[
   {id:'19:0ac584c12b5f44fdbe05b632a685be05@thread.v2',name:'ใบสั่งขาย (SO) Factory 1'},
   {id:'19:1b5a6a243e7547f8b16ebad681249a20@thread.v2',name:'Messenger and More'}];
 const CM_DIR='Customer Requests';
-let CM_IN=null,CM_ERR='',CM_BUSY=false,CM_CHECKED=0,CM_SCAN=0;
+let CM_IN=null,CM_ERR='',CM_BUSY=false,CM_CHECKED=0,CM_SCAN=0,CM_BOX='',CM_BERR={};
 let CM_PF='',CM_QUERY='',CM_STATUS='',CM_OFF=0;const CM_PAGE=50,CM_F={};
 const cmCfg=()=>(DATA.salekpi||[]).find(r=>r.type==='cmcfg')||(CM_DEMO_ON()?cmDemoCfg():{type:'cmcfg',senders:[],to:[],cc:[],groups:CM_GROUPS0.slice(),days:30});
 const cmRecs=()=>(DATA.salekpi||[]).filter(r=>r.type==='cm');
+/* extra mailboxes (cmcfg.boxes, admin only): every message in that inbox is shown, not only the listed senders.
+   {id,label,addr: address people write to, mbx: Microsoft 365 mailbox to read (default addr), only:'to' = keep only mail sent To/Cc addr}
+   another mailbox is read through /users/{mbx}/mailFolders/inbox/messages with delegated Mail.Read.Shared → needs Full Access on that mailbox */
+const cmBoxes=C=>(C&&Array.isArray(C.boxes)?C.boxes:[]).filter(b=>b&&b.id&&(b.mbx||b.addr));
+const cmBoxMbx=b=>String(b.mbx||b.addr||'').trim().toLowerCase();
+const cmIsMe=a=>!!a&&a===cmMe();
+const cmBoxPath=b=>cmIsMe(cmBoxMbx(b))?'/me':'/users/'+encodeURIComponent(cmBoxMbx(b));
+const cmBoxLab=b=>b.label||String(b.addr||b.mbx).split('@')[0];
+const CM_ME_LAB='กล่องของฉัน';
+async function cmSharedTok(){/* never redirects in the background: a missing consent becomes a clear message with an อนุญาต button */
+  if(!msal||!account){const x=new Error('ยังไม่ได้เข้าสู่ระบบ');x.status=401;throw x}
+  try{return (await msal.acquireTokenSilent({scopes:['Mail.Read.Shared'],account})).accessToken}
+  catch(e){const x=new Error('ต้องอนุญาตสิทธิ์ Mail.Read.Shared');x.consent=true;throw x}}
+async function cmBoxGet(path,opt={}){
+  if(!path.includes('/users/')&&!/^https:\/\/graph\.microsoft\.com\/v1\.0\/users\//.test(path))return cmMail(path,opt);
+  const t=await cmSharedTok();
+  const r=await fetch(path.startsWith('http')?path:'https://graph.microsoft.com/v1.0'+path,{headers:{Authorization:'Bearer '+t,...(opt.headers||{})}});
+  if(!r.ok){let m='',c='';try{const j=JSON.parse(await r.text()).error;m=j.message;c=j.code}catch(_){};const e=new Error(m||('Graph '+r.status));e.status=r.status;e.code=c;throw e}
+  return opt.raw?r:r.json()}
+function cmBoxErr(e){const c=String(e&&e.code||''),m=String(e&&e.message||'');
+  if(e&&e.consent||/consent|AADSTS65001|interaction_required/i.test(m))return {kind:'consent',msg:m};
+  if(e&&e.status===403||/ErrorAccessDenied|Access is denied|AccessDenied/i.test(c+' '+m))return {kind:'access',msg:m};
+  if(e&&e.status===404||/ErrorInvalidUser|ResourceNotFound|MailboxNotEnabledForRESTAPI|ErrorNonExistentMailbox/i.test(c+' '+m))return {kind:'nf',msg:m};
+  if(e&&e.status===401)return {kind:'consent',msg:m};
+  return {kind:'other',msg:m}}
+function cmBoxErrHtml(b,er){const mb=esc(cmBoxMbx(b)),who=esc(cmMe()||'บัญชีนี้'),L=esc(cmBoxLab(b));
+  const H={consent:`<b>ยังเปิดกล่องเมล ${L} ไม่ได้</b> · ต้องอนุญาตให้ Sale Center อ่านกล่องเมลที่แชร์ให้คุณ (สิทธิ์ Mail.Read.Shared) ก่อน<small>กด “อนุญาต” แล้วเข้าสู่ระบบ Microsoft อีกครั้ง · ถ้าระบบแจ้งว่าต้องให้ผู้ดูแลอนุมัติ ให้แจ้งผู้ดูแล Microsoft 365</small>`,
+    access:`<b>บัญชีนี้ยังไม่มีสิทธิ์เปิดกล่องเมล ${L}</b> · ผู้ดูแล Exchange ต้องให้สิทธิ์ Full Access (Read) ของกล่องเมล ${mb} กับบัญชี ${who}<small>Exchange admin center › Mailboxes › ${mb} › Delegation › Read and manage (Full Access) · ให้สิทธิ์แล้วอาจต้องรอสูงสุด 60 นาที แล้วกด “ลองอีกครั้ง”</small>`,
+    nf:`<b>ไม่พบกล่องเมล ${mb} ใน Microsoft 365 ของบริษัท</b> · ถ้าอีเมลนี้อยู่ที่ผู้ให้บริการอื่น (เช่น mail.unionbelt.co.th) ต้องให้ผู้ดูแลตั้ง forward เข้ากล่องเมลใน Microsoft 365 แล้วระบุกล่องนั้นในช่อง “อ่านจากกล่อง” ที่หน้าตั้งค่าเมล`,
+    other:`<b>ตรวจกล่องเมล ${L} ไม่สำเร็จ</b> · ${esc(er.msg||'')}`}[er.kind]||'';
+  return `<div class="gm-bxerr" role="alert" data-bxerr="${esc(b.id)}"><p>${H}</p>${er.kind==='consent'?`<button type="button" class="cmbtn" data-bxok="${esc(b.id)}">อนุญาต</button>`:''}<button type="button" class="cmbtn" data-bxre="${esc(b.id)}">ลองอีกครั้ง</button></div>`}
 const cmRec=id=>cmRecs().find(r=>r.msgId===id);
 const cmAddrs=s=>[...new Set(String(s||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(x=>/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(x)))];
 const cmSenders=s=>[...new Set(String(s||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean).map(x=>x.includes('@')&&!x.startsWith('@')?x:'@'+x.replace(/^@/,'')).filter(x=>/\.[a-z]{2,}$/.test(x)))];
@@ -1486,8 +1530,9 @@ function cmTools(){const n=cmNewList().length;return `<h1 style="font-size:30px;
 const cmFrom=m=>m.from?.emailAddress||{};
 async function cmRefresh(recent=false){
   const C=cmCfg();
-  if(CM_BUSY||!C.senders.length)return;
-  if(CM_DEMO_ON()){if(!CM_IN||!CM_IN.length)CM_IN=cmDemoMail();CM_CHECKED=Date.now();CM_ERR='';if(view==='cm')renderCm();else cmBadge();return}
+  const BX=cmBoxes(C);
+  if(CM_BUSY||(!C.senders.length&&!BX.length))return;
+  if(CM_DEMO_ON()){if(!CM_IN||!CM_IN.length)CM_IN=cmDemoMail(C);CM_BERR=cmDemoBoxErr(BX);CM_CHECKED=Date.now();CM_ERR='';if(view==='cm')renderCm();else cmBadge();return}
   CM_BUSY=true;
   const scan=CM_SCAN,started=Date.now(),cutoff=started-(C.days||30)*864e5;
   // Brief overlap across polls allows for messages that appear after the previous scan.
@@ -1501,22 +1546,40 @@ async function cmRefresh(recent=false){
       const at=Date.parse(m.receivedDateTime);
       if(at>=cutoff&&at<since)matches.set(m.id,m);
     }
-    let next=`/me/messages?$filter=receivedDateTime ge ${new Date(since).toISOString()}&$orderby=receivedDateTime desc&$select=id,subject,from,receivedDateTime,hasAttachments,bodyPreview&$top=100`;
-    while(next){
-      const page=await cmMail(next);
-      if(scan!==CM_SCAN)return;
-      for(const m of page.value){
-        if(cmHit(cmFrom(m).address,C.senders))matches.set(m.id,m);
-      }
-      next=page['@odata.nextLink'];
-    }
+    const add=(m,bx,mb)=>{const k=m.id,cur=matches.get(k);const tags=[...new Set([...(cur&&cur._bx||[]),bx])];matches.set(k,{...(cur||{}),...m,_bx:tags,_mb:cur&&cur._mb||mb})};
+    const iso=new Date(since).toISOString(),sel='id,subject,from,receivedDateTime,hasAttachments,bodyPreview,toRecipients,ccRecipients';
+    let meErr='';
+    if(C.senders.length){try{
+      let next=`/me/messages?$filter=receivedDateTime ge ${iso}&$orderby=receivedDateTime desc&$select=id,subject,from,receivedDateTime,hasAttachments,bodyPreview&$top=100`;
+      while(next){
+        const page=await cmMail(next);
+        if(scan!==CM_SCAN)return;
+        for(const m of page.value){
+          if(cmHit(cmFrom(m).address,C.senders))add(m,'me','/me');
+        }
+        next=page['@odata.nextLink'];
+      }}catch(e){if(!BX.length)throw e;meErr=e.message}}
+    const berr={};
+    for(const b of BX){try{
+      const path=cmBoxPath(b),addr=String(b.addr||'').toLowerCase(),only=b.only==='to'&&addr;
+      let next=`${path}/mailFolders/inbox/messages?$filter=receivedDateTime ge ${iso}&$orderby=receivedDateTime desc&$select=${sel}&$top=100`,n=0;
+      while(next&&n++<40){
+        const page=await cmBoxGet(next);
+        if(scan!==CM_SCAN)return;
+        for(const m of page.value){
+          if(only&&![...(m.toRecipients||[]),...(m.ccRecipients||[])].some(r=>String(r.emailAddress?.address||'').toLowerCase()===addr))continue;
+          const {toRecipients,ccRecipients,...lean}=m;add(lean,b.id,path);
+        }
+        next=page['@odata.nextLink'];
+      }}catch(e){berr[b.id]=cmBoxErr(e)}}
+    CM_BERR=berr;
     redraw||=!!CM_ERR||matches.size!==CM_IN?.length||CM_IN.some(m=>{
       const current=matches.get(m.id);
       return current!==m&&JSON.stringify(current)!==JSON.stringify(m);
     });
     CM_IN=[...matches.values()];
     CM_CHECKED=started;
-    CM_ERR='';
+    CM_ERR=meErr;
   }catch(e){
     if(scan===CM_SCAN){
       redraw||=CM_ERR!==e.message;
@@ -1581,10 +1644,10 @@ function cmNewList(){if(!CM_IN||!CM_IN.length||!DATA.salekpi)return [];const sn=
   const RD=cmRead(),recorded=new Set(cmRecs().map(r=>r.msgId));
   return CM_IN.filter(m=>m.receivedDateTime>sn&&!recorded.has(m.id)&&!RD.has(m.id))}
 function cmBadge(){const n=cmNewList().length,b=$('cm_bell');if(b){b.hidden=!n;b.querySelector('b').textContent=n;b.setAttribute('aria-label',`มีเมลใหม่ ${n} ฉบับ`)}if(window.skNavBadge)skNavBadge('cm',n)}
-function cmShowNew(){const L=cmNewList();if(!L.length)return;CM_NV=new Set(L.map(m=>m.id));CM_PF='';CM_UO=false;CM_QUERY='';CM_STATUS='';CM_OFF=0;
+function cmShowNew(){const L=cmNewList();if(!L.length)return;CM_NV=new Set(L.map(m=>m.id));CM_PF='';CM_BOX='';CM_UO=false;CM_QUERY='';CM_STATUS='';CM_OFF=0;
   cmSetSeen(L.reduce((a,m)=>m.receivedDateTime>a?m.receivedDateTime:a,''));if(view!=='cm'&&window.SKNAV)SKNAV.go('cm');else{renderCm();cmBadge()}window.scrollTo(0,0)}
 async function cmPoll(){
-  if(document.visibilityState!=='visible'||mode!=='ready'||!account||CM_BUSY||!DATA.salekpi||!cmCfg().senders.length)return;
+  if(document.visibilityState!=='visible'||mode!=='ready'||!account||CM_BUSY||!DATA.salekpi||(!cmCfg().senders.length&&!cmBoxes(cmCfg()).length))return;
   const overlayOpen=()=>$('sheet').classList.contains('on')||$('cm_sender_dialog')?.open;
   if(overlayOpen())return;
   try{await msal.acquireTokenSilent({scopes:['Mail.Read'],account})}catch(_){return}
@@ -1717,7 +1780,9 @@ function renderCm(force){
   if(!lists[MODS.salekpi.list]){M.innerHTML='<div class="empty">ยังไม่มี list "Sale KPI" ใน SharePoint</div>';return}
   if(!DATA.salekpi){M.innerHTML='<div class="center"><div class="spin"></div></div>';return}
   const C=cmCfg();
-  if(!C.senders.length){CM_OPEN=null;M.innerHTML=`<div class="empty" style="padding:30px 10px 10px">ยังไม่ได้กำหนดอีเมลที่จะตรวจ</div><button class="mtcta" id="cm_set"><span style="font-size:24px">⚙️</span><span><b>ตั้งค่าอีเมลที่จะตรวจ</b><small>ใส่อีเมลหรือโดเมน ผู้รับ Mail, cc และกลุ่ม Teams</small></span>${CHEV}</button>`;$('cm_set').onclick=cmSettings;return}
+  const BX=cmBoxes(C),BXM=new Map(BX.map(b=>[b.id,b]));
+  if(CM_BOX&&CM_BOX!=='me'&&!BXM.has(CM_BOX))CM_BOX='';
+  if(!C.senders.length&&!BX.length){CM_OPEN=null;M.innerHTML=`<div class="empty" style="padding:30px 10px 10px">ยังไม่ได้กำหนดอีเมลที่จะตรวจ</div><button class="mtcta" id="cm_set"><span style="font-size:24px">⚙️</span><span><b>ตั้งค่าอีเมลที่จะตรวจ</b><small>ใส่อีเมลหรือโดเมน ผู้รับ Mail, cc และกลุ่ม Teams</small></span>${CHEV}</button>`;$('cm_set').onclick=cmSettings;return}
   if(CM_OPEN){
     /* reading view is open: keep the user's edits; background refreshes only update the badge */
     if(!force&&$('cm_reader')?.dataset.id===CM_OPEN){cmBadge();return}
@@ -1738,8 +1803,8 @@ function renderCm(force){
   const sender=from=>C.senders.find(p=>!p.startsWith('@')&&cmHit(from.address,[p]))||
     C.senders.find(p=>p.startsWith('@')&&cmHit(from.address,[p]))||'';
   const senderLabel=(from,p)=>SN[String(from.address||'').toLowerCase()]||SN[p]||from.name||from.address||'';
-  const rows=CM_IN.map(m=>({id:m.id,subject:m.subject,from:cmFrom(m),at:m.receivedDateTime,att:m.hasAttachments,pre:m.bodyPreview,r:records.get(m.id)}))
-    .concat([...records.values()].filter(r=>!inbox.has(r.msgId)).map(r=>({id:r.msgId,subject:r.subject,from:{name:r.fromName,address:r.from},at:r.received,att:(r.files||[]).length,pre:r.sum?.detail||'',r})))
+  const rows=CM_IN.map(m=>({id:m.id,subject:m.subject,from:cmFrom(m),at:m.receivedDateTime,att:m.hasAttachments,pre:m.bodyPreview,r:records.get(m.id),bx:m._bx||['me']}))
+    .concat([...records.values()].filter(r=>!inbox.has(r.msgId)).map(r=>({id:r.msgId,subject:r.subject,from:{name:r.fromName,address:r.from},at:r.received,att:(r.files||[]).length,pre:r.sum?.detail||'',r,bx:['me']})))
     .sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
   const senderNames=new Map();
   for(const x of rows){
@@ -1758,17 +1823,27 @@ function renderCm(force){
   for(const m of NL){const p=sender(cmFrom(m));ncnt.set(p,(ncnt.get(p)||0)+1)}
   const nline=[...ncnt].sort((a,b)=>b[1]-a[1]).map(([p,n])=>`${esc(p?lab(p):'ผู้ส่งอื่น')} ${n} ฉบับ`).join('<br>');
   const banner=NL.length&&!CM_NV?`<div class="cmnew" role="status"><p class="cmnt">มีเมลใหม่ ${NL.length} ฉบับ</p><p class="cmns">${nline}</p><button type="button" class="cmnb" id="cm_new">ดูเมลใหม่</button></div>`:'';
-  const unreadAll=rows.filter(x=>x.un).length;
+  const inBox=x=>!CM_BOX||x.bx.includes(CM_BOX);
+  const unreadAll=rows.filter(x=>x.un&&inBox(x)).length;
+  const bxLab=id=>id==='me'?'ของฉัน':cmBoxLab(BXM.get(id)||{id});
+  const bxErrShown=BX.filter(b=>CM_BERR[b.id]&&(!CM_BOX||CM_BOX===b.id));
+  const bxRail=BX.length?`<h3 class="gm-rh">กล่องเมล</h3>
+        <button type="button" class="gm-lab" data-bx="">${cmI('inbox')}<span class="gm-ln">ทุกกล่อง</span><span class="gm-lc" data-bxc=""></span></button>
+        ${C.senders.length?`<button type="button" class="gm-lab" data-bx="me" title="เมลจากผู้ส่งที่กำหนด ในกล่องเมลของคุณ">${cmI('inbox')}<span class="gm-ln">${CM_ME_LAB}</span><span class="gm-lc" data-bxc="me"></span></button>`:''}
+        ${BX.map(b=>`<button type="button" class="gm-lab" data-bx="${esc(b.id)}" title="${esc(b.addr||cmBoxMbx(b))} · ทุกเมลที่ส่งเข้ากล่องนี้"><span class="gm-sw" style="--h:${cmHue(b.id)}" aria-hidden="true"></span><span class="gm-ln">${esc(cmBoxLab(b))}</span>${CM_BERR[b.id]?'<span class="gm-bxe" aria-label="เปิดกล่องนี้ไม่ได้" title="เปิดกล่องนี้ไม่ได้">!</span>':`<span class="gm-lc" data-bxc="${esc(b.id)}"></span>`}</button>`).join('')}
+        <h3 class="gm-rh">กล่องจดหมาย</h3>`:'';
   M.innerHTML=`<div class="gm" id="cm_gm">${banner}
     <div class="gm-top">
       <label class="gm-search">${cmI('search')}<input type="search" id="cm_q" aria-label="ค้นหาเมล" placeholder="ค้นหาเมล: ผู้ส่ง หัวเรื่อง หรือข้อความ" value="${esc(CM_QUERY)}" autocomplete="off" enterkeyhint="search"><kbd class="gm-kbd" aria-hidden="true">/</kbd></label>
       <button type="button" class="gm-tbtn" id="cm_ref" ${CM_BUSY?'disabled':''}>${cmI('refresh',18)}<b>${CM_BUSY?'กำลังตรวจเมล…':'ตรวจเมลใหม่'}</b></button>
       <button type="button" class="gm-ib gm-only-m" id="cm_set_m" aria-label="ตั้งค่าเมล">${cmI('gear')}</button>
     </div>
-    ${CM_ERR?`<div class="vpnote" role="status" style="color:var(--bad)">ตรวจเมลไม่สำเร็จ: ${esc(CM_ERR)} · กดตรวจเมลใหม่เพื่อลองอีกครั้ง</div>`:''}
+    ${CM_ERR&&(!BX.length||!CM_BOX||CM_BOX==='me')?`<div class="vpnote" role="status" style="color:var(--bad)">ตรวจเมลไม่สำเร็จ${BX.length?' ('+CM_ME_LAB+')':''}: ${esc(CM_ERR)} · กดตรวจเมลใหม่เพื่อลองอีกครั้ง</div>`:''}
+    ${bxErrShown.map(b=>cmBoxErrHtml(b,CM_BERR[b.id])).join('')}
     ${CM_NV?`<div class="cmnvb"><span><b>เมลใหม่ ${rows.filter(x=>CM_NV.has(x.id)).length} ฉบับ</b></span><button type="button" class="cmbtn" id="cm_nvx" style="flex:none">ดูทั้งหมด</button></div>`:''}
     <div class="gm-body">
       <nav class="gm-rail" id="cm_rail" aria-label="กล่องจดหมายและป้ายผู้ส่ง">
+        ${bxRail}
         <button type="button" class="gm-lab" id="cm_box_all">${cmI('inbox')}<span class="gm-ln">กล่องจดหมาย</span><span class="gm-lc" id="cm_cnt_all">${unreadAll||''}</span></button>
         <button type="button" class="gm-lab" id="cm_uo">${cmI('dot')}<span class="gm-ln">ยังไม่อ่าน</span><span class="gm-lc">${unreadAll||''}</span></button>
         <h3 class="gm-rh">สถานะ</h3>
@@ -1795,7 +1870,8 @@ function renderCm(force){
   let unread=[];
   const paint=()=>{
     const terms=cmSearchText(CM_QUERY).trim().split(/\s+/).filter(Boolean);
-    const pre=rows.filter(x=>(!CM_NV||CM_NV.has(x.id))&&terms.every(t=>x.search.includes(t)));
+    const pre0=rows.filter(x=>(!CM_NV||CM_NV.has(x.id))&&terms.every(t=>x.search.includes(t)));
+    const pre=pre0.filter(inBox);
     const base=pre.filter(x=>(!CM_UO||x.un)&&(!CM_STATUS||x.state===CM_STATUS));
     const results=CM_PF?base.filter(x=>x.sender===CM_PF):base;
     if(CM_OFF>=results.length)CM_OFF=Math.max(0,Math.floor((results.length-1)/CM_PAGE)*CM_PAGE);
@@ -1819,11 +1895,13 @@ function renderCm(force){
     for(const s of document.querySelectorAll('[data-stc]')){const n=pre.filter(x=>(!CM_UO||x.un)&&(!CM_PF||x.sender===CM_PF)&&x.state===s.dataset.stc).length;s.textContent=n||''}
     for(const b of document.querySelectorAll('[data-pf]')){b.setAttribute('aria-pressed',CM_PF===b.dataset.pf)}
     for(const s of document.querySelectorAll('[data-pfc]')){const n=base.filter(x=>x.sender===s.dataset.pfc).length;s.textContent=n||''}
+    for(const s of document.querySelectorAll('[data-bxc]')){const k=s.dataset.bxc;const n=pre0.filter(x=>x.un&&(!k||x.bx.includes(k))).length;s.textContent=n||''}
+    for(const b of document.querySelectorAll('[data-bx]')){b.setAttribute('aria-pressed',CM_BOX===b.dataset.bx)}
     $('cm_count').textContent=results.length?`${CM_OFF+1}–${CM_OFF+shown.length} จาก ${results.length}`:'0 ฉบับ';
     $('cm_prev').disabled=CM_OFF<=0;
     $('cm_next').disabled=CM_OFF+CM_PAGE>=results.length;
     const dest=$('cm_rows');
-    const empty=terms.length||CM_STATUS||CM_PF?'ไม่พบเมลที่ตรงกับตัวกรอง':CM_UO?'ไม่มีเมลที่ยังไม่อ่าน':CM_ERR?'ยังไม่มีผลการตรวจเมล':'ไม่พบเมลจากผู้ส่งที่กำหนดในช่วงนี้';
+    const empty=terms.length||CM_STATUS||CM_PF?'ไม่พบเมลที่ตรงกับตัวกรอง':CM_UO?'ไม่มีเมลที่ยังไม่อ่าน':CM_BOX&&CM_BOX!=='me'&&CM_BERR[CM_BOX]?'เปิดกล่องเมลนี้ไม่ได้ · ดูรายละเอียดด้านบน':CM_ERR?'ยังไม่มีผลการตรวจเมล':CM_BOX&&CM_BOX!=='me'?'ไม่มีเมลเข้ากล่องนี้ในช่วงนี้':'ไม่พบเมลจากผู้ส่งที่กำหนดในช่วงนี้';
     dest.innerHTML=shown.map((x,i)=>{
       const [label,badge]=CM_STATES[x.state];
       const to=x.r?.sentTo??x.r?.to??[];
@@ -1836,7 +1914,7 @@ function renderCm(force){
           <span class="gm-av" style="--h:${cmHue(x.from.address||who)}" aria-hidden="true">${esc(cmInitial(who))}</span>
           <span class="gm-from">${x.un?'<span class="vh">ยังไม่อ่าน · </span>':''}${esc(who)}</span>
           <span class="gm-subj"><span class="gm-st">${esc(x.title)}</span>${x.pre?`<span class="gm-snip"> – ${esc(String(x.pre).replace(/\s+/g,' ').slice(0,180))}</span>`:''}</span>
-          <span class="gm-tags">${x.att?`<span class="gm-clip" title="มีไฟล์แนบ">${cmI('clip',16)}<span class="vh">มีไฟล์แนบ</span></span>`:''}${x.state!=='pending'?`<span class="badge ${badge}"${x.r?.sentAt&&sentTo?` title="${esc(sentTo)}"`:''}>${label}</span>`:''}</span>
+          <span class="gm-tags">${BX.length?x.bx.map(k=>`<span class="gm-mbx" style="--h:${k==='me'?210:cmHue(k)}" title="${esc(k==='me'?CM_ME_LAB:(BXM.get(k)?.addr||''))}"><span class="vh">กล่อง </span>${esc(bxLab(k))}</span>`).join(''):''}${x.att?`<span class="gm-clip" title="มีไฟล์แนบ">${cmI('clip',16)}<span class="vh">มีไฟล์แนบ</span></span>`:''}${x.state!=='pending'?`<span class="badge ${badge}"${x.r?.sentAt&&sentTo?` title="${esc(sentTo)}"`:''}>${label}</span>`:''}</span>
           <time class="gm-date" datetime="${esc(x.at||'')}" title="${esc(cmDT(x.at))}">${esc(cmShort(x.at))}</time>
         </button>
         <span class="gm-hov">${x.un?`<button type="button" class="gm-ib" data-rd="${esc(x.id)}" aria-label="ทำเมล ${esc(x.title)} เป็นอ่านแล้ว" title="ทำเป็นอ่านแล้ว">${cmI('read',18)}</button>`:''}<button type="button" class="gm-ib" data-go="${esc(x.id)}" aria-label="เปิดเมล ${esc(x.title)}" title="เปิดเมล">${cmI('open',18)}</button></span>
@@ -1859,6 +1937,9 @@ function renderCm(force){
     else if(e.key==='Enter'||e.key==='ArrowDown'){if(document.querySelector('#cm_rows .gm-row')){e.preventDefault();CM_CUR=0;cmCursor()}}};
   $('cm_box_all').onclick=()=>{CM_UO=false;CM_STATUS='';CM_PF='';repaint()};
   $('cm_uo').onclick=()=>{CM_UO=!CM_UO;repaint()};
+  document.querySelectorAll('[data-bx]').forEach(b=>b.onclick=()=>{const k=b.dataset.bx;if(k&&k!=='me'&&CM_BERR[k]||(CM_BOX&&CM_BOX!=='me'&&CM_BERR[CM_BOX])){CM_BOX=k;renderCm();$(`[data-bx="${CSS.escape(k)}"]`)?.focus({preventScroll:true});return}CM_BOX=k;repaint()});
+  document.querySelectorAll('[data-bxre]').forEach(b=>b.onclick=()=>cmRefresh());
+  document.querySelectorAll('[data-bxok]').forEach(b=>b.onclick=()=>{if(CM_DEMO_ON()){toast('โหมดทดลอง: ไม่ได้เชื่อม Microsoft จริง');return}msal.acquireTokenRedirect({scopes:['Mail.Read.Shared'],account}).catch(e=>toast('เปิดหน้าอนุญาตไม่สำเร็จ: '+e.message))});
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{CM_STATUS=CM_STATUS===b.dataset.st?'':b.dataset.st;repaint()});
   document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{CM_PF=CM_PF===b.dataset.pf?'':b.dataset.pf;repaint()});
   if($('cm_sender_open'))$('cm_sender_open').onclick=e=>{
@@ -1893,8 +1974,9 @@ function renderCm(force){
 
 /* ---- demo only (?demo, never signed in): fake mail kept in memory so the inbox can be tried ---- */
 const CM_DEMO_ON=()=>DEMO&&!account&&!msal;
-const cmDemoCfg=()=>({type:'cmcfg',senders:['@customer-a.example','purchase@customer-b.example','@customer-c.example','contact@customer-d.example'],sname:{'@customer-a.example':'Customer A','purchase@customer-b.example':'Customer B จัดซื้อ','@customer-c.example':'Customer C','contact@customer-d.example':'ผู้ติดต่อ ลูกค้า D'},to:['sale@unb.example'],cc:[],groups:CM_GROUPS0.slice(0,2),days:30,book:[{n:'ฝ่ายขาย',e:'sale@unb.example'},{n:'วิศวกร',e:'eng@unb.example'}]});
-function cmDemoMail(){
+const cmDemoCfg=()=>({type:'cmcfg',boxes:[{id:'sales2',label:'sales2',addr:'sales2@unionbelt.co.th',mbx:'sales2@unionbelt.co.th',only:''}],senders:['@customer-a.example','purchase@customer-b.example','@customer-c.example','contact@customer-d.example'],sname:{'@customer-a.example':'Customer A','purchase@customer-b.example':'Customer B จัดซื้อ','@customer-c.example':'Customer C','contact@customer-d.example':'ผู้ติดต่อ ลูกค้า D'},to:['sale@unb.example'],cc:[],groups:CM_GROUPS0.slice(0,2),days:30,book:[{n:'ฝ่ายขาย',e:'sale@unb.example'},{n:'วิศวกร',e:'eng@unb.example'}]});
+const cmDemoBoxErr=BX=>{const k=new URLSearchParams(location.search).get('cmbox');const o={};if(/^(access|consent|nf)$/.test(k||'')&&BX[0])o[BX[0].id]={kind:k,msg:'(demo)'};return o};
+function cmDemoMail(C){
   const pdf=t=>{const s=`%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 300]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length ${44+t.length}>>stream\nBT /F1 22 Tf 40 200 Td (${t}) Tj ET\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF`;return new Blob([s],{type:'application/pdf'})};
   const svg=t=>new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#f5f4f1"/><rect x="60" y="150" width="520" height="60" rx="30" fill="none" stroke="#2e6b67" stroke-width="6"/><text x="320" y="300" font-size="28" text-anchor="middle" fill="#2b2f31">${t}</text></svg>`],{type:'image/svg+xml'});
   const csv=()=>new Blob(['รายการ,จำนวน,หน่วย\nRoller 50mm,120,pcs\nBelt PU 2m,8,เส้น\n'],{type:'text/csv'});
@@ -1909,9 +1991,16 @@ function cmDemoMail(){
     ['purchase@customer-b.example','Customer B Purchase','purchase@customer-b.example','ขอเอกสารรับรองวัสดุ (Material cert.)','รบกวนส่ง material certificate ของ roller lot ล่าสุด',75,[file('cert-request.zip',new Blob(['demo'],{type:'application/zip'}))]],
     ['@customer-c.example','Customer C','planning@customer-c.example','Forecast ม.ค. 2570','แนบ forecast การสั่งซื้อเดือนมกราคม 2570',140,[file('forecast-jan.csv',csv())]],
     ['@customer-a.example','Anan (Customer A)','anan@customer-a.example','ยืนยันราคา CRC0000-0001','ยืนยันราคาตามใบเสนอราคา CRC0000-0001 จะออก PO ภายในสัปดาห์นี้',220,[file('confirm.svg',svg('Confirmed'))]]];
-  return D.map(([,name,address,subject,body,ago,files],i)=>{
+  const BX=cmBoxes(C||cmCfg()),b2=BX[0],berr=cmDemoBoxErr(BX);
+  /* placeholder mail that came into the extra mailbox: any sender, not only the listed ones */
+  const D2=b2&&!berr[b2.id]?[
+    ['','คุณสมศักดิ์ (ลูกค้าใหม่)','somsak@new-customer.example','สอบถามราคา Roller สแตนเลส 20 ตัว','สวัสดีครับ รบกวนขอราคา Roller สแตนเลส ยาว 600 มม. 20 ตัว',1.5,[file('roller-sus.pdf',pdf('Roller SUS 600mm'))]],
+    ['','Supplier X','sales@supplier-x.example','แจ้งปรับราคาวัตถุดิบ ม.ค. 2570','แจ้งปรับราคาวัตถุดิบตั้งแต่ 1/1/2570 รายละเอียดตามไฟล์',6,[file('price-2570.csv',csv())]],
+    ['','ทดลอง ฝ่ายผลิต','production.demo@unb.example','ส่งแผนผลิตสัปดาห์หน้า','แผนผลิตสัปดาห์หน้า สำหรับงานของฝ่ายขาย',20,[]],
+    ['@customer-a.example','Anan (Customer A)','anan@customer-a.example','ขอแค็ตตาล็อก Belt Modular','รบกวนส่งแค็ตตาล็อก Belt Modular ทางเมลนี้ด้วยครับ',30,[]]]:[];
+  return D.map(x=>[...x,'me']).concat(D2.map(x=>[...x,b2.id])).map(([,name,address,subject,body,ago,files,bx],i)=>{
     const id='demo-mail-'+(i+1),at=new Date(now-ago*h).toISOString();
-    const m={id,subject,from:{emailAddress:{name,address}},receivedDateTime:at,hasAttachments:files.length>0,bodyPreview:body};
+    const m={id,subject,from:{emailAddress:{name,address}},receivedDateTime:at,hasAttachments:files.length>0,bodyPreview:body,_bx:[bx],_mb:bx==='me'?'/me':'/users/'+(b2&&b2.mbx)};
     CM_F[id]={m:{...m,body:{content:body+'\n\nขอบคุณครับ\n'+name},webLink:''},files};
     return m;
   });
@@ -1920,7 +2009,11 @@ function cmDemoMail(){
 
 /* ---- settings ---- */
 function cmSettings(){const C=JSON.parse(JSON.stringify(cmCfg()));C.sname=C.sname||{};C.book=C.book||[];const sn=e=>C.sname[e]||'';
+  const B0=JSON.stringify(cmBoxes(C)),isAdm=window.SKACL&&SKACL.role()==='admin';C.boxes=cmBoxes(C);
   const draw=()=>{openSheet(`${shh('<button class="x" id="cs_x">ยกเลิก</button>','ตั้งค่าเมล','<button class="x b" id="cs_s">บันทึก</button>')}
+  <div class="fgroup"><h3>กล่องเมลเพิ่มเติม · แสดงทุกเมลที่ส่งเข้ากล่อง (${C.boxes.length})</h3></div><div class="formg">${C.boxes.map((b,i)=>`<div class="cmrow"><span style="flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4"><span style="font-weight:600">${esc(cmBoxLab(b))}</span> · <span>${esc(b.addr||cmBoxMbx(b))}</span><br><span style="color:var(--sub);font-size:13.5px">อ่านจากกล่อง ${esc(cmBoxMbx(b))}${b.only==='to'?' · เฉพาะเมลที่ส่งถึง '+esc(b.addr):' · ทุกเมลใน Inbox'}</span></span>${isAdm?`<button class="x" data-bxdel="${i}" style="color:var(--bad)">ลบ</button>`:''}</div>`).join('')||'<div class="f" style="color:var(--sub)">ยังไม่มีกล่องเมลเพิ่มเติม</div>'}</div>
+  ${isAdm?`<div class="formg cmbox-new" style="margin-top:10px"><div class="f"><input id="cs_bxl" placeholder="ชื่อที่แสดง เช่น sales2" autocomplete="off" maxlength="24"></div><div class="f"><input id="cs_bxa" placeholder="อีเมลที่คนส่งเข้ามา เช่น sales2@unionbelt.co.th" inputmode="email" autocapitalize="off" autocomplete="off"></div><div class="f"><input id="cs_bxm" placeholder="อ่านจากกล่อง Microsoft 365 (เว้นว่าง = อีเมลเดียวกัน)" inputmode="email" autocapitalize="off" autocomplete="off"></div><div class="f"><label class="cmck"><input type="checkbox" id="cs_bxo"><span>แสดงเฉพาะเมลที่ส่งถึงอีเมลนี้ (To/Cc) · ใช้เมื่อกล่องที่อ่านรับ forward มาจากอีเมลนี้ร่วมกับเมลอื่น</span></label></div><div class="f cmadd" style="justify-content:flex-end"><button class="x b" id="cs_bxadd" style="flex:none">เพิ่มกล่องเมล</button></div></div>
+  <p class="vpnote">ผู้ใช้แต่ละคนต้องได้รับสิทธิ์ Full Access (Read) ของกล่องนั้นจากผู้ดูแล Exchange และกด “อนุญาต” (Mail.Read.Shared) ครั้งแรก · กล่องต้องอยู่ใน Microsoft 365 ของบริษัท</p>`:'<p class="vpnote">เฉพาะผู้ดูแลระบบเพิ่มหรือลบกล่องเมลได้</p>'}
   <div class="fgroup"><h3>ผู้ส่งที่จะตรวจ (${C.senders.length})</h3></div><div class="formg">${C.senders.map((e,i)=>`<div class="cmrow"><span style="flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35">${sn(e)?`<span style="font-weight:600">${esc(sn(e))}</span><br>`:''}<span style="color:var(--sub);font-size:14px">${esc(e.startsWith('@')?'ทั้งโดเมน '+e:e)}</span></span><button class="x" data-sdel="${i}" style="color:var(--bad)">ลบ</button></div>`).join('')||'<div class="f" style="color:var(--sub)">ยังไม่มีผู้ส่ง</div>'}</div>
   <div class="formg" style="margin-top:10px"><div class="f"><input id="cs_sn" placeholder="ชื่อ (ไม่บังคับ)" autocomplete="off"></div><div class="f cmadd"><input id="cs_se" placeholder="อีเมล หรือ @โดเมน" inputmode="email" autocapitalize="off" autocomplete="off"><button class="x b" id="cs_sadd" style="flex:none">เพิ่ม</button></div></div>
   <div class="btnlist" style="margin-top:10px"><button id="cs_spick">เลือกจากผู้ส่งในกล่องจดหมาย</button></div><div id="cs_sl"></div>
@@ -1935,6 +2028,14 @@ function cmSettings(){const C=JSON.parse(JSON.stringify(cmCfg()));C.sname=C.snam
     document.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{keep();const e=C.senders.splice(+b.dataset.sdel,1)[0];delete C.sname[e];draw()});
     $('cs_sadd').onclick=()=>{keep();const e=cmSenders($('cs_se').value)[0];if(!e){toast('ใส่อีเมลหรือ @โดเมน ให้ถูกต้อง');$('cs_se').focus();return}if(!C.senders.includes(e))C.senders.push(e);const n=$('cs_sn').value.trim();if(n)C.sname[e]=n;draw();toast('เพิ่มผู้ส่งแล้ว · กดบันทึกเพื่อใช้งาน')};
     document.querySelectorAll('[data-bdel]').forEach(b=>b.onclick=()=>{keep();C.book.splice(+b.dataset.bdel,1);draw()});
+    document.querySelectorAll('[data-bxdel]').forEach(b=>b.onclick=()=>{keep();C.boxes.splice(+b.dataset.bxdel,1);draw()});
+    if($('cs_bxadd'))$('cs_bxadd').onclick=()=>{keep();const a=cmAddrs($('cs_bxa').value)[0],mx=cmAddrs($('cs_bxm').value)[0]||'';
+      if(!a){toast('ใส่อีเมลของกล่องให้ถูกต้อง');$('cs_bxa').focus();return}if($('cs_bxm').value.trim()&&!mx){toast('ใส่อีเมลกล่อง Microsoft 365 ให้ถูกต้อง');$('cs_bxm').focus();return}
+      if(C.boxes.length>=10){toast('เพิ่มได้สูงสุด 10 กล่อง');return}
+      const label=($('cs_bxl').value.trim()||a.split('@')[0]).slice(0,24);let id=(a.split('@')[0].replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'box').slice(0,20),n=1;
+      while(id==='me'||C.boxes.some(b=>b.id===id))id=id.replace(/-\d+$/,'')+'-'+(++n);
+      if(C.boxes.some(b=>String(b.addr).toLowerCase()===a&&cmBoxMbx(b)===(mx||a))){toast('มีกล่องเมลนี้แล้ว');return}
+      C.boxes.push({id,label,addr:a,mbx:mx||a,only:$('cs_bxo').checked?'to':''});draw();toast('เพิ่มกล่องเมลแล้ว · กดบันทึกเพื่อใช้งาน')};
     $('cs_badd').onclick=()=>{keep();const e=cmAddrs($('cs_be').value)[0];if(!e){toast('ใส่อีเมลให้ถูกต้อง');$('cs_be').focus();return}const n=$('cs_bn').value.trim();const x=C.book.find(b=>b.e===e);if(x){if(n)x.n=n}else C.book.push({n,e});draw();toast('เพิ่มเข้าฐาน Mail แล้ว · กดบันทึกเพื่อใช้งาน')};
     $('cs_spick').onclick=async()=>{keep();const box=$('cs_sl');box.innerHTML='<div class="center"><div class="spin"></div></div>';
       try{let L=[],next=`/me/messages?$select=from&$orderby=receivedDateTime desc&$top=100`,n=0;while(next&&n++<3){const r=await cmMail(next);L=L.concat(r.value);next=r['@odata.nextLink']}
@@ -1960,8 +2061,8 @@ function cmSettings(){const C=JSON.parse(JSON.stringify(cmCfg()));C.sname=C.snam
         box.innerHTML=L.length?`<div class="formg" style="margin-top:10px"><div class="f"><input id="cs_q" placeholder="ค้นหาชื่อคนหรือกลุ่ม" autocomplete="off"></div></div><div id="cs_gl2"></div><div class="btnlist" style="margin-top:10px"><button id="cs_gaddsel" disabled>เพิ่มที่เลือก</button></div>`:'<div class="vpnote">ไม่มีแชทอื่นให้เพิ่ม</div>';
         if(L.length){paint('');$('cs_q').oninput=e=>paint(e.target.value);$('cs_gaddsel').onclick=()=>{keep();let n=0;for(const c of L)if(chosen.has(c.id)){C.groups.push({id:c.id,name:c.name,t:c.t});n++}draw();toast(`เพิ่มแชทแล้ว ${n} รายการ · กดบันทึกเพื่อใช้งาน`)}}}
       catch(e){box.innerHTML=`<div class="vpnote" style="color:var(--bad)">โหลดแชทไม่สำเร็จ: ${esc(e.message)}</div>`}};
-    $('cs_s').onclick=async()=>{keep();if(!C.senders.length){toast('ใส่อีเมลอย่างน้อย 1 รายการ');return}const b=$('cs_s');b.disabled=true;
-      try{await store.save('salekpi',C);cmSaveTxt(C).catch(()=>{});CM_SCAN++;CM_IN=null;CM_CHECKED=0;CM_ERR='';CM_NV=null;CM_OFF=0;closeSheet();toast('บันทึกการตั้งค่าแล้ว');render()}catch(e){b.disabled=false;toast('บันทึกไม่สำเร็จ: '+e.message)}}};
+    $('cs_s').onclick=async()=>{keep();if(!isAdm)C.boxes=JSON.parse(B0);if(!C.boxes.length)delete C.boxes;if(!C.senders.length&&!(C.boxes||[]).length){toast('ใส่อีเมลอย่างน้อย 1 รายการ');C.boxes=C.boxes||[];return}const b=$('cs_s');b.disabled=true;
+      try{await store.save('salekpi',C);cmSaveTxt(C).catch(()=>{});CM_SCAN++;CM_IN=null;CM_CHECKED=0;CM_ERR='';CM_BERR={};CM_BOX='';CM_NV=null;CM_OFF=0;closeSheet();toast('บันทึกการตั้งค่าแล้ว');render()}catch(e){b.disabled=false;toast('บันทึกไม่สำเร็จ: '+e.message)}}};
   draw()}
 /* copy of the sender list as a text file, so the daily alert can read it */
 async function cmSaveTxt(C){if(!SKACL.canWrite())throw SKACL.roError();if(DEMO)return;const d=await rpDriveId();await cmFetch(`/drives/${d}/root:/${encodeURIComponent(CM_DIR)}/_senders.txt:/content`,SCOPES,{method:'PUT',headers:{'Content-Type':'text/plain'},body:C.senders.join('\n')+'\n'})}
@@ -1970,9 +2071,10 @@ async function cmSaveTxt(C){if(!SKACL.canWrite())throw SKACL.roError();if(DEMO)r
 const openMailPopup=html=>openSheet(html,true);
 
 async function cmFiles(id){if(CM_F[id])return CM_F[id];
-  const m=await cmMail(`/me/messages/${id}?$select=id,subject,from,receivedDateTime,body,toRecipients,ccRecipients,webLink`,{headers:{Prefer:'outlook.body-content-type="text"'}});
-  const A=m.hasAttachments===false?[]:(await cmMail(`/me/messages/${id}/attachments?$select=id,name,size,contentType,isInline`)).value.filter(a=>a['@odata.type']==='#microsoft.graph.fileAttachment'&&!(a.isInline&&/^image\//.test(a.contentType)&&a.size<60000));
-  const F=[];for(const a of A){const r=await cmMail(`/me/messages/${id}/attachments/${a.id}/$value`,{raw:true});F.push({name:a.name,type:a.contentType,size:a.size,blob:await r.blob()})}
+  const mb=(CM_IN||[]).find(x=>x.id===id)?._mb||'/me',get=mb==='/me'?cmMail:cmBoxGet;
+  const m=await get(`${mb}/messages/${id}?$select=id,subject,from,receivedDateTime,body,toRecipients,ccRecipients,webLink`,{headers:{Prefer:'outlook.body-content-type="text"'}});
+  const A=m.hasAttachments===false?[]:(await get(`${mb}/messages/${id}/attachments?$select=id,name,size,contentType,isInline`)).value.filter(a=>a['@odata.type']==='#microsoft.graph.fileAttachment'&&!(a.isInline&&/^image\//.test(a.contentType)&&a.size<60000));
+  const F=[];for(const a of A){const r=await get(`${mb}/messages/${id}/attachments/${a.id}/$value`,{raw:true});F.push({name:a.name,type:a.contentType,size:a.size,blob:await r.blob()})}
   return CM_F[id]={m,files:F}}
 const cmKind=f=>/\.pdf$/i.test(f.name)||/pdf/.test(f.type)?'pdf':/\.(xlsx|xlsm|xls|csv)$/i.test(f.name)?'xls':/\.docx$/i.test(f.name)?'doc':/^image\//.test(f.type)||/\.(png|jpe?g|gif|webp)$/i.test(f.name)?'img':/\.(txt|eml)$/i.test(f.name)?'txt':'';
 async function cmPdfLib(){await loadLib('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','pdfjsLib');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';return pdfjsLib}
@@ -3644,7 +3746,7 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-30.8';
+const SK_BUILD='2026-12-01.1';
 async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open],#cm_reader,#skgate:not([hidden]),#sksig:not([hidden])'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
