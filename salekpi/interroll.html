@@ -35,11 +35,20 @@ code{background:var(--card);border-radius:6px;padding:2px 6px;font-size:12.5px}
 @media(max-width:600px){.wrap table{min-width:600px}}
 </style>
 <link rel="stylesheet" href="./apple.css?v=2026-11-29.62">
+<style>
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cat-tabs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600;color:var(--ink)!important;background:var(--card)}
+.cat-tabs a[aria-current="page"]{background:var(--acc-soft,rgba(0,113,227,.1));color:var(--acc)!important;border-color:var(--acc)}
+</style>
 </head>
 <body>
 <header>
   <h1>Catalog Roller · Interroll</h1>
   <div class="sub">ข้อมูลอ้างอิงสำหรับทีมขาย/ฝ่ายปฏิบัติการ · <a href="./">← กลับ Sale Center</a> · <a href="./#forms">Form Format</a></div>
+  <nav class="cat-tabs" aria-label="เลือกแค็ตตาล็อกลูกกลิ้ง">
+    <a href="./interroll.html" aria-current="page">Interroll</a>
+    <a href="./rulmeca.html">Rulmeca Carrier Roller</a>
+  </nav>
 </header>
 <main>
 <section>
@@ -131,7 +140,7 @@ $('calcBtn').onclick=()=>{
   const P=F*V('v')/1000,Pm=P/V('eta'),T=V('v')>0?Pm*1000*60/(2*Math.PI*(V('v')/(Math.PI*V('d'))*60)):0;
   const vCheck=Math.PI*V('d')*V('n')/60,Ps=Pm*V('sf');
   $('calcOut').textContent=`Q = ${Q.toFixed(0)} kg/hr\nF = ${F.toFixed(1)} N\nP = ${P.toFixed(3)} kW\nP_motor = ${Pm.toFixed(3)} kW\nT = ${T.toFixed(2)} N·m\nv (จาก D,n) = ${vCheck.toFixed(2)} m/s\nP_selected ≥ ${Ps.toFixed(3)} kW`};
-const SK_BUILD='2026-11-29.67';
+const SK_BUILD='2026-11-30.2';
 </script>
 </body>
 </html>

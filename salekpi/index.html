@@ -467,6 +467,64 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 }
 .sheet:not(.on){box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.nvit,.nvtab,.nvit .nvl,.nvgh{transition:none!important}html.nvanim .nvside,html.nvanim body.hasnav,html.nvanim body.hasnav .sheet,.nvside,.nvside.open{transition:none!important}}
+/* ===== Sale Center access: sign-in gate, user chip, admin menu, read-only (SK_BUILD 2026-11-30.3) ===== */
+.skgate,.nvfoot,.sknotice,.skdemo,.nvav,.nvrole{--sk-paper:#f7f5f0;--sk-card:#fffefb;--sk-ink:#2b2b2b;--sk-sub:#5f5a53;--sk-line:#e6e1d7;--sk-ind:#3a5a80;--sk-ind-ink:#2f4a6b;--sk-ind-soft:#e9eef4;--sk-sakura:#d9a5ac;--sk-sakura-soft:#f8ecec;--sk-bad:#a5463a;--sk-bad-soft:#f7e8e4;--sk-matcha:#4d7340;--sk-matcha-soft:#ebf1e4}
+.skgate{position:fixed;inset:0;z-index:46;display:grid;place-items:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);color:var(--sk-ink);
+ background:radial-gradient(1200px 600px at 85% -10%,var(--sk-sakura-soft),transparent 60%),radial-gradient(900px 500px at -10% 110%,var(--sk-ind-soft),transparent 60%),var(--sk-paper)}
+.skgate[hidden]{display:none!important}
+.skcard{position:relative;width:100%;max-width:420px;box-sizing:border-box;background:var(--sk-card);border:1px solid var(--sk-line);border-radius:12px;padding:36px 28px 26px;text-align:center}
+.skcard:before{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--sk-ind),var(--sk-sakura))}
+.skseal{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:10px;border:1.5px solid var(--sk-ind);color:var(--sk-ind);font-weight:700;font-size:17px;letter-spacing:.06em;margin-bottom:14px}
+.skseal.bad{border-color:var(--sk-bad);color:var(--sk-bad)}
+.skbrand{margin:0;font-size:24px;font-weight:600;letter-spacing:.04em;color:var(--sk-ink);line-height:1.35}
+.skbrand small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;letter-spacing:.12em;color:var(--sk-sub)}
+.skrule{width:36px;height:2px;margin:16px auto 18px;border-radius:2px;background:var(--sk-sakura)}
+.skh{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--sk-ink)}
+.skp{margin:0 0 18px;font-size:14.5px;line-height:1.7;color:var(--sk-sub)}
+.skbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;box-sizing:border-box;padding:10px 18px;border:1px solid var(--sk-ind);border-radius:8px;background:var(--sk-ind);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;text-decoration:none}
+.skbtn:hover{background:var(--sk-ind-ink)}
+.skbtn:disabled{opacity:.6;cursor:progress}
+.skbtn.ghost{background:transparent;color:var(--sk-ind);margin-top:10px}
+.skbtn.ghost:hover{background:var(--sk-ind-soft)}
+.skbtn:focus-visible{outline:2px solid var(--sk-ind);outline-offset:2px}
+.skms{display:grid;grid-template-columns:repeat(2,8px);gap:2px;flex:none}.skms i{width:8px;height:8px;background:#fff;opacity:.92}
+.sknote{margin:16px 0 0;font-size:13px;line-height:1.65;color:var(--sk-sub)}
+.skmail{display:inline-block;max-width:100%;margin:2px 0 16px;padding:6px 12px;border-radius:999px;background:var(--sk-bad-soft);color:var(--sk-bad);font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
+.skerr{margin:0 0 16px;padding:10px 12px;border-radius:8px;background:var(--sk-bad-soft);color:var(--sk-bad);font-size:13.5px;text-align:left;overflow-wrap:anywhere}
+.skspin{width:28px;height:28px;margin:6px auto 12px;border-radius:50%;border:2.5px solid var(--sk-line);border-top-color:var(--sk-ind);animation:skspin .9s linear infinite}
+@keyframes skspin{to{transform:rotate(360deg)}}
+/* user chip in the sidebar footer */
+.nvside .nvfoot{margin-top:auto;padding-top:14px}
+.nvfoot[hidden]{display:none!important}
+.nvme{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 10px;border:1px solid var(--sk-line);border-radius:10px;background:var(--sk-card);min-width:0}
+.nvav{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--sk-ind-soft);color:var(--sk-ind);font-weight:700;font-size:15px}
+.nvwho{flex:1;min-width:0;line-height:1.35}
+.nvwho b{display:block;font-size:14px;font-weight:600;color:var(--sk-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvrole{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--sk-ind-soft);color:var(--sk-ind-ink)}
+.nvrole.r-admin{background:var(--sk-sakura-soft);color:#8f4a53}.nvrole.r-viewer{background:#efebe3;color:var(--sk-sub)}.nvrole.r-sale{background:var(--sk-matcha-soft);color:var(--sk-matcha)}
+.nvout{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--sk-sub);cursor:pointer;-webkit-appearance:none;appearance:none}
+.nvout:hover{background:var(--sk-bad-soft);color:var(--sk-bad)}
+.nvout:focus-visible{outline:2px solid var(--nvacc);outline-offset:2px}
+.nvadm[hidden]{display:none!important}
+@media (min-width:760px){
+ html.nvcol .nvme{flex-direction:column;padding:6px 0;border:0;background:none;gap:4px}
+ html.nvcol .nvwho{display:none}
+}
+/* "access list not set up yet" notice (shown to everyone until an admin creates it) */
+.sknotice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;margin:0;padding:10px 16px;background:#f6eddb;color:#6f4a0e;border-bottom:1px solid #eadcbf;font-size:14px;line-height:1.5}
+.sknotice[hidden]{display:none!important}
+.sknotice b{font-weight:600}
+.sknotice button{margin-left:auto;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+/* demo-only role switcher (?demo) */
+.skdemo{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:47;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border:1px dashed var(--sk-sakura);border-radius:999px;background:var(--sk-card);color:var(--sk-sub);font-size:12.5px;box-shadow:0 4px 14px rgba(43,40,32,.12)}
+.skdemo select{min-height:44px;border:0;border-radius:999px;padding:0 10px;background:var(--sk-sakura-soft);color:var(--sk-ink);font:inherit;font-size:14px;font-weight:600}
+@media (min-width:760px){.skdemo{bottom:16px}}
+body:has(.nvside.open) .skdemo{display:none}
+/* read-only (viewer): write controls are hidden; the code also refuses writes */
+body.skro .sk-w{display:none!important}
+body .toast{z-index:80!important}
+</style>
+<style id="sd-docs">
 @media (min-width:721px){
   .cm-entry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,30%)}
   .cm-entry-grid.cm-recipient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -680,6 +738,212 @@ html .sheet{background:var(--sheet)!important;border-radius:12px 12px 0 0!import
 .nvside [hidden],.nvbar [hidden],.nvtip[hidden],.nvscrim[hidden]{display:none!important}
 @media print{.nvside,.nvbar{background:#fff!important}}
 </style>
+<style id="sk-access">
+/* ===== Access (page part, SK_BUILD 2026-11-30.3): viewer hides write controls · จัดการผู้ใช้ page ===== */
+body.skro :is(#sl_now,#mt_new,#jd_new,#rq_new,#cm_set,#cm_add,#cm_add_file,#cm_sv,#cm_skip,#cm_undel,#cm_send,#pv_go,#pv_go2,#pv_b,#pv_b2,#sm_s,#sc_s,#sc_del,#me_s,#me_del,#je_s,#je_del,#rq_s,#rq_del,#cs_s,#sd_add,#sd_ugo,#sd_manage,#jv_e,#mv_e,#rv_e,#jv_dup,#mv_dup,#rv_dup,.sd-delete,[data-madd],.gm-rbtn[data-cm-tab=delivery]){display:none!important}
+.skus-warn{margin:0 0 16px;padding:12px 14px;border:1px solid #eadcbf;border-radius:var(--r3);background:#f6eddb;color:#6f4a0e;font-size:14.5px}
+.skus-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:18px 18px 16px;margin:0 0 22px}
+.skus-card h2,.skus-head h2{margin:0 0 12px;font-size:18px}
+.skus-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);position:relative}
+.skus-head:after{content:"";position:absolute;left:0;bottom:-1px;width:36px;height:2px;background:var(--sakura,#d9a5ac)}
+.skus-head h2{margin:0}.skus-head h2 span{color:var(--sub);font-weight:500;font-size:15px}
+.skus-sum{color:var(--sub);font-size:13.5px}
+.skus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skus-f{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
+.skus-f label{font-size:13.5px;color:var(--sub);font-weight:500}
+.skus-f input{min-height:44px;box-sizing:border-box;width:100%;padding:8px 12px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.skus-f input[readonly]{background:var(--fill);color:var(--sub)}
+.skus-search{margin-bottom:12px}
+.skus-res{position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:4px;max-height:320px;overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);box-shadow:0 8px 24px rgba(43,40,32,.12)}
+.skus-res[hidden]{display:none}
+.skus-pick{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 12px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.skus-pick:last-child{border-bottom:0}.skus-pick:hover{background:var(--fill)}.skus-pick:disabled{opacity:.55;cursor:default}
+.skus-pick em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--sub)}
+.skus-rmsg{padding:12px;font-size:14px;color:var(--sub);line-height:1.7}
+.skus-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;margin:14px 0 0;padding:0}
+.skus-roles legend{font-size:13.5px;color:var(--sub);font-weight:500;margin-bottom:4px;padding:0}
+.skus-role{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r2);cursor:pointer;background:var(--card)}
+.skus-role input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
+.skus-role:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.skus-role b{display:block}.skus-role i{font-style:normal}.skus-role small{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.5}
+.skus-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.skus-btn{min-height:44px;min-width:44px;padding:0 18px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.skus-btn:hover{background:var(--fill)}
+.skus-btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.skus-btn.pri:hover{background:var(--acc-ink)}
+.skus-btn.sm{padding:0 14px;font-size:14px}
+.skus-btn.bad{color:var(--bad)}.skus-btn.bad:hover{background:var(--bad-soft)}
+.skus-btn:disabled{opacity:.45;cursor:not-allowed}
+.skus-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden}
+.skus-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line)}
+.skus-row:first-child{border-top:0}.skus-row.on{background:var(--acc-soft)}
+.skus-who{min-width:0}.skus-who b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.skus-who b em{font-style:normal;font-weight:500;color:var(--sub);font-size:13px}
+.skus-who small{display:block;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.skus-ra{display:flex;gap:6px}
+.skus-empty{padding:20px;text-align:center;color:var(--sub)}
+.skus-note{margin:14px 2px 0;font-size:13px;color:var(--sub);line-height:1.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:620px){
+  .skus-grid,.skus-roles{grid-template-columns:minmax(0,1fr)}
+  .skus-row{grid-template-columns:auto minmax(0,1fr) auto;row-gap:8px}
+  .skus-ra{grid-column:2/-1;justify-content:flex-start}
+  .skus-card{padding:16px 14px}
+}
+</style>
+<style id="gm-cmail">
+/* ===== Mail Sale Center · Gmail-style layout on the washi theme (SK_BUILD 2026-11-30.2) ===== */
+main:has(.gm){max-width:1240px}
+.gm{--gm-row:var(--card);--gm-un:#fff;--gm-read:#f8f7f4;--gm-hl:var(--acc-soft);margin-top:6px}
+.gm [hidden]{display:none!important}
+.gm-top{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.gm-search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 16px;border-radius:999px;background:var(--fill);border:1px solid transparent;color:var(--sub);transition:background .15s,border-color .15s,box-shadow .15s;cursor:text}
+.gm-search:focus-within{background:var(--card);border-color:var(--line2);box-shadow:0 1px 3px rgba(43,40,32,.12)}
+.gm-search input{flex:1;min-width:0;border:0!important;background:none!important;outline:none;font:inherit;font-size:16px;color:var(--ink);min-height:44px;padding:0!important;box-shadow:none!important}
+.gm-search input::placeholder{color:var(--sub)}
+.gm-search:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.gm-kbd{flex:none;font:600 12px/1 var(--f,inherit);color:var(--faint);border:1px solid var(--line2);border-radius:5px;padding:3px 6px}
+.gm-ib{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--sub);cursor:pointer}
+.gm-ib:hover:not(:disabled){background:var(--fill);color:var(--ink)}
+.gm-ib:disabled{opacity:.35;cursor:default}
+.gm-tbtn{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.gm-tbtn b{font-weight:600}
+.gm-tbtn:hover:not(:disabled){background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
+.gm-tbtn:disabled{opacity:.45;cursor:default}
+.gm-tbtn.gm-pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.gm-tbtn.gm-pri:hover:not(:disabled){background:var(--acc-ink);color:#fff}
+.gm-ib:focus-visible,.gm-tbtn:focus-visible,.gm-lab:focus-visible,.gm-open:focus-visible,.gm-rbtn:focus-visible,.gm-attmain:focus-visible,.gm input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.gm-only-m{display:none}
+.gm-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+.gm-rail{position:sticky;top:12px;display:flex;flex-direction:column;gap:1px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:8px}
+.gm-lab{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 12px 0 14px;border:0;border-radius:0 999px 999px 0;background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;cursor:pointer}
+.gm-lab svg{flex:none;color:var(--sub)}
+.gm-lab:hover{background:var(--fill)}
+.gm-lab[aria-pressed=true]{background:var(--acc-soft);color:var(--acc-ink);font-weight:700}
+.gm-lab[aria-pressed=true] svg{color:var(--acc-ink)}
+.gm-ln{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-lc{flex:none;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gm-lc:empty{display:none}
+.gm-rh{margin:14px 0 4px 14px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--faint)}
+.gm-sw{flex:none;width:12px;height:12px;margin:0 4px;border-radius:3px;background:hsl(var(--h) 32% 58%)}
+.gm-more{color:var(--sub)}
+.gm-set{margin-top:14px;border-top:1px solid var(--line);border-radius:0;color:var(--sub)}
+.gm-main{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden}
+.gm-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:52px;padding:4px 8px;background:var(--card);border-bottom:1px solid var(--line)}
+.gm-bar .gm-tbtn{border-color:transparent;background:none;color:var(--sub)}
+.gm-bar .gm-tbtn:not(:disabled){color:var(--ink)}
+.gm-sp{flex:1}
+.gm-count{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 4px}
+.gm-ck{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;cursor:pointer}
+.gm-ck input{width:18px;height:18px;margin:0;accent-color:var(--acc);cursor:pointer}
+.gm-list{display:block}
+.gm-list .empty{margin:16px;border:0}
+.gm-row{position:relative;display:flex;align-items:center;min-height:46px;padding-left:4px;background:var(--gm-read);border-bottom:1px solid var(--line);color:var(--sub)}
+.gm-row.un{background:var(--gm-un);color:var(--ink)}
+.gm-row:hover{z-index:1;box-shadow:inset 1px 0 0 var(--line2),inset -1px 0 0 var(--line2),0 1px 3px rgba(43,40,32,.14)}
+.gm-row.sel{background:var(--acc-soft)}
+.gm-row.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+.gm-open{flex:1;min-width:0;display:grid;grid-template-columns:180px minmax(0,1fr) auto 64px;align-items:center;gap:12px;min-height:46px;padding:0 14px 0 2px;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;text-align:left;cursor:pointer}
+.gm-av{display:none;place-items:center;width:40px;height:40px;border-radius:50%;background:hsl(var(--h) 30% 52%);color:#fff;font-weight:700;font-size:16px}
+.gm-from{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-subj{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-st{color:var(--ink)}
+.gm-snip{color:var(--sub)}
+.gm-row.un .gm-from,.gm-row.un .gm-st,.gm-row.un .gm-date{font-weight:700;color:var(--ink)}
+.gm-tags{display:flex;align-items:center;gap:6px}
+.gm-tags .badge{font-size:12px!important;padding:0 7px!important}
+.gm-clip{display:inline-flex;color:var(--sub)}
+.gm-date{text-align:right;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gm-hov{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:none;gap:2px;padding-left:12px;background:inherit}
+.gm-row:hover .gm-hov,.gm-row:focus-within .gm-hov{display:flex}
+.gm-row:hover .gm-hov~*,.gm-row:hover .gm-date{visibility:hidden}
+.gm-row:focus-within .gm-date{visibility:hidden}
+.gm-hint{margin:0;padding:10px 14px;font-size:12px;color:var(--faint);border-top:1px solid var(--line)}
+/* reading view */
+.gm-reading{max-width:980px}
+.gm-rbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;min-height:56px;padding:6px 4px;margin:0 0 4px;background:var(--bg);border-bottom:1px solid var(--line)}
+.gm-msg{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:18px 22px 20px;margin-top:10px}
+.gm-subjrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px}
+.gm-subjrow h2{margin:0;font-size:clamp(19px,2.6vw,24px);line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.gm-sender{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px}
+.gm-av-l{display:grid}
+.gm-sline{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.gm-addr{color:var(--sub);font-size:13.5px}
+.gm-tome{color:var(--sub);font-size:13px}
+.gm-rdate{color:var(--sub);font-size:13px;white-space:nowrap}
+.gm-sentnote{margin:12px 0 0;padding:8px 12px;border-radius:var(--r2);background:var(--ok-soft);color:var(--ok);font-size:14px}
+.gm-text{margin:16px 0 0 52px}
+.gm-text .cmpre{margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit!important;font-size:15px!important;line-height:1.7!important;color:var(--ink)!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;max-height:none!important;overflow:visible!important}
+.gm-muted{color:var(--sub);font-size:14px;margin:0}
+.gm-atts{margin:20px 0 0 52px;padding-top:14px;border-top:1px solid var(--line)}
+.gm-atth{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.gm-atth h3{margin:0;font-size:15px;font-weight:600}
+.gm-atth small{font-weight:400;color:var(--sub);margin-left:6px}
+.gm-attgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gm-att{position:relative;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);opacity:.62;transition:opacity .15s,border-color .15s}
+.gm-att.on{opacity:1;border-color:var(--acc)}
+.gm-attck{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.gm-attck input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.gm-attmain{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:64px;padding:10px 46px 6px 12px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;border-radius:var(--r2) var(--r2) 0 0}
+.gm-attmain:hover .gm-attn{text-decoration:underline}
+.gm-ext{grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:7px;background:var(--fill);color:var(--sub);font-size:11px;font-weight:800;letter-spacing:.02em}
+.gm-ext.k-pdf{background:#f6e5e0;color:#a8432f}.gm-ext.k-xls{background:#e5f1e9;color:#2f7a51}.gm-ext.k-doc{background:#e4ebf3;color:#36557a}.gm-ext.k-img{background:#f3e7ee;color:#8a4a6a}
+.gm-attn{min-width:0;font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-attm{font-size:12.5px;color:var(--sub)}
+.gm-attacts{display:flex;gap:6px;padding:4px 10px 10px 62px}
+.gm-attacts .cm-file-act{min-width:40px;min-height:40px}
+.gm-del{color:var(--bad)!important}
+#cm_undel{margin-top:10px}
+.gm-reply{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.gm-rbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px 0 16px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.gm-rbtn:hover{background:var(--fill)}
+.gm-rbtn[aria-expanded=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
+.gm-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:6px 18px 18px;margin-top:10px;box-shadow:0 1px 3px rgba(43,40,32,.08);scroll-margin-top:70px}
+.gm-panel[hidden]{display:none}
+@media (max-width:860px){
+  .gm-body{grid-template-columns:minmax(0,1fr);gap:8px}
+  .gm-rail{position:static;flex-direction:row;gap:6px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .gm-rail::-webkit-scrollbar{display:none}
+  .gm-rh{display:none}
+  .gm-lab{flex:none;width:auto;min-height:40px;gap:6px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);font-size:14px}
+  .gm-lab svg{width:16px;height:16px}
+  .gm-lab .gm-sw{margin:0}
+  .gm-ln{overflow:visible}
+  .gm-set{display:none}
+  .gm-only-m{display:inline-grid}
+  .gm-lab{min-height:44px}
+}
+@media (max-width:640px){
+  .gm-top{margin-bottom:8px}
+  #cm_ref b,.gm-kbd{display:none}
+  #cm_ref{width:44px;padding:0;justify-content:center;border-color:transparent;background:none}
+  .gm-hint{display:none}
+  .gm-main{border-radius:var(--r2)}
+  .gm-bar #cm_all_t{font-size:13.5px}
+  .gm-row{align-items:flex-start;padding-left:0}
+  .gm-row>.gm-ck{display:none}
+  .gm-row.sel>.gm-ck,.gm-main:has(.gm-row.sel) .gm-row>.gm-ck{display:inline-grid;margin-top:10px}
+  .gm-open{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"av from date" "av subj subj" "av tags tags";column-gap:12px;row-gap:1px;padding:10px 12px;min-height:72px}
+  .gm-open .gm-av{display:grid;grid-area:av;align-self:start}
+  .gm-sender{grid-template-columns:auto minmax(0,1fr)}
+  .gm-rdate{grid-column:2;margin-top:-6px}
+  .gm-from{grid-area:from;font-size:15px}
+  .gm-date{grid-area:date}
+  .gm-subj{grid-area:subj;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
+  .gm-snip{display:inline}
+  .gm-tags{grid-area:tags}
+  .gm-tags:empty{display:none}
+  .gm-hov{display:none!important}
+  .gm-row:hover .gm-date,.gm-row:focus-within .gm-date{visibility:visible}
+  .gm-msg{padding:14px 14px 16px;border-radius:var(--r2)}
+  .gm-text,.gm-atts{margin-left:0}
+  .gm-attgrid{grid-template-columns:minmax(0,1fr)}
+  .gm-reply{display:grid;grid-template-columns:1fr 1fr}
+  .gm-reply .gm-rbtn:first-child{grid-column:1/-1}
+  .gm-rbtn{justify-content:center;padding:0 12px}
+  .gm-panel{padding:4px 12px 14px}
+  .gm-rbar .gm-tbtn{padding:0 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.gm *{transition:none!important}}
+</style>
 </head>
 <body>
 <header id="hdr"><div class="hin">
@@ -763,10 +1027,15 @@ function openCatalogSheet(){
   #sheet .irc .irnote{font-size:12px;color:var(--muted);margin-top:8px}
   #sheet .irc .irpdfbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
   #sheet .irc .irpb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+  #sheet .irbrands{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  #sheet .irbrand{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:default}
+  #sheet a.irbrand{color:var(--acc);cursor:pointer}
+  #sheet .irbrand.on{background:var(--acc-soft,#e9eef4);color:var(--acc);border-color:var(--acc)}
   @media(max-width:600px){#sheet .irc .irw table{min-width:560px}}
   </style>`;
   openSheet(css+`<div class="irhead"><h2>Catalog Roller · Interroll</h2><button class="irclose" id="irc_x" type="button">ปิด</button></div>
   <div class="irmeta">คลังความรู้ · ข้อมูลอ้างอิงสำหรับทีมขาย/ฝ่ายปฏิบัติการ</div>
+  <div class="irbrands"><span class="irbrand on" aria-current="page">Interroll</span><a class="irbrand" href="./rulmeca.html">Rulmeca Carrier Roller</a></div>
   <div class="irc">
   <h3>📄 ลิงก์ Catalog PDF</h3>${table(['รายการ'],pdfRows)}
   <h3>⚖️ กลุ่มผลิตภัณฑ์ (Weight Class)</h3>${table(['น้ำหนัก','Series','Max Load','เส้นผ่านศูนย์กลาง (mm)'],CLASSES)}
@@ -801,9 +1070,10 @@ const DEMO=new URLSearchParams(location.search).has('demo');
 const CFG={clientId:"73241ae0-9aa1-49fe-b2c7-caa2449a0091",tenantId:"410b700e-bb2a-46d2-b4c0-449aec007d0e",siteUrl:"https://unboffice.sharepoint.com/sites/ITPortal"};
 const SCOPES=['User.Read','Sites.ReadWrite.All'];
 const MODS={};const HOME=[];
-const SK_HASH={meet:'#meet',jd:'#jd',req:'#req',cm:'#cmail',downloads:'#downloads',forms:'#forms',docs:'#docs'};
+const SK_HASH={meet:'#meet',jd:'#jd',req:'#req',cm:'#cmail',downloads:'#downloads',forms:'#forms',docs:'#docs',users:'#users'};
 const skView=()=>Object.keys(SK_HASH).find(key=>SK_HASH[key]===location.hash)||'salekpi';
-let msal=null,account=null,siteId='',lists={},isIT=true,me='',mode='loading',view=skView(),errMsg='';
+/* isIT = may edit KPI. It used to be hard-coded true; now it follows the role (admin/sale → true, viewer → false), set in skApplyRole() */
+let msal=null,account=null,siteId='',lists={},isIT=false,me='',mode='loading',view=skView(),errMsg='';
 const DATA={};
 const ico=()=>'';
 let RP_LOGO='';
@@ -811,7 +1081,9 @@ async function rpTpl(){return null}
 async function token(sc){sc=sc||SCOPES;
   try{return (await msal.acquireTokenSilent({scopes:sc,account})).accessToken}
   catch(e){await msal.acquireTokenRedirect({scopes:sc,account});throw e}}
+const skWriteReq=opt=>opt&&opt.method&&opt.method!=='GET'&&!opt.skRO;
 async function g(path,opt={}){
+  if(skWriteReq(opt)&&!SKACL.canWrite())throw SKACL.roError();
   const t=await token();const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body=opt.body;
   if(opt.json){headers['Content-Type']='application/json';body=JSON.stringify(opt.json)}
   const r=await fetch(path.startsWith('http')?path:'https://graph.microsoft.com/v1.0'+path,{method:opt.method||'GET',headers,body});
@@ -829,19 +1101,24 @@ const store={
   },
   async save(key,r){
     const m=MODS[key];const {_id,...d}=r;
+    const own=d.type==='cmread';if(!own&&!SKACL.canWrite())throw SKACL.roError();
+    if(d.type==='acl'&&SKACL.role()!=='admin'){toast('เฉพาะผู้ดูแลระบบ');throw SKACL.roError()}
     if(DEMO){const L=DATA[key];if(_id){const i=L.findIndex(x=>x._id===_id);L[i]={...d,_id}}else L.push({...d,_id:'d'+Date.now()+Math.random().toString(36).slice(2,7)});localStorage.setItem('itp-demo-'+key,JSON.stringify(L));return}
     const fields={Title:String(m.titleOf(d)||'-').slice(0,250),Data:JSON.stringify(d)};
     const id=lists[m.list];
-    if(_id){await g(`/sites/${siteId}/lists/${id}/items/${_id}/fields`,{method:'PATCH',json:fields});const i=DATA[key].findIndex(x=>x._id===_id);DATA[key][i]={...d,_id}}
-    else{const it=await g(`/sites/${siteId}/lists/${id}/items`,{method:'POST',json:{fields}});DATA[key].push({...d,_id:it.id})}
+    if(_id){await g(`/sites/${siteId}/lists/${id}/items/${_id}/fields`,{method:'PATCH',json:fields,skRO:own});const i=DATA[key].findIndex(x=>x._id===_id);DATA[key][i]={...d,_id}}
+    else{const it=await g(`/sites/${siteId}/lists/${id}/items`,{method:'POST',json:{fields},skRO:own});DATA[key].push({...d,_id:it.id})}
   },
   async del(key,_id){
+    if(!SKACL.canWrite())throw SKACL.roError();
     if(DEMO){DATA[key]=DATA[key].filter(x=>x._id!==_id);localStorage.setItem('itp-demo-'+key,JSON.stringify(DATA[key]));return}
     await g(`/sites/${siteId}/lists/${lists[MODS[key].list]}/items/${_id}`,{method:'DELETE'});DATA[key]=DATA[key].filter(x=>x._id!==_id);
   }
 };
 async function ensureSale(){if(!DATA.salekpi)DATA.salekpi=(await store.load('salekpi'))||null;return DATA.salekpi}
 function setHeader(){
+  if(view==='users'){$('title').textContent='จัดการผู้ใช้';$('sub').textContent='';document.title='จัดการผู้ใช้ · Sale Center';$('back').style.display='none';
+    $('tools').innerHTML='<h1 style="font-size:30px;margin-top:0">จัดการผู้ใช้</h1><div class="sub">กำหนดว่าใครเข้าใช้ Sale Center ได้ และมีสิทธิ์ระดับไหน</div>';if(window.skNavSync)skNavSync();return}
   const title=view==='downloads'?SD_TITLE:SD_LIBS[view]?.title;
   if(title){
     $('title').textContent=title;$('sub').textContent='';document.title=title+' · Sale Center';
@@ -853,28 +1130,147 @@ function setHeader(){
   $('back').style.display='none';$('tools').innerHTML=(mt?meetTools():jd?jdTools():rq?rqTools():cm?cmTools():saleTools());if(window.skNavSync)skNavSync();
 }
 function render(){
-  if(view!=='cm')$('cm_sender_dialog')?.close();
+  if(view!=='cm'){$('cm_sender_dialog')?.close();CM_OPEN=null;CM_DIRTY=false}
   setHeader();const M=$('main');
-  if(mode==='loading'){M.innerHTML='<div class="center"><div class="spin"></div></div>';return}
-  if(mode==='signin'){M.innerHTML='<div class="center"><h2>เข้าสู่ระบบด้วยบัญชีบริษัท</h2><div>ใช้อีเมลและรหัสผ่าน Microsoft 365</div><button class="cta" id="login">เข้าสู่ระบบ Microsoft 365</button></div>';$('login').onclick=()=>msal.loginRedirect({scopes:SCOPES});return}
-  if(mode==='err'){M.innerHTML=`<div class="center"><h2>เชื่อมต่อไม่สำเร็จ</h2><div style="font-size:14px">${esc(errMsg)}</div><button class="cta" id="retry">ลองใหม่</button></div>`;$('retry').onclick=()=>location.reload();return}
+  if(mode==='loading'){M.innerHTML='<div class="center"><div class="spin"></div></div>';skShowGate();return}
+  /* sign-in, no-access and connection errors are shown full-screen by the shared gate (SKACL.gate) */
+  if(mode==='signin'||mode==='denied'||mode==='err'){M.innerHTML='';skShowGate();return}
+  if(window.SKACL&&!$('skgate').hidden)SKACL.gate(null);
+  if(view==='users'){renderUsers();return}
   if(view==='downloads'){renderDownloads();return}
   if(SD_LIBS[view]){renderDocumentList(view);return}
   view==='meet'?renderMeet():view==='jd'?renderJD():view==='req'?renderReq():view==='cm'?renderCm():renderSale();
 }
+/* ===== Access: sign-in → allowed-user list → role (shared rules live in SKACL, in the navigation script) ===== */
+let SK_ACL=null,SK_ME={email:'',name:''},SK_DEMO='';
+const SK_DEMO_OPTS=[['admin','ผู้ดูแลระบบ'],['sale','Sale'],['viewer','ดูอย่างเดียว'],['denied','ไม่มีสิทธิ์'],['unset','ยังไม่ตั้งค่าสิทธิ์'],['signin','หน้าเข้าสู่ระบบ']];
+const SK_DEMO_WHO={admin:{email:'Surawat@unboffice.onmicrosoft.com',name:'Surawat Suktachai'},sale:{email:'sale.demo@unboffice.onmicrosoft.com',name:'ทดลอง ฝ่ายขาย'},viewer:{email:'viewer.demo@unboffice.onmicrosoft.com',name:'ทดลอง ดูอย่างเดียว'},denied:{email:'guest.demo@example.com',name:'บุคคลภายนอก (ทดลอง)'},unset:{email:'sale.demo@unboffice.onmicrosoft.com',name:'ทดลอง ฝ่ายขาย'}};
+const SK_DEMO_DIR=[{name:'Surawat Suktachai',email:'Surawat@unboffice.onmicrosoft.com',title:'IT'},{name:'ทดลอง ฝ่ายขาย',email:'sale.demo@unboffice.onmicrosoft.com',title:'Sale'},{name:'ทดลอง ดูอย่างเดียว',email:'viewer.demo@unboffice.onmicrosoft.com',title:'Accounting'},{name:'สมชาย ทดลอง',email:'somchai.demo@unboffice.onmicrosoft.com',title:'Sale Outsite'},{name:'สมหญิง ทดลอง',email:'somying.demo@unboffice.onmicrosoft.com',title:'Engineering'}];
+/* demo only: access list kept in memory (never written anywhere) */
+const skDemoAcl=()=>SK_DEMO==='unset'?null:{type:'acl',users:[{email:SK_DEMO_WHO.admin.email,name:SK_DEMO_WHO.admin.name,role:'admin'},{email:SK_DEMO_WHO.sale.email,name:SK_DEMO_WHO.sale.name,role:'sale'},{email:SK_DEMO_WHO.viewer.email,name:SK_DEMO_WHO.viewer.name,role:'viewer'}],updatedAt:'2026-11-30T00:00:00.000Z',by:'demo'};
+function skApplyRole(r){isIT=r==='admin'||r==='sale';SKACL.user({name:SK_ME.name,email:SK_ME.email,role:r},skLogout)}
+async function skAuth(){
+  let acl=DEMO?skDemoAcl():SKACL.pick(DATA.salekpi);
+  let r=SKACL.resolve(acl,SK_ME.email);
+  if(r.state==='bootstrap'){ /* first admin: no access list yet and Surawat signed in → create it with him as admin */
+    skApplyRole('admin');
+    const rec={type:'acl',users:[{email:SK_ME.email,name:SK_ME.name,role:'admin'}],updatedAt:new Date().toISOString(),by:SKACL.norm(SK_ME.email)};
+    try{if(DEMO)acl=rec;else{await store.save('salekpi',rec);acl=SKACL.pick(DATA.salekpi)}setTimeout(()=>toast('เริ่มใช้ระบบสิทธิ์แล้ว · คุณเป็นผู้ดูแลระบบคนแรก'),300)}
+    catch(e){acl=null;SKACL.notice('<b>สร้างรายชื่อผู้ใช้ไม่สำเร็จ</b> · '+esc(e.message)+' · ลองเปิดหน้า “จัดการผู้ใช้” แล้วบันทึกอีกครั้ง')}
+    r={state:'ok',role:'admin'};
+  }
+  SK_ACL=acl;
+  if(r.state==='denied'){isIT=false;SKACL.user(null);mode='denied';render();return false}
+  skApplyRole(r.role);
+  /* FALLBACK (no access list yet): everyone is let in as before, with this notice */
+  if(r.state==='unset')SKACL.notice('<b>ระบบยังไม่ได้ตั้งค่าสิทธิ์</b> · ตอนนี้ทุกคนในบริษัทเข้าใช้ได้ตามปกติ จนกว่าผู้ดูแลระบบจะเพิ่มรายชื่อผู้ใช้');
+  return true;
+}
+function skShowGate(){if(!window.SKACL)return;
+  if(mode==='loading')SKACL.gate('loading');
+  else if(mode==='signin')SKACL.gate('signin',{onLogin:()=>{if(DEMO){toast('โหมดทดลอง: ไม่ได้เชื่อม Microsoft จริง');skShowGate();return}return msal.loginRedirect({scopes:SCOPES})}});
+  else if(mode==='denied')SKACL.gate('denied',{email:SK_ME.email,onLogout:skLogout,onRetry:()=>location.reload()});
+  else SKACL.gate('err',{msg:errMsg,onRetry:()=>location.reload(),onLogout:account?skLogout:null})}
+function skLogout(){
+  if(skDirty&&$('sheet').classList.contains('on')&&!confirm('มีข้อมูลที่ยังไม่บันทึก ต้องการออกจากระบบหรือไม่?'))return;
+  if(mode==='ready'&&!confirm('ออกจากระบบ Sale Center?'))return;
+  skDirty=false;
+  if(DEMO){const u=new URL(location.href);u.searchParams.set('role','signin');location.replace(u.toString());return}
+  msal.logoutRedirect({account,postLogoutRedirectUri:location.origin+location.pathname})}
+const skDom=()=>document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
 async function boot(){
-  if(DEMO){lists={'Sale KPI':'demo'};me='ทดลอง (demo)';mode='ready';await ensureSale();render();return}
+  await skDom(); /* the shared SKACL helpers are defined by the navigation script, which runs after this one */
+  if(DEMO){
+    const q=new URLSearchParams(location.search);SK_DEMO=q.get('role')||(q.get('gate')==='signin'?'signin':'admin');if(!SK_DEMO_OPTS.some(o=>o[0]===SK_DEMO))SK_DEMO='admin';
+    SKACL.demo(SK_DEMO,SK_DEMO_OPTS,v=>{const u=new URL(location.href);u.searchParams.delete('gate');u.searchParams.set('role',v);location.replace(u.toString())});
+    if(SK_DEMO==='signin'){mode='signin';render();return}
+    SK_ME={...SK_DEMO_WHO[SK_DEMO]};me=SK_ME.name+' (demo)';
+    lists={'Sale KPI':'demo'};await ensureSale();
+    if(!await skAuth())return;
+    mode='ready';render();return}
+  render();
   try{
     msal=new window.msal.PublicClientApplication({auth:{clientId:CFG.clientId,authority:'https://login.microsoftonline.com/'+CFG.tenantId,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
     await msal.handleRedirectPromise().catch(()=>{});
     account=msal.getActiveAccount()||msal.getAllAccounts()[0]||null;
     if(!account){mode='signin';render();return}
-    msal.setActiveAccount(account);me=account.name||account.username;
+    msal.setActiveAccount(account);me=account.name||account.username;SK_ME={email:account.username||'',name:account.name||''};
     const u=new URL(CFG.siteUrl);siteId=(await g(`/sites/${u.hostname}:${u.pathname}`)).id;
     let next=`/sites/${siteId}/lists?$select=id,displayName&$top=200`;
     while(next){const r=await g(next);r.value.forEach(l=>lists[l.displayName]=l.id);next=r['@odata.nextLink']}
-    mode='ready';await ensureSale();render();
+    await ensureSale();
+    if(!await skAuth())return;
+    mode='ready';render();
   }catch(e){errMsg=e.message;mode='err';render()}
+}
+
+/* ===== จัดการผู้ใช้ (#users · admin only) ===== */
+let SK_UEDIT=null,SK_UROLE='sale',SK_UF='';
+const SK_RDESC={admin:'ทุกอย่าง + จัดการผู้ใช้',sale:'ใช้งานปกติ บันทึก ส่งเมล/Teams',viewer:'ดูได้อย่างเดียว แก้ไขหรือส่งไม่ได้'};
+const skEmailOK=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+async function skAclSave(users,msg){
+  const rec={...(SK_ACL||{}),type:'acl',users,updatedAt:new Date().toISOString(),by:SKACL.norm(SK_ME.email)};
+  if(DEMO)SK_ACL=rec;else{await store.save('salekpi',rec);SK_ACL=SKACL.pick(DATA.salekpi)||rec}
+  SKACL.notice(null);toast(msg);renderUsers()}
+async function skPeople(q){
+  if(DEMO){const s=q.toLowerCase();return SK_DEMO_DIR.filter(p=>(p.name+' '+p.email).toLowerCase().includes(s))}
+  let t;try{t=(await msal.acquireTokenSilent({scopes:['User.ReadBasic.All'],account})).accessToken}catch(e){const x=new Error('consent');x.consent=true;throw x}
+  const s=q.replace(/["\\]/g,'');
+  const r=await fetch('https://graph.microsoft.com/v1.0/users?$search='+encodeURIComponent(`"displayName:${s}" OR "mail:${s}"`)+'&$select=displayName,mail,userPrincipalName,jobTitle&$top=8',{headers:{Authorization:'Bearer '+t,ConsistencyLevel:'eventual'}});
+  if(!r.ok)throw new Error('ค้นหาไม่สำเร็จ (HTTP '+r.status+')');
+  return (await r.json()).value.map(u=>({name:u.displayName||'',email:u.mail||u.userPrincipalName||'',title:u.jobTitle||''})).filter(u=>u.email)}
+function renderUsers(){const M=$('main');
+  if(SKACL.role()!=='admin'){M.innerHTML='<div class="empty">หน้านี้สำหรับผู้ดูแลระบบเท่านั้น</div>';return}
+  const meE=SKACL.norm(SK_ME.email),U=(SK_ACL&&SK_ACL.users)||[];
+  const ord={admin:0,sale:1,viewer:2},L=U.slice().sort((a,b)=>(ord[a.role]??3)-(ord[b.role]??3)||String(a.name||a.email).localeCompare(String(b.name||b.email),'th'));
+  const ed=SK_UEDIT?U.find(x=>SKACL.norm(x.email)===SK_UEDIT):null;if(SK_UEDIT&&!ed)SK_UEDIT=null;
+  const cnt=k=>U.filter(x=>x.role===k).length;
+  const f=SK_UF.trim().toLowerCase(),shown=f?L.filter(x=>(x.name+' '+x.email).toLowerCase().includes(f)):L;
+  M.innerHTML=`${!SK_ACL?'<div class="skus-warn"><b>ยังไม่มีรายชื่อผู้ใช้</b> ตอนนี้ทุกคนในบริษัทเข้าใช้ได้ · เมื่อบันทึกรายชื่อแล้ว เฉพาะคนในรายชื่อเท่านั้นที่เข้าได้</div>':''}
+  <section class="skus-card" id="u_form" aria-labelledby="u_fh">
+    <h2 id="u_fh">${ed?'แก้ไขผู้ใช้':'เพิ่มผู้ใช้'}</h2>
+    ${ed?'':`<div class="skus-f skus-search"><label for="u_q">ค้นหาคนในบริษัท</label><input id="u_q" type="search" placeholder="พิมพ์ชื่อหรืออีเมล อย่างน้อย 2 ตัวอักษร" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-controls="u_res"><div class="skus-res" id="u_res" hidden></div></div>`}
+    <div class="skus-grid">
+      <div class="skus-f"><label for="u_email">อีเมล</label><input id="u_email" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="name@unboffice.onmicrosoft.com" value="${esc(ed?ed.email:'')}" ${ed?'readonly':''}></div>
+      <div class="skus-f"><label for="u_name">ชื่อที่แสดง</label><input id="u_name" autocomplete="off" placeholder="ชื่อ นามสกุล" value="${esc(ed?ed.name||'':'')}"></div>
+    </div>
+    <fieldset class="skus-roles"><legend>สิทธิ์</legend>${['admin','sale','viewer'].map(k=>`<label class="skus-role"><input type="radio" name="u_role" value="${k}" ${(ed?ed.role:SK_UROLE)===k?'checked':''}><span><b><i class="nvrole r-${k}">${SKACL.ROLES[k]}</i></b><small>${SK_RDESC[k]}</small></span></label>`).join('')}</fieldset>
+    <div class="skus-acts"><button type="button" class="skus-btn pri" id="u_save">${ed?'บันทึกการแก้ไข':'เพิ่มผู้ใช้'}</button>${ed?'<button type="button" class="skus-btn" id="u_cancel">ยกเลิก</button>':''}</div>
+  </section>
+  <div class="skus-head"><h2>ผู้ใช้ทั้งหมด <span>${U.length}</span></h2><span class="skus-sum">ผู้ดูแล ${cnt('admin')} · Sale ${cnt('sale')} · ดูอย่างเดียว ${cnt('viewer')}</span></div>
+  ${U.length>6?`<div class="skus-f" style="margin-bottom:10px"><label for="u_f" class="sr">กรองรายชื่อ</label><input id="u_f" type="search" placeholder="กรองรายชื่อ" value="${esc(SK_UF)}" autocomplete="off"></div>`:''}
+  <ul class="skus-list">${shown.map(x=>{const e=SKACL.norm(x.email),self=e===meE;return `<li class="skus-row${SKACL.norm(SK_UEDIT||'')===e?' on':''}"><span class="nvav" aria-hidden="true">${esc(SKACL.initial(x.name,x.email))}</span><span class="skus-who"><b>${esc(x.name||x.email)}${self?' <em>(คุณ)</em>':''}</b><small>${esc(x.email)}</small></span><span class="nvrole r-${esc(x.role)}">${esc(SKACL.ROLES[x.role]||x.role)}</span><span class="skus-ra"><button type="button" class="skus-btn sm" data-uedit="${esc(e)}" aria-label="แก้ไข ${esc(x.name||x.email)}">แก้ไข</button><button type="button" class="skus-btn sm bad" data-udel="${esc(e)}" aria-label="ลบ ${esc(x.name||x.email)}" ${self?'disabled title="ลบบัญชีตัวเองไม่ได้"':''}>ลบ</button></span></li>`}).join('')||'<li class="skus-empty">ไม่พบผู้ใช้</li>'}</ul>
+  <p class="skus-note">การจำกัดสิทธิ์นี้ทำงานในหน้าเว็บ (ซ่อนปุ่มและกันการบันทึกจากหน้านี้) · ถ้าต้องการล็อกข้อมูลจริง ต้องตั้งสิทธิ์ที่ SharePoint list “Sale KPI” ด้วย</p>`;
+  const role=()=>(document.querySelector('input[name=u_role]:checked')||{}).value||'sale';
+  document.querySelectorAll('input[name=u_role]').forEach(r=>r.onchange=()=>{if(!SK_UEDIT)SK_UROLE=role()});
+  if($('u_f'))$('u_f').oninput=e=>{SK_UF=e.target.value;const p=e.target.selectionStart;renderUsers();const n=$('u_f');n.focus();n.setSelectionRange(p,p)};
+  if($('u_cancel'))$('u_cancel').onclick=()=>{SK_UEDIT=null;renderUsers()};
+  document.querySelectorAll('[data-uedit]').forEach(b=>b.onclick=()=>{SK_UEDIT=b.dataset.uedit;renderUsers();$('u_form').scrollIntoView({block:'start',behavior:'smooth'});$('u_name').focus({preventScroll:true})});
+  document.querySelectorAll('[data-udel]').forEach(b=>b.onclick=async()=>{const e=b.dataset.udel,x=U.find(y=>SKACL.norm(y.email)===e);if(!x)return;
+    if(e===meE){toast('ลบบัญชีตัวเองไม่ได้');return}
+    if(x.role==='admin'&&cnt('admin')<=1){toast('ต้องมีผู้ดูแลระบบอย่างน้อย 1 คน');return}
+    if(!confirm(`ลบ “${x.name||x.email}” (${x.email}) ออกจากรายชื่อผู้ใช้?\nคนนี้จะเข้าใช้ Sale Center ไม่ได้อีก`))return;
+    b.disabled=true;try{if(SKACL.norm(SK_UEDIT||'')===e)SK_UEDIT=null;await skAclSave(U.filter(y=>SKACL.norm(y.email)!==e),'ลบผู้ใช้แล้ว')}catch(err){b.disabled=false;toast('ลบไม่สำเร็จ: '+err.message)}});
+  $('u_save').onclick=async()=>{const b=$('u_save');const email=$('u_email').value.trim(),name=$('u_name').value.trim(),r=role(),e=SKACL.norm(email);
+    if(!skEmailOK(email)){toast('ใส่อีเมลให้ถูกต้อง');$('u_email').focus();return}
+    let next;
+    if(ed){if(e===meE&&r!=='admin'){toast('เปลี่ยนสิทธิ์ของตัวเองไม่ได้ (กันล็อกตัวเองออก)');return}
+      if(ed.role==='admin'&&r!=='admin'&&cnt('admin')<=1){toast('ต้องมีผู้ดูแลระบบอย่างน้อย 1 คน');return}
+      next=U.map(y=>SKACL.norm(y.email)===e?{...y,name,role:r}:y)}
+    else{if(U.some(y=>SKACL.norm(y.email)===e)){toast('มีอีเมลนี้ในรายชื่อแล้ว');return}
+      next=[...U,{email,name,role:r}];
+      if(!SK_ACL&&!next.some(y=>SKACL.norm(y.email)===meE))next.unshift({email:SK_ME.email,name:SK_ME.name,role:'admin'})}
+    b.disabled=true;try{const was=!!ed;SK_UEDIT=null;SK_UROLE='sale';await skAclSave(next,was?'บันทึกการแก้ไขแล้ว':'เพิ่มผู้ใช้แล้ว');if(was&&e===meE){SK_ME.name=name||SK_ME.name;skApplyRole('admin')}}catch(err){b.disabled=false;toast('บันทึกไม่สำเร็จ: '+err.message)}};
+  const q=$('u_q');if(q){let tm=0,seq=0;const res=$('u_res');
+    const paint=(html)=>{res.innerHTML=html;res.hidden=!html};
+    q.oninput=()=>{clearTimeout(tm);const v=q.value.trim();if(v.length<2){paint('');return}
+      tm=setTimeout(async()=>{const my=++seq;paint('<div class="skus-rmsg">กำลังค้นหา…</div>');
+        try{const P=await skPeople(v);if(my!==seq)return;
+          paint(P.length?P.map((p,i)=>{const on=U.some(y=>SKACL.norm(y.email)===SKACL.norm(p.email));return `<button type="button" class="skus-pick" data-pick="${i}" ${on?'disabled':''}><span class="nvav" aria-hidden="true">${esc(SKACL.initial(p.name,p.email))}</span><span class="skus-who"><b>${esc(p.name)}</b><small>${esc(p.email)}${p.title?' · '+esc(p.title):''}</small></span>${on?'<em>มีแล้ว</em>':''}</button>`}).join(''):'<div class="skus-rmsg">ไม่พบชื่อนี้ · พิมพ์อีเมลและชื่อเองด้านล่างได้</div>');
+          res.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{const p=P[+x.dataset.pick];$('u_email').value=p.email;$('u_name').value=p.name;q.value='';paint('');$('u_save').focus()})}
+        catch(err){if(my!==seq)return;
+          if(err.consent){paint('<div class="skus-rmsg">ต้องอนุญาตให้ค้นหารายชื่อในบริษัทก่อน <button type="button" class="skus-btn sm" id="u_consent">อนุญาต</button><br>หรือพิมพ์อีเมลและชื่อเองด้านล่าง</div>');$('u_consent').onclick=()=>msal.acquireTokenRedirect({scopes:['User.ReadBasic.All'],account})}
+          else paint('<div class="skus-rmsg">'+esc(err.message)+' · พิมพ์อีเมลและชื่อเองด้านล่างได้</div>')}},300)}}
 }
 
 /* ===== Mail Sale Center (list 'Sale KPI' · type 'cm' = เมลที่บันทึก, 'cmcfg' = ตั้งค่า) ===== */
@@ -887,8 +1283,8 @@ const CM_GROUPS0=[
   {id:'19:1b5a6a243e7547f8b16ebad681249a20@thread.v2',name:'Messenger and More'}];
 const CM_DIR='Customer Requests';
 let CM_IN=null,CM_ERR='',CM_BUSY=false,CM_CHECKED=0,CM_SCAN=0;
-let CM_PF='',CM_QUERY='',CM_STATUS='',CM_LIMIT=50;const CM_F={};
-const cmCfg=()=>(DATA.salekpi||[]).find(r=>r.type==='cmcfg')||{type:'cmcfg',senders:[],to:[],cc:[],groups:CM_GROUPS0.slice(),days:30};
+let CM_PF='',CM_QUERY='',CM_STATUS='',CM_OFF=0;const CM_PAGE=50,CM_F={};
+const cmCfg=()=>(DATA.salekpi||[]).find(r=>r.type==='cmcfg')||(CM_DEMO_ON()?cmDemoCfg():{type:'cmcfg',senders:[],to:[],cc:[],groups:CM_GROUPS0.slice(),days:30});
 const cmRecs=()=>(DATA.salekpi||[]).filter(r=>r.type==='cm');
 const cmRec=id=>cmRecs().find(r=>r.msgId===id);
 const cmAddrs=s=>[...new Set(String(s||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(x=>/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(x)))];
@@ -897,7 +1293,7 @@ const cmBook=s=>{const out=[];for(const ln of String(s||'').split(/\n+/)){const 
 const cmHit=(a,S)=>{a=String(a||'').toLowerCase();return S.some(x=>x.startsWith('@')?a.endsWith(x):a===x)};
 const cmDT=s=>{if(!s)return '';const d=new Date(s);return `${thDate(s.slice(0,10))} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const cmKB=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
-async function cmFetch(path,sc,opt={}){const t=await token(sc);const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body=opt.body;
+async function cmFetch(path,sc,opt={}){if(skWriteReq(opt)&&!SKACL.canWrite())throw SKACL.roError();const t=await token(sc);const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body=opt.body;
   if(opt.json){headers['Content-Type']='application/json';body=JSON.stringify(opt.json)}
   const r=await fetch(path.startsWith('http')?path:'https://graph.microsoft.com/v1.0'+path,{method:opt.method||'GET',headers,body});
   if(!r.ok){let m='';try{m=JSON.parse(await r.text()).error.message}catch(_){};const e=new Error(m||('Graph '+r.status));e.status=r.status;throw e}
@@ -910,6 +1306,7 @@ const cmFrom=m=>m.from?.emailAddress||{};
 async function cmRefresh(recent=false){
   const C=cmCfg();
   if(CM_BUSY||!C.senders.length)return;
+  if(CM_DEMO_ON()){if(!CM_IN||!CM_IN.length)CM_IN=cmDemoMail();CM_CHECKED=Date.now();CM_ERR='';if(view==='cm')renderCm();else cmBadge();return}
   CM_BUSY=true;
   const scan=CM_SCAN,started=Date.now(),cutoff=started-(C.days||30)*864e5;
   // Brief overlap across polls allows for messages that appear after the previous scan.
@@ -1003,10 +1400,10 @@ function cmNewList(){if(!CM_IN||!CM_IN.length||!DATA.salekpi)return [];const sn=
   const RD=cmRead(),recorded=new Set(cmRecs().map(r=>r.msgId));
   return CM_IN.filter(m=>m.receivedDateTime>sn&&!recorded.has(m.id)&&!RD.has(m.id))}
 function cmBadge(){const n=cmNewList().length,b=$('cm_bell');if(b){b.hidden=!n;b.querySelector('b').textContent=n;b.setAttribute('aria-label',`มีเมลใหม่ ${n} ฉบับ`)}if(window.skNavBadge)skNavBadge('cm',n)}
-function cmShowNew(){const L=cmNewList();if(!L.length)return;CM_NV=new Set(L.map(m=>m.id));CM_PF='';CM_UO=false;CM_QUERY='';CM_STATUS='';CM_LIMIT=50;
+function cmShowNew(){const L=cmNewList();if(!L.length)return;CM_NV=new Set(L.map(m=>m.id));CM_PF='';CM_UO=false;CM_QUERY='';CM_STATUS='';CM_OFF=0;
   cmSetSeen(L.reduce((a,m)=>m.receivedDateTime>a?m.receivedDateTime:a,''));if(view!=='cm'&&window.SKNAV)SKNAV.go('cm');else{renderCm();cmBadge()}window.scrollTo(0,0)}
 async function cmPoll(){
-  if(document.visibilityState!=='visible'||!account||CM_BUSY||!DATA.salekpi||!cmCfg().senders.length)return;
+  if(document.visibilityState!=='visible'||mode!=='ready'||!account||CM_BUSY||!DATA.salekpi||!cmCfg().senders.length)return;
   const overlayOpen=()=>$('sheet').classList.contains('on')||$('cm_sender_dialog')?.open;
   if(overlayOpen())return;
   try{await msal.acquireTokenSilent({scopes:['Mail.Read'],account})}catch(_){return}
@@ -1030,7 +1427,7 @@ function cmChooseSender(options,total,focusSearch){
   const items=[{value:'',name:'ผู้ส่งทั้งหมด',count:total},...options];
   const apply=value=>{
     CM_PF=value;
-    CM_LIMIT=50;
+    CM_OFF=0;
     dialog.close();
     renderCm();
     $('cm_sender_open')?.focus({preventScroll:true});
@@ -1072,19 +1469,87 @@ function cmChooseSender(options,total,focusSearch){
   dialog.showModal();
 }
 
-function renderCm(){
+/* ---- Gmail-style list (layout only; data, filters and read state are the same as before) ---- */
+const CM_SVG={
+  search:'<path d="m21 21-4.3-4.3"/><circle cx="11" cy="11" r="7"/>',
+  refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.4 7a7.5 7.5 0 0 1 12.5-1.1L20 9M4 15l2.1 3.1A7.5 7.5 0 0 0 18.6 17"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+  dot:'<circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',
+  tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+  status:'<circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/>',
+  read:'<path d="M3 9.5 12 4l9 5.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m3 9.5 9 6 9-6"/>',
+  open:'<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+  clip:'<path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/>',
+  back:'<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+  prev:'<path d="m15 18-6-6 6-6"/>',next:'<path d="m9 18 6-6-6-6"/>',
+  people:'<circle cx="11" cy="8" r="4"/><path d="M3.5 20a7.5 7.5 0 0 1 15 0"/>',
+  summary:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
+  fwd:'<path d="m15 5 6 6-6 6"/><path d="M21 11H10a6 6 0 0 0-6 6v2"/>',
+  teams:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+};
+const cmI=(n,s=20)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CM_SVG[n]}</svg>`;
+/* short date like Gmail: time today, "30 พ.ย." this year, otherwise d/m/yy (พ.ศ.) */
+const cmShort=s=>{if(!s)return '';const d=new Date(s),n=new Date();const hm=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  if(d.toDateString()===n.toDateString())return hm;if(d.getFullYear()===n.getFullYear())return `${d.getDate()} ${TH_M[d.getMonth()]}`;return `${d.getDate()}/${d.getMonth()+1}/${String(d.getFullYear()+543).slice(2)}`};
+const cmInitial=s=>{const t=String(s||'?').replace(/^[^\p{L}\p{N}]+/u,'');return (t[0]||'?').toUpperCase()};
+const cmHue=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))%360;return h};
+let CM_OPEN=null,CM_DIRTY=false,CM_CUR=0,CM_LISTY=0,CM_VIS=[];const CM_SEL=new Set();
+function cmGo(id){CM_LISTY=window.scrollY;CM_OPEN=id;CM_DIRTY=false;renderCm();window.scrollTo(0,0)}
+function cmBack(){
+  if(CM_DIRTY&&!confirm('ยังไม่ได้บันทึกการแก้ไขในเมลนี้ ต้องการกลับไปที่รายการเมลหรือไม่?'))return;
+  const id=CM_OPEN;CM_OPEN=null;CM_DIRTY=false;
+  if($('sheet').classList.contains('on'))closeSheet();
+  renderCm();
+  window.scrollTo(0,CM_LISTY);
+  const row=id&&document.querySelector(`[data-open="${CSS.escape(id)}"]`);
+  if(row){CM_CUR=Math.max(0,CM_VIS.indexOf(id));cmCursor(false);row.focus({preventScroll:true})}
+}
+function cmCursor(focus=true){
+  const rows=[...document.querySelectorAll('#cm_rows .gm-row')];
+  if(!rows.length)return;
+  CM_CUR=Math.max(0,Math.min(CM_CUR,rows.length-1));
+  rows.forEach((r,i)=>r.classList.toggle('cur',i===CM_CUR));
+  if(focus){const b=rows[CM_CUR].querySelector('.gm-open');b.focus({preventScroll:true});rows[CM_CUR].scrollIntoView({block:'nearest'})}
+}
+document.addEventListener('keydown',e=>{
+  if(view!=='cm'||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target;
+  if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=""],[contenteditable=true]'))return;
+  if($('sheet').classList.contains('on')||document.querySelector('dialog[open]'))return;
+  if(CM_OPEN){
+    if((e.key==='u'||e.key==='Escape')&&$('cm_reader')){e.preventDefault();cmBack()}
+    return;
+  }
+  if(!$('cm_rows'))return;
+  if(e.key==='/'){e.preventDefault();$('cm_q').focus();$('cm_q').select();return}
+  const rows=document.querySelectorAll('#cm_rows .gm-row');
+  if(!rows.length)return;
+  if(e.key==='j'||e.key==='k'){e.preventDefault();CM_CUR+=e.key==='j'?1:-1;cmCursor();return}
+  if(e.key==='o'||(e.key==='Enter'&&!t.closest('button,a,label'))){e.preventDefault();const id=CM_VIS[CM_CUR];if(id)cmGo(id);return}
+  if(e.key==='x'){e.preventDefault();rows[Math.min(CM_CUR,rows.length-1)]?.querySelector('[data-ck]')?.click()}
+});
+
+function renderCm(force){
   const M=$('main');
   if(!lists[MODS.salekpi.list]){M.innerHTML='<div class="empty">ยังไม่มี list "Sale KPI" ใน SharePoint</div>';return}
   if(!DATA.salekpi){M.innerHTML='<div class="center"><div class="spin"></div></div>';return}
   const C=cmCfg();
-  if(!C.senders.length){M.innerHTML=`<div class="empty" style="padding:30px 10px 10px">ยังไม่ได้กำหนดอีเมลที่จะตรวจ</div><button class="mtcta" id="cm_set"><span style="font-size:24px">⚙️</span><span><b>ตั้งค่าอีเมลที่จะตรวจ</b><small>ใส่อีเมลหรือโดเมน ผู้รับ Mail, cc และกลุ่ม Teams</small></span>${CHEV}</button>`;$('cm_set').onclick=cmSettings;return}
+  if(!C.senders.length){CM_OPEN=null;M.innerHTML=`<div class="empty" style="padding:30px 10px 10px">ยังไม่ได้กำหนดอีเมลที่จะตรวจ</div><button class="mtcta" id="cm_set"><span style="font-size:24px">⚙️</span><span><b>ตั้งค่าอีเมลที่จะตรวจ</b><small>ใส่อีเมลหรือโดเมน ผู้รับ Mail, cc และกลุ่ม Teams</small></span>${CHEV}</button>`;$('cm_set').onclick=cmSettings;return}
+  if(CM_OPEN){
+    /* reading view is open: keep the user's edits; background refreshes only update the badge */
+    if(!force&&$('cm_reader')?.dataset.id===CM_OPEN){cmBadge();return}
+    cmOpen(CM_OPEN);
+    return;
+  }
   if(CM_IN===null){
     M.innerHTML='<div class="center" role="status"><div class="spin"></div><div style="margin-top:10px">กำลังตรวจเมล…</div></div>';
     if(!CM_BUSY)cmRefresh();
     return;
   }
   const active=document.activeElement;
-  const focused=M.contains(active)&&['cm_q','cm_status','cm_uo','cm_all','cm_sender_open'].includes(active.id)?active.id:'';
+  const focused=M.contains(active)&&['cm_q','cm_ref','cm_ref2','cm_all','cm_sender_open','cm_selall'].includes(active.id)?active.id:'';
   const selection=focused==='cm_q'?[active.selectionStart,active.selectionEnd]:null;
   const inbox=new Set(CM_IN.map(m=>m.id)),RD=cmRead(),records=new Map();
   for(const r of cmRecs()){if(!records.has(r.msgId))records.set(r.msgId,r)}
@@ -1093,7 +1558,7 @@ function renderCm(){
     C.senders.find(p=>p.startsWith('@')&&cmHit(from.address,[p]))||'';
   const senderLabel=(from,p)=>SN[String(from.address||'').toLowerCase()]||SN[p]||from.name||from.address||'';
   const rows=CM_IN.map(m=>({id:m.id,subject:m.subject,from:cmFrom(m),at:m.receivedDateTime,att:m.hasAttachments,pre:m.bodyPreview,r:records.get(m.id)}))
-    .concat([...records.values()].filter(r=>!inbox.has(r.msgId)).map(r=>({id:r.msgId,subject:r.subject,from:{name:r.fromName,address:r.from},at:r.received,att:(r.files||[]).length,r})))
+    .concat([...records.values()].filter(r=>!inbox.has(r.msgId)).map(r=>({id:r.msgId,subject:r.subject,from:{name:r.fromName,address:r.from},at:r.received,att:(r.files||[]).length,pre:r.sum?.detail||'',r})))
     .sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
   const senderNames=new Map();
   for(const x of rows){
@@ -1105,97 +1570,170 @@ function renderCm(){
     x.search=cmSearchText([x.title,x.subject,x.senderLabel,x.from.name,x.from.address,x.pre,x.r?.sum?.cust,x.r?.sum?.detail].join(' '));
     if(x.sender&&x.from.name&&x.from.name.toLowerCase()!==x.sender&&!senderNames.has(x.sender))senderNames.set(x.sender,x.from.name);
   }
+  for(const id of [...CM_SEL])if(!rows.some(x=>x.id===id))CM_SEL.delete(id);
   if(CM_PF&&!C.senders.includes(CM_PF))CM_PF='';
   const lab=p=>SN[p]||(p.startsWith('@')?p:senderNames.get(p)||p.split('@')[0]);
   const NL=cmNewList(),ncnt=new Map();
   for(const m of NL){const p=sender(cmFrom(m));ncnt.set(p,(ncnt.get(p)||0)+1)}
   const nline=[...ncnt].sort((a,b)=>b[1]-a[1]).map(([p,n])=>`${esc(p?lab(p):'ผู้ส่งอื่น')} ${n} ฉบับ`).join('<br>');
   const banner=NL.length&&!CM_NV?`<div class="cmnew" role="status"><p class="cmnt">มีเมลใหม่ ${NL.length} ฉบับ</p><p class="cmns">${nline}</p><button type="button" class="cmnb" id="cm_new">ดูเมลใหม่</button></div>`:'';
-  M.innerHTML=`${banner}<button class="mtcta cmrefresh" id="cm_ref" ${CM_BUSY?'disabled':''} style="margin:14px 0 8px!important"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.4 7a7.5 7.5 0 0 1 12.5-1.1L20 9M4 15l2.1 3.1A7.5 7.5 0 0 0 18.6 17"/></svg><span><b>${CM_BUSY?'กำลังตรวจเมล…':'ตรวจเมลใหม่'}</b></span></button>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 2px;font-size:14px;color:var(--sub)"><span><b style="color:var(--ink)">ยังไม่อ่าน ${rows.filter(x=>x.un).length}</b> · ยังไม่บันทึก ${rows.filter(x=>!x.r).length} รายการ</span><button id="cm_set" style="color:var(--acc);font-size:14px;font-weight:600;white-space:nowrap">⚙️ ตั้งค่า</button></div>
+  const unreadAll=rows.filter(x=>x.un).length;
+  M.innerHTML=`<div class="gm" id="cm_gm">${banner}
+    <div class="gm-top">
+      <label class="gm-search">${cmI('search')}<input type="search" id="cm_q" aria-label="ค้นหาเมล" placeholder="ค้นหาเมล: ผู้ส่ง หัวเรื่อง หรือข้อความ" value="${esc(CM_QUERY)}" autocomplete="off" enterkeyhint="search"><kbd class="gm-kbd" aria-hidden="true">/</kbd></label>
+      <button type="button" class="gm-tbtn" id="cm_ref" ${CM_BUSY?'disabled':''}>${cmI('refresh',18)}<b>${CM_BUSY?'กำลังตรวจเมล…':'ตรวจเมลใหม่'}</b></button>
+      <button type="button" class="gm-ib gm-only-m" id="cm_set_m" aria-label="ตั้งค่าเมล">${cmI('gear')}</button>
+    </div>
     ${CM_ERR?`<div class="vpnote" role="status" style="color:var(--bad)">ตรวจเมลไม่สำเร็จ: ${esc(CM_ERR)} · กดตรวจเมลใหม่เพื่อลองอีกครั้ง</div>`:''}
     ${CM_NV?`<div class="cmnvb"><span><b>เมลใหม่ ${rows.filter(x=>CM_NV.has(x.id)).length} ฉบับ</b></span><button type="button" class="cmbtn" id="cm_nvx" style="flex:none">ดูทั้งหมด</button></div>`:''}
-    <div class="cmfilters">
-      <input type="search" id="cm_q" aria-label="ค้นหาเมล" placeholder="ค้นหาหัวเรื่อง ผู้ส่ง หรือข้อความ" value="${esc(CM_QUERY)}" autocomplete="off">
-      <select id="cm_status" aria-label="กรองตามสถานะ"><option value="">สถานะทั้งหมด</option>${Object.entries(CM_STATES).map(([key,[label]])=>`<option value="${key}">${label}</option>`).join('')}</select>
-    </div>
-    <div class="cmtools"><button class="cmbtn" id="cm_all" disabled>อ่านทั้งหมด</button><button class="cmbtn" id="cm_uo" aria-pressed="${CM_UO}">เฉพาะยังไม่อ่าน</button></div>
-    ${!CM_NV&&C.senders.length>1?`<div class="cm-sender-bar">
-      <button type="button" class="cmbtn cm-sender-trigger" id="cm_sender_open" aria-haspopup="dialog">
-        <span class="cm-sender-current" id="cm_sender_current"></span><span class="cm-sender-number" id="cm_sender_count"></span>
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button><button type="button" class="cmbtn cm-sender-reset" id="cm_sender_reset" ${CM_PF?'':'hidden'}>ดูทุกผู้ส่ง</button>
-    </div>`:''}<p class="cmcount" id="cm_count" role="status"></p><div id="cm_rows"></div>`;
-  $('cm_status').value=CM_STATUS;
+    <div class="gm-body">
+      <nav class="gm-rail" id="cm_rail" aria-label="กล่องจดหมายและป้ายผู้ส่ง">
+        <button type="button" class="gm-lab" id="cm_box_all">${cmI('inbox')}<span class="gm-ln">กล่องจดหมาย</span><span class="gm-lc" id="cm_cnt_all">${unreadAll||''}</span></button>
+        <button type="button" class="gm-lab" id="cm_uo">${cmI('dot')}<span class="gm-ln">ยังไม่อ่าน</span><span class="gm-lc">${unreadAll||''}</span></button>
+        <h3 class="gm-rh">สถานะ</h3>
+        ${Object.entries(CM_STATES).map(([key,[label]])=>`<button type="button" class="gm-lab" data-st="${key}">${cmI('status')}<span class="gm-ln">${label}</span><span class="gm-lc" data-stc="${key}"></span></button>`).join('')}
+        ${C.senders.length>1?`<h3 class="gm-rh">ผู้ส่ง</h3>
+        ${C.senders.map(p=>`<button type="button" class="gm-lab" data-pf="${esc(p)}" title="${esc(p)}"><span class="gm-sw" style="--h:${cmHue(p)}" aria-hidden="true"></span><span class="gm-ln">${esc(lab(p))}</span><span class="gm-lc" data-pfc="${esc(p)}"></span></button>`).join('')}
+        <button type="button" class="gm-lab gm-more" id="cm_sender_open" aria-haspopup="dialog">${cmI('search',18)}<span class="gm-ln">ค้นหาผู้ส่ง…</span></button>`:''}
+        <button type="button" class="gm-lab gm-set" id="cm_set">${cmI('gear')}<span class="gm-ln">ตั้งค่าเมล</span></button>
+      </nav>
+      <section class="gm-main" aria-label="รายการเมล">
+        <div class="gm-bar" role="toolbar" aria-label="จัดการเมลที่เลือก">
+          <label class="gm-ck"><input type="checkbox" id="cm_selall" aria-label="เลือกเมลทั้งหมดในหน้านี้"></label>
+          <button type="button" class="gm-ib" id="cm_ref2" aria-label="ตรวจเมลใหม่" title="ตรวจเมลใหม่" ${CM_BUSY?'disabled':''}>${cmI('refresh',18)}</button>
+          <button type="button" class="gm-tbtn" id="cm_all" disabled>${cmI('read',18)}<span id="cm_all_t">ทำเป็นอ่านแล้ว</span></button>
+          <span class="gm-sp"></span>
+          <span class="gm-count" id="cm_count" role="status"></span>
+          <button type="button" class="gm-ib" id="cm_prev" aria-label="หน้าก่อนหน้า" title="ใหม่กว่า">${cmI('prev',18)}</button>
+          <button type="button" class="gm-ib" id="cm_next" aria-label="หน้าถัดไป" title="เก่ากว่า">${cmI('next',18)}</button>
+        </div>
+        <div id="cm_rows" class="gm-list" role="list" aria-label="เมล"></div>
+        <p class="gm-hint" aria-hidden="true">คีย์ลัด: j / k เลื่อน · o หรือ Enter เปิด · u หรือ Esc กลับ · / ค้นหา · x เลือก</p>
+      </section>
+    </div></div>`;
   let unread=[];
   const paint=()=>{
     const terms=cmSearchText(CM_QUERY).trim().split(/\s+/).filter(Boolean);
-    const base=rows.filter(x=>(!CM_NV||CM_NV.has(x.id))&&(!CM_UO||x.un)&&(!CM_STATUS||x.state===CM_STATUS)&&terms.every(t=>x.search.includes(t)));
+    const pre=rows.filter(x=>(!CM_NV||CM_NV.has(x.id))&&terms.every(t=>x.search.includes(t)));
+    const base=pre.filter(x=>(!CM_UO||x.un)&&(!CM_STATUS||x.state===CM_STATUS));
     const results=CM_PF?base.filter(x=>x.sender===CM_PF):base;
-    const shown=results.slice(0,CM_LIMIT);
-    unread=results.filter(x=>x.un);
+    if(CM_OFF>=results.length)CM_OFF=Math.max(0,Math.floor((results.length-1)/CM_PAGE)*CM_PAGE);
+    const shown=results.slice(CM_OFF,CM_OFF+CM_PAGE);
+    CM_VIS=shown.map(x=>x.id);
+    const chosen=shown.filter(x=>CM_SEL.has(x.id));
+    unread=(chosen.length?chosen:results).filter(x=>x.un);
     const all=$('cm_all');
     all.disabled=!unread.length;
-    all.textContent=unread.length?`อ่านทั้งหมด (${unread.length})`:'อ่านทั้งหมด';
+    $('cm_all_t').textContent=unread.length?`ทำเป็นอ่านแล้ว (${unread.length})`:'ทำเป็นอ่านแล้ว';
+    all.setAttribute('aria-label',chosen.length?`ทำเมลที่เลือกเป็นอ่านแล้ว ${unread.length} ฉบับ`:`ทำเมลที่ยังไม่อ่านทั้งหมดเป็นอ่านแล้ว ${unread.length} ฉบับ`);
+    const sa=$('cm_selall');
+    sa.checked=!!shown.length&&chosen.length===shown.length;
+    sa.indeterminate=chosen.length>0&&chosen.length<shown.length;
+    sa.disabled=!shown.length;
+    /* rail state + counts */
+    const inboxOn=!CM_UO&&!CM_STATUS&&!CM_PF;
+    $('cm_box_all').setAttribute('aria-pressed',inboxOn);
     $('cm_uo').setAttribute('aria-pressed',CM_UO);
-    const senderButton=$('cm_sender_open');
-    if(senderButton){
-      const counts=new Map();
-      for(const x of base)counts.set(x.sender,(counts.get(x.sender)||0)+1);
-      const name=CM_PF?lab(CM_PF):'ผู้ส่งทั้งหมด';
-      $('cm_sender_current').textContent=name;
-      $('cm_sender_count').textContent=results.length;
-      senderButton.setAttribute('aria-label',`กรองตามผู้ส่ง · ${name} · ${results.length} ฉบับ`);
-      senderButton.dataset.active=Boolean(CM_PF);
-      senderButton.onclick=e=>{
-        const options=C.senders.map(value=>({value,name:lab(value),count:counts.get(value)||0}))
-          .sort((a,b)=>Number(b.count>0)-Number(a.count>0)||a.name.localeCompare(b.name,'th',{numeric:true,sensitivity:'base'})||a.value.localeCompare(b.value));
-        cmChooseSender(options,base.length,e.detail===0||matchMedia('(pointer:fine)').matches);
-      };
-      const reset=$('cm_sender_reset');
-      reset.hidden=!CM_PF;
-      reset.onclick=()=>{CM_PF='';CM_LIMIT=50;paint();senderButton.focus({preventScroll:true})};
-    }
-    $('cm_count').textContent=results.length?`แสดง ${shown.length} จาก ${results.length} ฉบับ`:'';
+    for(const b of document.querySelectorAll('[data-st]')){b.setAttribute('aria-pressed',CM_STATUS===b.dataset.st)}
+    for(const s of document.querySelectorAll('[data-stc]')){const n=pre.filter(x=>(!CM_UO||x.un)&&(!CM_PF||x.sender===CM_PF)&&x.state===s.dataset.stc).length;s.textContent=n||''}
+    for(const b of document.querySelectorAll('[data-pf]')){b.setAttribute('aria-pressed',CM_PF===b.dataset.pf)}
+    for(const s of document.querySelectorAll('[data-pfc]')){const n=base.filter(x=>x.sender===s.dataset.pfc).length;s.textContent=n||''}
+    $('cm_count').textContent=results.length?`${CM_OFF+1}–${CM_OFF+shown.length} จาก ${results.length}`:'0 ฉบับ';
+    $('cm_prev').disabled=CM_OFF<=0;
+    $('cm_next').disabled=CM_OFF+CM_PAGE>=results.length;
     const dest=$('cm_rows');
     const empty=terms.length||CM_STATUS||CM_PF?'ไม่พบเมลที่ตรงกับตัวกรอง':CM_UO?'ไม่มีเมลที่ยังไม่อ่าน':CM_ERR?'ยังไม่มีผลการตรวจเมล':'ไม่พบเมลจากผู้ส่งที่กำหนดในช่วงนี้';
-    dest.innerHTML=shown.map(x=>{
+    dest.innerHTML=shown.map((x,i)=>{
       const [label,badge]=CM_STATES[x.state];
       const to=x.r?.sentTo??x.r?.to??[];
       const chats=x.r?.groups??[];
       const sentTo=[to.length?'Mail: '+to.join(', '):'',chats.length?'Teams: '+chats.join(', '):''].filter(Boolean).join(' · ');
-      return `<button type="button" class="kpca cmcard${x.un?' cmun':''}" data-cm="${esc(x.id)}"><span class="d"><span>${x.un?'<span class="cmdot"></span><span class="vh">ยังไม่อ่าน · </span>':''}${esc(x.senderLabel)} · ${esc(cmDT(x.at))}</span><span class="badge ${badge}">${label}</span></span><span class="cmttl">${esc(x.title)}</span><span class="cmmeta">${x.att?'📎 มีไฟล์แนบ · ':''}${esc(x.from.address||'')}${x.r?.sentAt&&sentTo?' · '+esc(sentTo):''}</span></button>`;
+      const sel=CM_SEL.has(x.id),who=x.senderLabel||x.from.address||'';
+      return `<div class="gm-row${x.un?' un':''}${sel?' sel':''}${i===CM_CUR?' cur':''}" role="listitem">
+        <label class="gm-ck"><input type="checkbox" data-ck="${esc(x.id)}" ${sel?'checked':''} aria-label="เลือกเมล ${esc(x.title)}"></label>
+        <button type="button" class="gm-open" data-open="${esc(x.id)}" data-i="${i}">
+          <span class="gm-av" style="--h:${cmHue(x.from.address||who)}" aria-hidden="true">${esc(cmInitial(who))}</span>
+          <span class="gm-from">${x.un?'<span class="vh">ยังไม่อ่าน · </span>':''}${esc(who)}</span>
+          <span class="gm-subj"><span class="gm-st">${esc(x.title)}</span>${x.pre?`<span class="gm-snip"> – ${esc(String(x.pre).replace(/\s+/g,' ').slice(0,180))}</span>`:''}</span>
+          <span class="gm-tags">${x.att?`<span class="gm-clip" title="มีไฟล์แนบ">${cmI('clip',16)}<span class="vh">มีไฟล์แนบ</span></span>`:''}${x.state!=='pending'?`<span class="badge ${badge}"${x.r?.sentAt&&sentTo?` title="${esc(sentTo)}"`:''}>${label}</span>`:''}</span>
+          <time class="gm-date" datetime="${esc(x.at||'')}" title="${esc(cmDT(x.at))}">${esc(cmShort(x.at))}</time>
+        </button>
+        <span class="gm-hov">${x.un?`<button type="button" class="gm-ib" data-rd="${esc(x.id)}" aria-label="ทำเมล ${esc(x.title)} เป็นอ่านแล้ว" title="ทำเป็นอ่านแล้ว">${cmI('read',18)}</button>`:''}<button type="button" class="gm-ib" data-go="${esc(x.id)}" aria-label="เปิดเมล ${esc(x.title)}" title="เปิดเมล">${cmI('open',18)}</button></span>
+      </div>`;
     }).join('')||`<div class="empty">${empty}</div>`;
-    if(shown.length<results.length){
-      dest.insertAdjacentHTML('beforeend','<button type="button" class="cmbtn" id="cm_more">แสดงเมลเพิ่มเติม</button>');
-      $('cm_more').onclick=()=>{CM_LIMIT+=50;paint();dest.querySelectorAll('[data-cm]')[shown.length]?.focus()};
-    }
-    dest.querySelectorAll('[data-cm]').forEach(c=>c.onclick=()=>cmOpen(c.dataset.cm));
+    dest.querySelectorAll('[data-open]').forEach(b=>{b.onclick=()=>{CM_CUR=+b.dataset.i;cmGo(b.dataset.open)};b.onfocus=()=>{CM_CUR=+b.dataset.i;cmCursor(false)}});
+    dest.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>cmGo(b.dataset.go));
+    dest.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{if(c.checked)CM_SEL.add(c.dataset.ck);else CM_SEL.delete(c.dataset.ck);paint();document.querySelector(`[data-ck="${CSS.escape(c.dataset.ck)}"]`)?.focus({preventScroll:true})});
+    dest.querySelectorAll('[data-rd]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await cmMarkRead([b.dataset.rd])}catch(e){toast('บันทึกสถานะการอ่านไม่สำเร็จ: '+e.message)}if(view==='cm')renderCm()});
   };
-  $('cm_ref').onclick=()=>cmRefresh();
+  const repaint=()=>{CM_OFF=0;CM_CUR=0;paint()};
+  for(const id of ['cm_ref','cm_ref2'])$(id).onclick=()=>cmRefresh();
   if($('cm_new'))$('cm_new').onclick=cmShowNew;
-  if($('cm_nvx'))$('cm_nvx').onclick=()=>{CM_NV=null;CM_LIMIT=50;renderCm()};
+  if($('cm_nvx'))$('cm_nvx').onclick=()=>{CM_NV=null;CM_OFF=0;renderCm()};
   if($('cm_bell'))$('cm_bell').onclick=cmShowNew;
   cmBadge();
-  $('cm_set').onclick=cmSettings;
-  $('cm_q').oninput=e=>{CM_QUERY=e.target.value;CM_LIMIT=50;paint()};
-  $('cm_status').onchange=e=>{CM_STATUS=e.target.value;CM_LIMIT=50;paint()};
-  $('cm_uo').onclick=()=>{CM_UO=!CM_UO;CM_LIMIT=50;paint()};
+  $('cm_set').onclick=$('cm_set_m').onclick=cmSettings;
+  $('cm_q').oninput=e=>{CM_QUERY=e.target.value;repaint()};
+  $('cm_q').onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing){if(CM_QUERY){CM_QUERY='';e.target.value='';repaint()}else e.target.blur();e.preventDefault()}
+    else if(e.key==='Enter'||e.key==='ArrowDown'){if(document.querySelector('#cm_rows .gm-row')){e.preventDefault();CM_CUR=0;cmCursor()}}};
+  $('cm_box_all').onclick=()=>{CM_UO=false;CM_STATUS='';CM_PF='';repaint()};
+  $('cm_uo').onclick=()=>{CM_UO=!CM_UO;repaint()};
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{CM_STATUS=CM_STATUS===b.dataset.st?'':b.dataset.st;repaint()});
+  document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{CM_PF=CM_PF===b.dataset.pf?'':b.dataset.pf;repaint()});
+  if($('cm_sender_open'))$('cm_sender_open').onclick=e=>{
+    const terms=cmSearchText(CM_QUERY).trim().split(/\s+/).filter(Boolean);
+    const base=rows.filter(x=>(!CM_NV||CM_NV.has(x.id))&&(!CM_UO||x.un)&&(!CM_STATUS||x.state===CM_STATUS)&&terms.every(t=>x.search.includes(t)));
+    const counts=new Map();for(const x of base)counts.set(x.sender,(counts.get(x.sender)||0)+1);
+    const options=C.senders.map(value=>({value,name:lab(value),count:counts.get(value)||0}))
+      .sort((a,b)=>Number(b.count>0)-Number(a.count>0)||a.name.localeCompare(b.name,'th',{numeric:true,sensitivity:'base'})||a.value.localeCompare(b.value));
+    cmChooseSender(options,base.length,e.detail===0||matchMedia('(pointer:fine)').matches);
+  };
+  $('cm_selall').onchange=e=>{for(const id of CM_VIS){if(e.target.checked)CM_SEL.add(id);else CM_SEL.delete(id)}paint();$('cm_selall').focus({preventScroll:true})};
+  $('cm_prev').onclick=()=>{CM_OFF=Math.max(0,CM_OFF-CM_PAGE);CM_CUR=0;paint();window.scrollTo(0,0)};
+  $('cm_next').onclick=()=>{CM_OFF+=CM_PAGE;CM_CUR=0;paint();window.scrollTo(0,0)};
   $('cm_all').onclick=async()=>{
-    const n=unread.length;
+    const ids=unread.map(x=>x.id),n=ids.length;
     if(!n)return;
     $('cm_all').disabled=true;
     try{
-      await cmMarkRead(unread.map(x=>x.id));
+      await cmMarkRead(ids);
+      for(const id of ids)CM_SEL.delete(id);
       toast(`ทำเครื่องหมายอ่านแล้ว ${n} เมล`);
     }catch(e){toast('บันทึกสถานะการอ่านไม่สำเร็จ: '+e.message)}
     if(view==='cm')renderCm();
   };
   paint();
-  if(focused){
+  if(focused&&$(focused)){
     $(focused).focus({preventScroll:true});
     if(selection)$(focused).setSelectionRange(...selection);
   }
+}
+
+
+/* ---- demo only (?demo, never signed in): fake mail kept in memory so the inbox can be tried ---- */
+const CM_DEMO_ON=()=>DEMO&&!account&&!msal;
+const cmDemoCfg=()=>({type:'cmcfg',senders:['@customer-a.example','purchase@customer-b.example','@customer-c.example','contact@customer-d.example'],sname:{'@customer-a.example':'Customer A','purchase@customer-b.example':'Customer B จัดซื้อ','@customer-c.example':'Customer C','contact@customer-d.example':'ผู้ติดต่อ ลูกค้า D'},to:['sale@unb.example'],cc:[],groups:CM_GROUPS0.slice(0,2),days:30,book:[{n:'ฝ่ายขาย',e:'sale@unb.example'},{n:'วิศวกร',e:'eng@unb.example'}]});
+function cmDemoMail(){
+  const pdf=t=>{const s=`%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 300]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length ${44+t.length}>>stream\nBT /F1 22 Tf 40 200 Td (${t}) Tj ET\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF`;return new Blob([s],{type:'application/pdf'})};
+  const svg=t=>new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#f5f4f1"/><rect x="60" y="150" width="520" height="60" rx="30" fill="none" stroke="#2e6b67" stroke-width="6"/><text x="320" y="300" font-size="28" text-anchor="middle" fill="#2b2f31">${t}</text></svg>`],{type:'image/svg+xml'});
+  const csv=()=>new Blob(['รายการ,จำนวน,หน่วย\nRoller 50mm,120,pcs\nBelt PU 2m,8,เส้น\n'],{type:'text/csv'});
+  const file=(name,blob)=>({name,type:blob.type,size:blob.size,blob});
+  const now=Date.now(),h=36e5;
+  const D=[
+    ['@customer-a.example','Anan (Customer A)','anan@customer-a.example','ขอใบเสนอราคา Line Drive Conveyor 3 ชุด','รบกวนเสนอราคา Line Drive Conveyor 3 ชุด ตามแบบที่แนบ ต้องการภายใน 15/12/2569',.5,[file('drawing-line-drive.pdf',pdf('Line Drive Conveyor')),file('layout.svg',svg('Layout A'))]],
+    ['purchase@customer-b.example','Customer B Purchase','purchase@customer-b.example','RFQ: Roller 50mm 120 pcs','Please quote rollers 50mm x 120 pcs and PU belt. Spec sheet attached.',3,[file('rfq-rollers.csv',csv()),file('spec.pdf',pdf('Roller spec 50mm'))]],
+    ['@customer-c.example','Customer C','buyer@customer-c.example','สอบถามราคา Belt PU 2 เมตร','ขอราคาสายพาน PU ยาว 2 เมตร จำนวน 8 เส้น พร้อมระยะเวลาส่งของ',9,[]],
+    ['contact@customer-d.example','ผู้ติดต่อ ลูกค้า D','contact@customer-d.example','แก้ไข PO เลขที่ 0000-001','ขอแก้ไขจำนวนใน PO จาก 10 เป็น 12 ชุด รายละเอียดตามไฟล์',27,[file('PO-0000-001.pdf',pdf('PO 0000-001'))]],
+    ['@customer-a.example','Pim (Customer A)','pim@customer-a.example','นัดเข้าดูหน้างาน ไลน์ 4','สะดวกเข้าดูหน้างานไลน์ 4 วันที่ 5/12/2569 ช่วงบ่ายไหมครับ',50,[]],
+    ['purchase@customer-b.example','Customer B Purchase','purchase@customer-b.example','ขอเอกสารรับรองวัสดุ (Material cert.)','รบกวนส่ง material certificate ของ roller lot ล่าสุด',75,[file('cert-request.zip',new Blob(['demo'],{type:'application/zip'}))]],
+    ['@customer-c.example','Customer C','planning@customer-c.example','Forecast ม.ค. 2570','แนบ forecast การสั่งซื้อเดือนมกราคม 2570',140,[file('forecast-jan.csv',csv())]],
+    ['@customer-a.example','Anan (Customer A)','anan@customer-a.example','ยืนยันราคา CRC0000-0001','ยืนยันราคาตามใบเสนอราคา CRC0000-0001 จะออก PO ภายในสัปดาห์นี้',220,[file('confirm.svg',svg('Confirmed'))]]];
+  return D.map(([,name,address,subject,body,ago,files],i)=>{
+    const id='demo-mail-'+(i+1),at=new Date(now-ago*h).toISOString();
+    const m={id,subject,from:{emailAddress:{name,address}},receivedDateTime:at,hasAttachments:files.length>0,bodyPreview:body};
+    CM_F[id]={m:{...m,body:{content:body+'\n\nขอบคุณครับ\n'+name},webLink:''},files};
+    return m;
+  });
 }
 
 
@@ -1242,10 +1780,10 @@ function cmSettings(){const C=JSON.parse(JSON.stringify(cmCfg()));C.sname=C.snam
         if(L.length){paint('');$('cs_q').oninput=e=>paint(e.target.value);$('cs_gaddsel').onclick=()=>{keep();let n=0;for(const c of L)if(chosen.has(c.id)){C.groups.push({id:c.id,name:c.name,t:c.t});n++}draw();toast(`เพิ่มแชทแล้ว ${n} รายการ · กดบันทึกเพื่อใช้งาน`)}}}
       catch(e){box.innerHTML=`<div class="vpnote" style="color:var(--bad)">โหลดแชทไม่สำเร็จ: ${esc(e.message)}</div>`}};
     $('cs_s').onclick=async()=>{keep();if(!C.senders.length){toast('ใส่อีเมลอย่างน้อย 1 รายการ');return}const b=$('cs_s');b.disabled=true;
-      try{await store.save('salekpi',C);cmSaveTxt(C).catch(()=>{});CM_SCAN++;CM_IN=null;CM_CHECKED=0;CM_ERR='';CM_NV=null;CM_LIMIT=50;closeSheet();toast('บันทึกการตั้งค่าแล้ว');render()}catch(e){b.disabled=false;toast('บันทึกไม่สำเร็จ: '+e.message)}}};
+      try{await store.save('salekpi',C);cmSaveTxt(C).catch(()=>{});CM_SCAN++;CM_IN=null;CM_CHECKED=0;CM_ERR='';CM_NV=null;CM_OFF=0;closeSheet();toast('บันทึกการตั้งค่าแล้ว');render()}catch(e){b.disabled=false;toast('บันทึกไม่สำเร็จ: '+e.message)}}};
   draw()}
 /* copy of the sender list as a text file, so the daily alert can read it */
-async function cmSaveTxt(C){if(DEMO)return;const d=await rpDriveId();await cmFetch(`/drives/${d}/root:/${encodeURIComponent(CM_DIR)}/_senders.txt:/content`,SCOPES,{method:'PUT',headers:{'Content-Type':'text/plain'},body:C.senders.join('\n')+'\n'})}
+async function cmSaveTxt(C){if(!SKACL.canWrite())throw SKACL.roError();if(DEMO)return;const d=await rpDriveId();await cmFetch(`/drives/${d}/root:/${encodeURIComponent(CM_DIR)}/_senders.txt:/content`,SCOPES,{method:'PUT',headers:{'Content-Type':'text/plain'},body:C.senders.join('\n')+'\n'})}
 
 /* ---- one email ---- */
 const openMailPopup=html=>openSheet(html,true);
@@ -1280,18 +1818,26 @@ async function cmView(f,back){openMailPopup(`${shh('<button class="x" id="cv_b">
   catch(e){box.innerHTML=`<div class="empty">เปิดไฟล์ไม่สำเร็จ: ${esc(e.message)}</div>`}}
 function cmGuessDate(t){let best='';const now=today();for(const x of String(t).matchAll(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})\b/g)){let y=+x[3];if(y<100)y+=y>60?2500:2000;if(y>2400)y-=543;const d=`${y}-${String(+x[2]).padStart(2,'0')}-${String(+x[1]).padStart(2,'0')}`;if(+x[2]<=12&&+x[1]<=31&&d>=now&&(!best||d<best))best=d}return best}
 
-async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ปิด</button>','เมล','')}<div class="center"><div class="spin"></div><div style="margin-top:10px">กำลังโหลดเมลและไฟล์แนบ…</div></div>`);
+/* reading view: opens in place of the list (like Gmail); file viewer and the send preview still use the popup */
+async function cmOpen(id){
+  CM_OPEN=id;
+  const host=$('main');
+  const show=html=>{if($('sheet').classList.contains('on'))closeSheet();host.innerHTML=`<div class="gm gm-reading" id="cm_reader" data-id="${esc(id)}">${html}</div>`};
+  const backBtn=`<button type="button" class="gm-ib" id="cm_x" aria-label="กลับไปที่รายการเมล" title="กลับ (u)">${cmI('back')}</button>`;
+  const alive=()=>view==='cm'&&CM_OPEN===id&&$('cm_reader')?.dataset.id===id;
+  const sy=()=>window.scrollY,ssy=y=>window.scrollTo(0,y);
+  show(`<div class="gm-rbar">${backBtn}</div><div class="center" role="status"><div class="spin"></div><div style="margin-top:10px">กำลังโหลดเมลและไฟล์แนบ…</div></div>`);
   const loading=$('cm_x');
-  loading.onclick=closeSheet;
-  const isOpen=()=>$('cm_x')===loading&&$('sheet').classList.contains('on');
+  loading.onclick=cmBack;
+  const isOpen=()=>$('cm_x')===loading&&alive();
   const R=cmRec(id);let X=null;
   try{X=await cmFiles(id)}catch(e){if(!R){
-    if(isOpen()){openMailPopup(`${shh('<button class="x" id="cm_x">ปิด</button>','เมล','')}<div class="empty">โหลดเมลไม่สำเร็จ: ${esc(e.message)}</div>`);$('cm_x').onclick=closeSheet}
+    if(isOpen()){show(`<div class="gm-rbar">${backBtn}</div><div class="empty">โหลดเมลไม่สำเร็จ: ${esc(e.message)}</div>`);$('cm_x').onclick=cmBack}
     return;
   }}
   if(!isOpen())return;
   if(!R&&!cmRead().has(id)){
-    cmMarkRead([id]).then(()=>{if(view==='cm')renderCm()}).catch(e=>toast('บันทึกสถานะการอ่านไม่สำเร็จ: '+e.message));
+    cmMarkRead([id]).then(()=>{if(view==='cm')renderCm();cmBadge()}).catch(e=>toast('บันทึกสถานะการอ่านไม่สำเร็จ: '+e.message));
   }
   const C=cmCfg(),m=X&&X.m,from=m?cmFrom(m):{name:R.fromName,address:R.from};
   const st=R?JSON.parse(JSON.stringify(R)):{type:'cm',msgId:id,subject:m.subject||'',from:from.address,fromName:from.name||'',received:m.receivedDateTime,webLink:m.webLink||'',status:'new',files:[],
@@ -1303,58 +1849,64 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
   const cmAddF=list=>{for(const f of list){let n=f.name,k=2;const b=n.replace(/(\.[^.]*)?$/,''),e=(n.match(/\.[^.]*$/)||[''])[0];while(files.some(x=>x.name===n))n=`${b} (${k++})${e}`;files.push({name:n,type:f.type||'',size:f.size,blob:f,own:true})}};
   const body=m&&m.body?String(m.body.content||'').trim():'';
   if(!st.off)st.off=[];if(!st.del)st.del=[];const live=()=>files.filter(f=>!st.del.includes(f.name));const pick=()=>live().filter(f=>!st.off.includes(f.name));
-  const tabs=[['source','ต้นฉบับและไฟล์'],['summary','สรุป'],['delivery','ผู้รับและส่ง']];
-  const expanded={body:false,book:false,teams:false};
-  let panel='source',feedback=[];
+  const tabs=[['summary','สรุปความต้องการ'],['delivery','ผู้รับและส่ง']];
+  const expanded={book:false,teams:false};
+  let panel='',feedback=[];
   const cmFileActs=(i,name)=>`<button type="button" class="cm-file-act" data-cmv="${i}" title="ดูไฟล์" aria-label="ดูไฟล์ ${esc(name)}">${sdIcon('view')}</button>
     <button type="button" class="cm-file-act" data-cms="${i}" title="แชร์ไฟล์" aria-label="แชร์ไฟล์ ${esc(name)}">${sdIcon('share')}</button>
     <button type="button" class="cm-file-act" data-cmd="${i}" title="ดาวน์โหลดไฟล์" aria-label="ดาวน์โหลดไฟล์ ${esc(name)}">${sdIcon('download')}</button>`;
+  const tabOn=(b,key)=>b.dataset.cmTab===key&&(!b.dataset.ch||(b.dataset.ch==='mail'?cmUsesMail(st.delivery):cmUsesTeams(st.delivery)));
+  const markTabs=()=>document.querySelectorAll('[data-cm-tab]').forEach(b=>b.setAttribute('aria-expanded',tabOn(b,panel)));
   const activate=(key,focus=false)=>{
     panel=key;
-    for(const [tab] of tabs){
-      const selected=tab===key,button=$('cm_tab_'+tab);
-      button.setAttribute('aria-selected',selected);
-      button.tabIndex=selected?0:-1;
-      $('cm_pane_'+tab).hidden=!selected;
-    }
-    $('sheet').scrollTop=0;
-    if(focus)$('cm_tab_'+key).focus({preventScroll:true});
+    for(const [tab] of tabs)$('cm_pane_'+tab).hidden=tab!==key;
+    markTabs();
+    const pane=key&&$('cm_pane_'+key);
+    if(pane){pane.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(focus)pane.querySelector('input:not([type=radio]),textarea,input')?.focus({preventScroll:true})}
   };
   const draw=()=>{
     const S=st.sum,sent=st.status==='sent',recipients=book();
     const [statusLabel,statusStyle]=CM_STATES[cmState(st.status==='new'?null:st)];
-    openMailPopup(`
-    <div class="cm-editor-head">
-      ${shh('<button type="button" class="x" id="cm_x">ปิด</button>','รายละเอียดเมล','<button type="button" class="x b" id="cm_sv">บันทึก</button>')}
-      <div class="cm-editor-tabs" role="tablist" aria-label="ส่วนของรายละเอียดเมล">
-        ${tabs.map(([key,label])=>`<button type="button" id="cm_tab_${key}" role="tab" aria-controls="cm_pane_${key}" aria-selected="${panel===key}" tabindex="${panel===key?0:-1}" data-cm-tab="${key}">${label}</button>`).join('')}
-      </div>
+    const who=st.fromName||st.from||'';
+    const sentTo=[(st.sentTo||[]).length?'Mail: '+st.sentTo.join(', '):'',(st.groups||[]).length?'Teams: '+st.groups.join(', '):''].filter(Boolean).join(' · ');
+    const kindLabel=f=>({pdf:'PDF',xls:'XLS',doc:'DOC',img:'IMG',txt:'TXT'})[cmKind(f)]||(String(f.name).match(/\.([a-z0-9]{1,4})$/i)||['','FILE'])[1].toUpperCase();
+    show(`
+    <div class="gm-rbar" role="toolbar" aria-label="จัดการเมลนี้">
+      ${backBtn}
+      <span class="gm-sp"></span>
+      ${st.webLink?'<button type="button" class="gm-tbtn" id="cm_ol">เปิดใน Outlook</button>':''}
+      ${sent?'':`<button type="button" class="gm-tbtn" id="cm_skip">${st.status==='skip'?'ยกเลิก “ไม่ต้องส่ง”':'ไม่ต้องส่ง'}</button>`}
+      <button type="button" class="gm-tbtn gm-pri" id="cm_sv">บันทึก</button>
     </div>
-    <div class="cm-message-info">
-      <h2>${esc(st.subject||'(ไม่มีหัวเรื่อง)')}</h2>
-      <div class="cm-message-meta"><span>${esc(st.fromName||st.from||'')}</span>${st.fromName&&st.from?`<span>${esc(st.from)}</span>`:''}</div>
-      <div class="cm-message-state"><span>รับเมล ${esc(cmDT(st.received))}</span><span class="badge ${statusStyle}">${statusLabel}${sent&&st.sentAt?' '+esc(cmDT(st.sentAt)):''}</span></div>
-    </div>
-    <section class="cm-editor-pane" id="cm_pane_source" role="tabpanel" aria-labelledby="cm_tab_source" ${panel==='source'?'':'hidden'}>
-      ${body?`<details class="rqd cm-editor-detail" id="cm_body" ${expanded.body?'open':''}><summary>ข้อความต้นฉบับ</summary><pre class="cmpre">${esc(body.slice(0,6000))}</pre></details>`:''}
-      ${st.webLink?'<button type="button" class="cm-outlook" id="cm_ol">เปิดเมลใน Outlook</button>':''}
-      <div class="cm-section-head">
-        <div><h3>ไฟล์แนบ</h3><p id="cm_file_count">${X?`เลือกส่ง ${pick().length} จาก ${live().length} ไฟล์`:`${(st.files||[]).length} ไฟล์`}</p></div>
-        ${X?'<button type="button" class="cmbtn" id="cm_add_file">+ เพิ่มไฟล์</button><input type="file" id="cm_af" multiple hidden>':''}
+    <article class="gm-msg" aria-labelledby="cm_subject">
+      <div class="gm-subjrow"><h2 id="cm_subject">${esc(st.subject||'(ไม่มีหัวเรื่อง)')}</h2><span class="badge ${statusStyle}">${statusLabel}${sent&&st.sentAt?' '+esc(cmDT(st.sentAt)):''}</span></div>
+      <div class="gm-sender">
+        <span class="gm-av gm-av-l" style="--h:${cmHue(st.from||who)}" aria-hidden="true">${esc(cmInitial(who))}</span>
+        <div class="gm-sline"><b>${esc(who)}</b>${st.fromName&&st.from?` <span class="gm-addr">&lt;${esc(st.from)}&gt;</span>`:''}<div class="gm-tome">ถึง ฉัน</div></div>
+        <time class="gm-rdate" datetime="${esc(st.received||'')}">${esc(cmDT(st.received))}</time>
       </div>
-      <div class="formg">${X?(live().map(f=>{
-        const i=files.indexOf(f),on=!st.off.includes(f.name);
-        return `<div class="cmrow cmfr">
-          <input type="checkbox" data-fk="${i}" ${on?'checked':''} aria-label="เลือกส่งไฟล์ ${esc(f.name)}">
-          <button type="button" data-cf="${i}" title="เปิดดูไฟล์" class="cmfn">
-            <span class="cmfa">${esc(f.name)}</span><span class="cmfm">${cmKB(f.size)} · ${f.own?'เพิ่มเอง':'จากอีเมล'}</span>
-          </button>
-          ${cmFileActs(i,f.name)}
-          <button type="button" class="x cm-file-remove" data-fd="${i}" aria-label="เอาไฟล์ ${esc(f.name)} ออก">เอาออก</button>
-        </div>`;
-      }).join('')||'<div class="f cm-editor-empty">ไม่มีไฟล์แนบในรายการ</div>'):(st.files||[]).map((f,i)=>{const fi=Math.max(0,files.findIndex(x=>x.name===f.name));return `<div class="cmrow"><button type="button" data-cu="${i}" class="cmfn"><span class="cmfa">${esc(f.name)}</span>${f.size?`<span class="cmfm">${cmKB(f.size)}</span>`:''}</button>${cmFileActs(fi,f.name)}</div>`}).join('')||'<div class="f cm-editor-empty">ไม่มีไฟล์แนบ</div>'}${st.del.length&&X?`<div class="cmrow"><button type="button" class="x" id="cm_undel">คืนไฟล์ที่เอาออก (${st.del.length})</button></div>`:''}</div>
-    </section>
-    <section class="cm-editor-pane" id="cm_pane_summary" role="tabpanel" aria-labelledby="cm_tab_summary" ${panel==='summary'?'':'hidden'}>
+      ${sent&&sentTo?`<div class="gm-sentnote">ส่งต่อแล้ว · ${esc(sentTo)}</div>`:''}
+      <div class="gm-text">${body?`<pre class="cmpre">${esc(body.slice(0,6000))}</pre>`:(m?'<p class="gm-muted">(ไม่มีข้อความ)</p>':'<p class="gm-muted">เปิดข้อความต้นฉบับไม่ได้ · ใช้ข้อมูลที่บันทึกไว้</p>')}</div>
+      <section class="gm-atts" aria-labelledby="cm_att_h">
+        <div class="gm-atth"><h3 id="cm_att_h">ไฟล์แนบ <small id="cm_file_count">${X?`เลือกส่ง ${pick().length} จาก ${live().length} ไฟล์`:`${(st.files||[]).length} ไฟล์`}</small></h3>
+          ${X?'<button type="button" class="gm-tbtn" id="cm_add_file">+ เพิ่มไฟล์แนบ</button><input type="file" id="cm_af" multiple hidden>':''}</div>
+        <div class="gm-attgrid">${X?(live().map(f=>{
+          const i=files.indexOf(f),on=!st.off.includes(f.name),k=cmKind(f)||'etc';
+          return `<div class="gm-att${on?' on':''}">
+            <label class="gm-attck" title="เลือกส่งไฟล์นี้"><input type="checkbox" data-fk="${i}" ${on?'checked':''} aria-label="เลือกส่งไฟล์ ${esc(f.name)}"></label>
+            <button type="button" data-cf="${i}" title="เปิดดูไฟล์" class="gm-attmain"><span class="gm-ext k-${k}" aria-hidden="true">${esc(kindLabel(f))}</span><span class="gm-attn">${esc(f.name)}</span><span class="gm-attm">${cmKB(f.size)} · ${f.own?'เพิ่มเอง':'จากอีเมล'}</span></button>
+            <div class="gm-attacts">${cmFileActs(i,f.name)}<button type="button" class="cm-file-act gm-del" data-fd="${i}" title="เอาออก" aria-label="เอาไฟล์ ${esc(f.name)} ออก">${cmI('trash',18)}</button></div>
+          </div>`;
+        }).join('')||'<div class="gm-muted">ไม่มีไฟล์แนบในรายการ</div>'):(st.files||[]).map((f,i)=>{const fi=Math.max(0,files.findIndex(x=>x.name===f.name));return `<div class="gm-att on"><button type="button" data-cu="${i}" class="gm-attmain"><span class="gm-ext k-${cmKind(f)||'etc'}" aria-hidden="true">${esc(kindLabel(f))}</span><span class="gm-attn">${esc(f.name)}</span>${f.size?`<span class="gm-attm">${cmKB(f.size)}</span>`:''}</button><div class="gm-attacts">${cmFileActs(fi,f.name)}</div></div>`}).join('')||'<div class="gm-muted">ไม่มีไฟล์แนบ</div>'}</div>
+        ${st.del.length&&X?`<button type="button" class="gm-tbtn" id="cm_undel">คืนไฟล์ที่เอาออก (${st.del.length})</button>`:''}
+      </section>
+    </article>
+    <div class="gm-reply" role="group" aria-label="ดำเนินการกับเมลนี้">
+      <button type="button" class="gm-rbtn" data-cm-tab="summary" aria-controls="cm_pane_summary" aria-expanded="${panel==='summary'}">${cmI('summary',18)}สรุปความต้องการ</button>
+      <button type="button" class="gm-rbtn" data-cm-tab="delivery" data-ch="mail" aria-controls="cm_pane_delivery" aria-expanded="${panel==='delivery'}">${cmI('fwd',18)}ส่งต่อทาง Mail</button>
+      <button type="button" class="gm-rbtn" data-cm-tab="delivery" data-ch="teams" aria-controls="cm_pane_delivery" aria-expanded="${panel==='delivery'}">${cmI('teams',18)}ส่งเข้า Teams</button>
+    </div>
+    <section class="cm-editor-pane gm-panel" id="cm_pane_summary" aria-label="สรุปความต้องการ" ${panel==='summary'?'':'hidden'}>
       <div class="cm-section-head"><h3>สรุปความต้องการ</h3>${files.length||body?'<button type="button" class="cmbtn" id="cm_pull">ดึงข้อความจากไฟล์/เมล</button>':''}</div>
       <div class="formg cm-entry-grid">
         <div class="f area"><label for="cm_title">เรื่อง</label><input id="cm_title" value="${esc(S.title)}"></div>
@@ -1369,7 +1921,7 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
         <button type="button" class="x cm-file-remove" data-idel="${i}" aria-label="เอารายการที่ ${i+1} ออก">เอาออก</button>
       </div>`).join('')}<div class="cmrow"><button type="button" class="x" id="cm_add">+ เพิ่มรายการ</button></div></div>
     </section>
-    <section class="cm-editor-pane" id="cm_pane_delivery" role="tabpanel" aria-labelledby="cm_tab_delivery" ${panel==='delivery'?'':'hidden'}>
+    <section class="cm-editor-pane gm-panel" id="cm_pane_delivery" aria-label="ผู้รับและส่ง" ${panel==='delivery'?'':'hidden'}>
       <fieldset class="cm-delivery-choice"><legend>ช่องทางส่ง</legend><div class="cm-delivery-options">
         ${Object.entries(CM_DELIVERY).map(([key,label])=>`<label><input type="radio" name="cm_channel" value="${key}" ${st.delivery===key?'checked':''}>${label}</label>`).join('')}
       </div></fieldset>
@@ -1394,24 +1946,26 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
       </div>
       ${feedback.length?`<div class="cm-delivery-feedback" id="cm_delivery_feedback" role="status"><b>ผลการส่งที่ต้องตรวจสอบ</b><ul>${feedback.map(message=>`<li>${esc(message)}</li>`).join('')}</ul></div>`:''}
       <button type="button" class="cta cm-editor-send" id="cm_send">${sent?'ตรวจตัวอย่างก่อนส่งอีกครั้ง':'ตรวจตัวอย่างก่อนส่ง'}</button>
-      ${sent?'':`<div class="btnlist" style="margin-top:10px"><button type="button" id="cm_skip">${st.status==='skip'?'ยกเลิก “ไม่ต้องส่ง”':'ทำเครื่องหมาย “ไม่ต้องส่ง”'}</button></div>`}
     </section>`);
     const sync=()=>{S.title=$('cm_title').value.trim();S.need=$('cm_need').value;S.detail=$('cm_det').value;
       S.items=[...document.querySelectorAll('[data-it]')].map(el=>({d:el.querySelector('[data-k="d"]').value,q:el.querySelector('[data-k="q"]').value,u:el.querySelector('[data-k="u"]').value}));
       st.to=cmAddrs($('cm_to').value);st.cc=cmAddrs($('cm_cc').value);st.groupIds=[...document.querySelectorAll('[data-gr]:checked')].map(x=>x.dataset.gr)};
-    const redo=()=>{const y=$('sheet').scrollTop;draw();$('sheet').scrollTop=y};
-    $('cm_x').onclick=closeSheet;
-    for(const [index,[key]] of tabs.entries()){
-      const button=$('cm_tab_'+key);
-      button.onclick=()=>activate(key);
-      button.onkeydown=e=>{
-        const step={ArrowLeft:-1,ArrowRight:1}[e.key];
-        if(!step&&e.key!=='Home'&&e.key!=='End')return;
-        e.preventDefault();
-        const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+step+tabs.length)%tabs.length;
-        activate(tabs[next][0],true);
-      };
-    }
+    const redo=()=>{const y=sy();draw();ssy(y)};
+    $('cm_x').onclick=cmBack;
+    markTabs();
+    $('cm_reader').addEventListener('input',e=>{if(e.target.closest('.gm-panel,.gm-att'))CM_DIRTY=true});
+    document.querySelectorAll('[data-cm-tab]').forEach(button=>button.onclick=()=>{
+      const key=button.dataset.cmTab,ch=button.dataset.ch;
+      if(ch){
+        sync();
+        const want=ch==='mail'?(st.delivery==='teams'?'both':st.delivery):(st.delivery==='mail'?'both':st.delivery);
+        if(want!==st.delivery){st.delivery=want;const r=document.querySelector(`[name="cm_channel"][value="${want}"]`);if(r){r.checked=true;r.onchange()}}
+        if(ch==='teams'&&$('cm_teams'))$('cm_teams').open=true;
+        activate(key,true);
+        return;
+      }
+      activate(panel===key?'':key,panel!==key);
+    });
     for(const key of Object.keys(expanded)){
       const details=$('cm_'+key);
       if(details)details.ontoggle=()=>{if(details.isConnected)expanded[key]=details.open};
@@ -1421,14 +1975,15 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
       st.delivery=input.value;
       $('cm_mail_fields').hidden=!cmUsesMail(st.delivery);
       $('cm_team_fields').hidden=!cmUsesTeams(st.delivery);
+      markTabs();
       if(st.delivery==='teams'&&$('cm_teams'))$('cm_teams').open=true;
     });
     $('cm_need').oninput=e=>{$('cm_need_label').textContent=e.target.value?thDate(e.target.value):''};
-    document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{sync();const y=$('sheet').scrollTop;cmView(files[+b.dataset.cf],()=>{draw();$('sheet').scrollTop=y})});
+    document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{sync();const y=sy();cmView(files[+b.dataset.cf],()=>{draw();ssy(y)})});
     document.querySelectorAll('[data-cmv],[data-cms],[data-cmd]').forEach(b=>b.onclick=async()=>{
       const index=[b.dataset.cmv,b.dataset.cms,b.dataset.cmd].find(v=>v!==undefined);
       const f=files[+index];if(!f)return;
-      if(b.hasAttribute('data-cmv')){sync();const y=$('sheet').scrollTop;cmView(f,()=>{draw();$('sheet').scrollTop=y});return}
+      if(b.hasAttribute('data-cmv')){sync();const y=sy();cmView(f,()=>{draw();ssy(y)});return}
       b.disabled=true;
       try{
         if(b.hasAttribute('data-cmd'))rpSaveFile(await cmBlob(f),f.name);
@@ -1446,7 +2001,7 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
     document.querySelectorAll('[data-gr]').forEach(r=>r.onchange=()=>{sync();redo()});
     document.querySelectorAll('[data-fk]').forEach(c=>c.onchange=()=>{
       const n=files[+c.dataset.fk].name;st.off=st.off.filter(x=>x!==n);if(!c.checked)st.off.push(n);
-      $('cm_file_count').textContent=`เลือกส่ง ${pick().length} จาก ${live().length} ไฟล์`;
+      $('cm_file_count').textContent=`เลือกส่ง ${pick().length} จาก ${live().length} ไฟล์`;c.closest('.gm-att')?.classList.toggle('on',c.checked);
     });
     document.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{sync();st.del.push(files[+b.dataset.fd].name);redo()});
     if($('cm_af')){
@@ -1459,13 +2014,13 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
     document.querySelectorAll('[data-idel]').forEach(b=>b.onclick=()=>{sync();S.items.splice(+b.dataset.idel,1);redo()});
     if($('cm_pull'))$('cm_pull').onclick=async()=>{sync();const b=$('cm_pull');b.disabled=true;b.textContent='กำลังอ่าน…';let out=[];
       for(const f of pick()){try{const t=await cmText(f);if(t)out.push(`[${f.name}]\n${t.slice(0,4000)}`)}catch(e){out.push(`[${f.name}] อ่านไม่ได้: ${e.message}`)}}
-      if($('cm_pull')!==b||!$('sheet').classList.contains('on'))return;
+      if($('cm_pull')!==b||!alive())return;
       sync();
       if(!out.length&&body)out.push(body.slice(0,3000));
       const t=out.join('\n\n');S.detail=(S.detail?S.detail+'\n\n':'')+t;if(!S.need)S.need=cmGuessDate(t);redo();toast(out.length?'ดึงข้อความแล้ว · ตรวจและตัดส่วนที่ไม่ต้องการออกได้':'ไม่มีข้อความให้ดึง')};
     if($('cm_ol'))$('cm_ol').onclick=()=>window.open(st.webLink,'_blank','noopener');
-    if($('cm_skip'))$('cm_skip').onclick=async()=>{sync();st.status=st.status==='skip'?'saved':'skip';try{await cmSave(st,pick());toast('บันทึกแล้ว');render();closeSheet()}catch(e){toast('ไม่สำเร็จ: '+e.message)}};
-    $('cm_sv').onclick=async()=>{sync();const b=$('cm_sv');b.disabled=true;b.textContent='กำลังบันทึก…';try{if(st.status==='new')st.status='saved';await cmSave(st,pick());toast('บันทึกแล้ว');render();redo()}catch(e){b.disabled=false;b.textContent='บันทึก';toast('บันทึกไม่สำเร็จ: '+e.message)}};
+    if($('cm_skip'))$('cm_skip').onclick=async()=>{sync();st.status=st.status==='skip'?'saved':'skip';try{await cmSave(st,pick());CM_DIRTY=false;toast('บันทึกแล้ว');cmBack()}catch(e){toast('ไม่สำเร็จ: '+e.message)}};
+    $('cm_sv').onclick=async()=>{sync();const b=$('cm_sv');b.disabled=true;b.textContent='กำลังบันทึก…';try{if(st.status==='new')st.status='saved';await cmSave(st,pick());CM_DIRTY=false;toast('บันทึกแล้ว');render();redo()}catch(e){b.disabled=false;b.textContent='บันทึก';toast('บันทึกไม่สำเร็จ: '+e.message)}};
     $('cm_send').onclick=()=>{
       sync();
       const mail=cmUsesMail(st.delivery),teams=cmUsesTeams(st.delivery);
@@ -1502,7 +2057,7 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
     <div class="btnlist" style="margin-top:10px"><button id="pv_b2">กลับไปแก้ไข</button></div>`);
     const go=$('pv_go2'),controls=[go,$('pv_go'),$('pv_b'),$('pv_b2')];
     const isPreviewOpen=()=>$('pv_go2')===go&&$('sheet').classList.contains('on');
-    const back=()=>{draw();$('cm_send').scrollIntoView({block:'center'})};
+    const back=()=>{closeSheet();if(!alive())return;draw();$('cm_send').scrollIntoView({block:'center'})};
     $('pv_b').onclick=$('pv_b2').onclick=back;
     $('pv_go').onclick=go.onclick=async()=>{
       if(go.disabled)return;
@@ -1545,8 +2100,11 @@ async function cmOpen(id){openMailPopup(`${shh('<button class="x" id="cm_x">ป�
       }
       feedback=problems;
       if(view==='cm')renderCm();
+      if(success.length)CM_DIRTY=false;
       if(isPreviewOpen()){
         toast(success.length?'ส่งแล้วทาง '+success.join(' และ '):'ส่งไม่สำเร็จ');
+        closeSheet();
+        if(!alive())return;
         draw();
         if(problems.length)$('cm_delivery_feedback').scrollIntoView({block:'nearest'});
       }
@@ -1575,13 +2133,13 @@ function cmHtml(st,forMail){const S=st.sum;const row=(k,v)=>v?`<tr><td style="pa
   ${forMail==='links'&&cmSendF(st).length?`<p><b>ไฟล์แนบ</b><br>${cmSendF(st).map(f=>`<a href="${esc(f.url)}">${esc(f.name)}</a>`).join('<br>')}</p>`:''}
   ${forMail?`<p>ขอบคุณครับ<br>${esc(me)}</p>`:''}</div>`}
 const cmB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
-async function cmSendMail(st,files){const tot=(files||[]).reduce((a,f)=>a+f.size,0);const att=[];const inl=files&&files.length&&tot<=3e6;
+async function cmSendMail(st,files){if(!SKACL.canWrite())throw SKACL.roError();const tot=(files||[]).reduce((a,f)=>a+f.size,0);const att=[];const inl=files&&files.length&&tot<=3e6;
   if(inl)for(const f of files){await cmBlob(f);att.push({'@odata.type':'#microsoft.graph.fileAttachment',name:f.name,contentType:f.type||'application/octet-stream',contentBytes:await cmB64(f.blob)})}
   const msg={subject:`ความต้องการ: ${st.sum.title}`,body:{contentType:'HTML',content:cmHtml(st,inl||!cmSendF(st).length?true:'links')},
     toRecipients:st.to.map(a=>({emailAddress:{address:a}})),ccRecipients:st.cc.map(a=>({emailAddress:{address:a}})),attachments:att};
   if(DEMO)return;await cmFetch('/me/sendMail',['Mail.Send'],{method:'POST',json:{message:msg,saveToSentItems:true}})}
 const cmSendF=st=>(st.files||[]).filter(f=>!st.sendNames||st.sendNames.includes(f.name));
-async function cmPost(st,gr){
+async function cmPost(st,gr){if(!SKACL.canWrite())throw SKACL.roError();
   const files=cmSendF(st).filter(f=>f.url);
   const att=files.filter(f=>f.etag).map(f=>({id:f.etag,contentType:'reference',contentUrl:f.url,name:f.name}));
   const links=files.filter(f=>!f.etag).map(f=>`<a href="${esc(f.url)}">${esc(f.name)}</a>`);
@@ -2097,7 +2655,7 @@ function renderDocumentList(key){
 }
 
 /* ===== KPI แผนก Sale Center (FM-QMS-01-03 · list 'Sale KPI' · นับจำนวนครั้ง ผ่านเมื่อ ≤ เป้า) ===== */
-MODS.salekpi={kind:'salekpi',list:'Sale KPI',title:'KPI Sale Center',icon:['chart','#ff9f0a'],desc:'ตัวชี้วัด · FM-QMS-01-03 · Sale Center',titleOf:r=>r.type==='sdtab'?'Form Format · '+r.tab:r.type==='cmread'?'cmread '+(r.user||''):r.type==='cm'?('CM '+(r.sum&&r.sum.cust||r.from||'')+' '+(r.sum&&r.sum.title||r.subject||'')).trim():r.type==='cmcfg'?'cmcfg':r.type==='req'?((r.no||'REQ')+' '+(r.job||'')).trim():r.type==='jd'?'JD-'+(r.code||'')+'-'+(r.title||''):r.type==='mt'?'MT-'+(r.date||''):r.type==='m'?'M-'+r.ym:r.type==='cfg'?'cfg':'CA-'+(r.date||''),fields:[],filters:[],sorts:[['x','']],search:[]};
+MODS.salekpi={kind:'salekpi',list:'Sale KPI',title:'KPI Sale Center',icon:['chart','#ff9f0a'],desc:'ตัวชี้วัด · FM-QMS-01-03 · Sale Center',titleOf:r=>r.type==='acl'?'ACL · สิทธิ์ผู้ใช้ Sale Center':r.type==='sdtab'?'Form Format · '+r.tab:r.type==='cmread'?'cmread '+(r.user||''):r.type==='cm'?('CM '+(r.sum&&r.sum.cust||r.from||'')+' '+(r.sum&&r.sum.title||r.subject||'')).trim():r.type==='cmcfg'?'cmcfg':r.type==='req'?((r.no||'REQ')+' '+(r.job||'')).trim():r.type==='jd'?'JD-'+(r.code||'')+'-'+(r.title||''):r.type==='mt'?'MT-'+(r.date||''):r.type==='m'?'M-'+r.ym:r.type==='cfg'?'cfg':'CA-'+(r.date||''),fields:[],filters:[],sorts:[['x','']],search:[]};
 const SL_DEF=[
   {n:1,name:'ความผิดพลาดของการให้ราคาขาย',full:'1. ความผิดพลาดของการให้ราคาขายจากต้นทุนประเมิน ไม่เกิน 1 ครั้ง /เดือน',proc:'ความผิดพลาดของการให้ราคาขายจากต้นทุนประเมิน ไม่เกิน 1 ครั้ง /เดือน',target:1,sheet:'การประเมินผิด'},
   {n:2,name:'ความผิดพลาดของการตรวจสอบข้อมูล',full:'2. ความผิดพลาดของการตรวจสอบข้อมูล ไม่เกิน 3 ครั้ง/เดือน',proc:'ความผิดพลาดของการตรวจสอบข้อมูล ไม่เกิน 3 ครั้ง /เดือน',target:3,sheet:'ตรวจสอบข้อมูลผิด'}
@@ -2893,8 +3451,8 @@ addEventListener('popstate',()=>{const v=skView();if(v===view)return;
 addEventListener('beforeunload',e=>{if(skDirty&&$('sheet').classList.contains('on')){e.preventDefault();e.returnValue=''}});
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-30.1';
-async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open]'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
+const SK_BUILD='2026-11-30.4';
+async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#cm_sender_dialog[open],#cm_reader,#skgate:not([hidden])'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
 
@@ -2915,6 +3473,8 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  menu:'<path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/>',
  pclose:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
  popen:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>'};
 const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[k]}</svg>`;
 const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'Mail Sale Center',s:'Mail',ic:'mail',g:1},
@@ -2923,7 +3483,8 @@ const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#c
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
 
  {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2},
- {k:'catalog',href:'#catalog',t:'Catalog Roller',s:'Catalog',ic:'req',g:3}];
+ {k:'catalog',href:'#catalog',t:'Catalog Roller',s:'Catalog',ic:'req',g:3},
+ {k:'users',href:'./#users',t:'จัดการผู้ใช้',s:'ผู้ใช้',ic:'users',g:4}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
@@ -2935,7 +3496,9 @@ const html=`<nav class="nvside" id="nvside" aria-label="เมนูหลัก
 <button type="button" class="nvtog" id="nvtog" aria-controls="nvside"></button><button type="button" class="nvx" id="nvclose" aria-label="ปิดเมนู">${svg('x')}</button></div>
 <div class="nvgh" id="nvg1">งานหลัก</div><ul aria-labelledby="nvg1">${M.filter(m=>m.g===1).map(it).join('')}</ul>
 <div class="nvgh" id="nvg2">เอกสารแผนก</div><ul aria-labelledby="nvg2">${M.filter(m=>m.g===2).map(it).join('')}</ul>
-<div class="nvgh" id="nvg3">คลังความรู้</div><ul aria-labelledby="nvg3">${M.filter(m=>m.g===3).map(it).join('')}</ul></nav>
+<div class="nvgh" id="nvg3">คลังความรู้</div><ul aria-labelledby="nvg3">${M.filter(m=>m.g===3).map(it).join('')}</ul>
+<div class="nvadm" id="nvadm" hidden><div class="nvgh" id="nvg4">ผู้ดูแลระบบ</div><ul aria-labelledby="nvg4">${M.filter(m=>m.g===4).map(it).join('')}</ul></div>
+<div class="nvfoot" id="nvfoot" hidden></div></nav>
 <nav class="nvbar" aria-label="เมนูด่วน">${M.filter(m=>m.g===1).map(m=>`<a class="nvtab" href="${m.href}" data-nv="${m.k}">${svg(m.ic)}<span>${m.s}</span></a>`).join('')}<button type="button" class="nvtab" id="nvmore" aria-haspopup="dialog" aria-expanded="false" aria-controls="nvside">${svg('menu')}<span>เมนู</span></button></nav>
 <div class="nvscrim" id="nvscrim" hidden></div><div class="nvtip" id="nvtip" role="tooltip" hidden></div>`;
 document.body.insertAdjacentHTML('beforeend',html);document.body.classList.add('hasnav');
@@ -2965,7 +3528,7 @@ side.addEventListener('keydown',e=>{if(e.key!=='Tab'||!isOpen())return;const F=[
   if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}});
 const cur=()=>window.SKNAV&&SKNAV.current?SKNAV.current():'so';
 function sync(){const key=cur(),c=key;document.body.dataset.nvpage=key;document.querySelectorAll('[data-nv]').forEach(a=>{if(a.dataset.nv===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const inMore=M.some(m=>m.g===2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
+  const inMore=M.some(m=>m.g>=2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!a)return;const k=a.dataset.nv;hideTip();
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
   if(k==='catalog'){e.preventDefault();close(false);openCatalogSheet();return}
@@ -2973,6 +3536,68 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!
 let lastW=mq(WIDE),lastD=mq(DESK);window.addEventListener('resize',()=>{const w=mq(WIDE),d=mq(DESK);if(w&&isOpen())close(false);if(w!==lastW||d!==lastD){lastW=w;lastD=d;apply()}});
 window.skNavSync=sync;window.skNavBadge=(k,n)=>document.querySelectorAll(`[data-nv="${k}"]`).forEach(a=>{let b=a.querySelector('.nvbadge');if(!n){if(b)b.remove();a.removeAttribute('aria-description');return}
   if(!b){b=document.createElement('span');b.className='nvbadge';b.setAttribute('aria-hidden','true');a.appendChild(b)}b.textContent=n>99?'99+':n;a.setAttribute('aria-description',`มีเมลใหม่ ${n} ฉบับ`)});
+/* ===== Sale Center access (shared by index.html and so.html): allowed users + roles + sign-in gate ===== */
+const ADMIN0='surawat@unboffice.onmicrosoft.com',RO_MSG='สิทธิ์ดูอย่างเดียว';
+const ROLES={admin:'ผู้ดูแลระบบ',sale:'Sale',viewer:'ดูอย่างเดียว'};
+const norm=e=>String(e||'').trim().toLowerCase();
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let role=null,gateOff=[];
+const ACL={ADMIN0,ROLES,RO_MSG,norm,
+  /* the access list is a record {type:'acl',users:[{email,name,role}],updatedAt,by} in list "Sale KPI"; newest wins */
+  pick:recs=>(recs||[]).filter(r=>r&&r.type==='acl'&&Array.isArray(r.users)).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0]||null,
+  /* What may this signed-in email do?
+     - acl record exists: on the list → its role; not on the list → 'denied'.
+     - FALLBACK while NO acl record exists yet (system not set up):
+         Surawat (ADMIN0)   → 'bootstrap' : becomes admin; the page creates the acl record.
+         anyone else        → 'unset'     : allowed in exactly as before (role 'sale') + a notice.  */
+  resolve(acl,email){const e=norm(email);
+    if(!acl)return e===ADMIN0?{state:'bootstrap',role:'admin'}:{state:'unset',role:'sale'};
+    const u=acl.users.find(x=>norm(x.email)===e);
+    return u?{state:'ok',role:ROLES[u.role]?u.role:'viewer',name:u.name||''}:{state:'denied',role:null}},
+  role:()=>role,
+  /* client-side guard for every write (save, delete, send mail, Teams post, upload) */
+  canWrite(quiet){if(role==='admin'||role==='sale')return true;if(!quiet&&typeof toast==='function')toast(RO_MSG);return false},
+  roError(){const e=new Error(RO_MSG);e.status=403;e.readOnly=true;return e},
+  initial(n,e){const s=String(n||'').trim();const m=s.match(/[A-Za-z0-9ก-ฮ]/)||String(e||'?').match(/[A-Za-z0-9]/);return (m?m[0]:'?').toUpperCase()},
+  /* full-screen gate: 'loading' | 'signin' | 'denied' | 'err' | null (hide) */
+  gate(state,o={}){const g=$('skgate');
+    gateOff.forEach(n=>n.inert=false);gateOff=[];
+    if(!state){g.hidden=true;g.innerHTML='';return}
+    const brand=`<p class="skbrand">Sale Center<small>Union Belt · UNB</small></p><div class="skrule"></div>`;
+    const ms='<span class="skms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+    const contact=`<a href="mailto:${ADMIN0}?subject=${encodeURIComponent('ขอสิทธิ์ใช้งาน Sale Center')}">ติดต่อผู้ดูแลระบบ</a>`;
+    g.innerHTML=`<div class="skcard">${
+      state==='loading'?`<div class="skseal" aria-hidden="true">SC</div>${brand}<div class="skspin" role="status" aria-label="กำลังโหลด"></div><p class="skp" id="skgh">${h(o.text||'กำลังตรวจสอบสิทธิ์การเข้าใช้…')}</p>`
+      :state==='signin'?`<div class="skseal" aria-hidden="true">SC</div>${brand}<h1 class="skh" id="skgh">เข้าสู่ระบบ</h1><p class="skp">ใช้บัญชี Microsoft 365 ของบริษัท<br>อีเมลและรหัสผ่านเดียวกับ Outlook / Teams</p>${o.error?`<div class="skerr" role="alert">${h(o.error)}</div>`:''}<button type="button" class="skbtn" id="sk_login">${ms}<span>เข้าสู่ระบบด้วยบัญชี Microsoft</span></button><p class="sknote">ระบบจะพากลับมาหน้านี้หลังเข้าสู่ระบบ<br>ใช้ได้เฉพาะผู้ที่ได้รับสิทธิ์ · ${contact}</p>`
+      :state==='denied'?`<div class="skseal bad" aria-hidden="true">!</div>${brand}<h1 class="skh" id="skgh">ไม่มีสิทธิ์เข้าใช้</h1><p class="skp" style="margin-bottom:8px">บัญชีนี้ยังไม่อยู่ในรายชื่อผู้ใช้ Sale Center</p><div class="skmail">${h(o.email||'')}</div><p class="skp">กรุณา${contact}เพื่อขอสิทธิ์ แล้วกด “ลองอีกครั้ง”<br>หรือออกจากระบบเพื่อใช้บัญชีอื่น</p><button type="button" class="skbtn" id="sk_out">ออกจากระบบ</button><button type="button" class="skbtn ghost" id="sk_retry">ลองอีกครั้ง</button>`
+      :`<div class="skseal bad" aria-hidden="true">!</div>${brand}<h1 class="skh" id="skgh">เชื่อมต่อไม่สำเร็จ</h1><div class="skerr" role="alert">${h(o.msg||'เกิดข้อผิดพลาด')}</div><button type="button" class="skbtn" id="sk_retry">ลองใหม่</button>${o.onLogout?'<button type="button" class="skbtn ghost" id="sk_out">ออกจากระบบ</button>':''}`
+    }</div>`;
+    g.hidden=false;
+    gateOff=[...document.body.children].filter(n=>n!==g&&!n.inert&&!/^(SCRIPT|STYLE)$/.test(n.tagName)&&!n.classList.contains('toast')&&!n.classList.contains('skdemo'));gateOff.forEach(n=>n.inert=true);
+    const lb=$('sk_login');if(lb)lb.onclick=async()=>{lb.disabled=true;lb.querySelector('span:last-child').textContent='กำลังไปหน้า Microsoft…';
+      try{await o.onLogin()}catch(e){ACL.gate('signin',{...o,error:'เข้าสู่ระบบไม่สำเร็จ: '+(e&&e.message||e)})}};
+    if($('sk_out'))$('sk_out').onclick=()=>o.onLogout&&o.onLogout();
+    if($('sk_retry'))$('sk_retry').onclick=()=>o.onRetry?o.onRetry():location.reload();
+    setTimeout(()=>{const f=g.querySelector('button');if(f&&!g.hidden)f.focus({preventScroll:true})},30)},
+  /* who is signed in: avatar initial, name, role badge, sign-out; admin menu; read-only body class */
+  user(u,onLogout){role=u&&u.role||null;
+    document.body.classList.toggle('skro',role==='viewer');document.body.dataset.skrole=role||'';
+    $('nvadm').hidden=role!=='admin';
+    const f=$('nvfoot');if(!u){f.hidden=true;f.innerHTML='';return}
+    const nm=u.name||u.email||'';
+    f.innerHTML=`<div class="nvme" title="${h(nm)}${u.email?' · '+h(u.email):''}"><span class="nvav" aria-hidden="true">${h(ACL.initial(u.name,u.email))}</span><span class="nvwho"><b>${h(nm)}</b><span class="nvrole r-${h(role)}">${h(ROLES[role]||role)}</span></span><button type="button" class="nvout" id="nvout" aria-label="ออกจากระบบ" data-tip="ออกจากระบบ">${svg('logout')}</button></div>`;
+    f.hidden=false;$('nvout').onclick=()=>{close(false);onLogout&&onLogout()};sync()},
+  /* thin notice under the page top; null hides it */
+  notice(html){let n=$('sknotice');if(!html){if(n)n.hidden=true;return}
+    if(!n){n=document.createElement('div');n.className='sknotice';n.id='sknotice';n.setAttribute('role','status');document.body.insertBefore(n,document.body.firstChild)}
+    n.innerHTML=`<span>${html}</span><button type="button" aria-label="ปิดข้อความนี้">ปิด</button>`;n.hidden=false;n.querySelector('button').onclick=()=>{n.hidden=true}},
+  /* ?demo only: pick a role to see each state */
+  demo(cur,opts,onChange){let d=$('skdemo');if(!d){d=document.createElement('label');d.className='skdemo';d.id='skdemo';document.body.appendChild(d)}
+    d.innerHTML=`<span>ทดลองสิทธิ์</span><select id="skdemo_sel" aria-label="ทดลองสิทธิ์ (โหมดทดลอง)">${opts.map(([k,t])=>`<option value="${k}"${k===cur?' selected':''}>${t}</option>`).join('')}</select>`;
+    $('skdemo_sel').onchange=e=>onChange(e.target.value)}
+};
+const gt=document.createElement('div');gt.className='skgate';gt.id='skgate';gt.hidden=true;gt.setAttribute('role','dialog');gt.setAttribute('aria-modal','true');gt.setAttribute('aria-labelledby','skgh');document.body.appendChild(gt);
+window.SKACL=ACL;
 paintTog();sync();
 })();
 </script>

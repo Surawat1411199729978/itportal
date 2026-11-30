@@ -336,6 +336,62 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 }
 .sheet:not(.on){box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.nvit,.nvtab,.nvit .nvl,.nvgh{transition:none!important}html.nvanim .nvside,html.nvanim body.hasnav,html.nvanim body.hasnav .sheet,.nvside,.nvside.open{transition:none!important}}
+/* ===== Sale Center access: sign-in gate, user chip, admin menu, read-only (SK_BUILD 2026-11-30.3) ===== */
+.skgate,.nvfoot,.sknotice,.skdemo,.nvav,.nvrole{--sk-paper:#f7f5f0;--sk-card:#fffefb;--sk-ink:#2b2b2b;--sk-sub:#5f5a53;--sk-line:#e6e1d7;--sk-ind:#3a5a80;--sk-ind-ink:#2f4a6b;--sk-ind-soft:#e9eef4;--sk-sakura:#d9a5ac;--sk-sakura-soft:#f8ecec;--sk-bad:#a5463a;--sk-bad-soft:#f7e8e4;--sk-matcha:#4d7340;--sk-matcha-soft:#ebf1e4}
+.skgate{position:fixed;inset:0;z-index:46;display:grid;place-items:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);color:var(--sk-ink);
+ background:radial-gradient(1200px 600px at 85% -10%,var(--sk-sakura-soft),transparent 60%),radial-gradient(900px 500px at -10% 110%,var(--sk-ind-soft),transparent 60%),var(--sk-paper)}
+.skgate[hidden]{display:none!important}
+.skcard{position:relative;width:100%;max-width:420px;box-sizing:border-box;background:var(--sk-card);border:1px solid var(--sk-line);border-radius:12px;padding:36px 28px 26px;text-align:center}
+.skcard:before{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--sk-ind),var(--sk-sakura))}
+.skseal{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:10px;border:1.5px solid var(--sk-ind);color:var(--sk-ind);font-weight:700;font-size:17px;letter-spacing:.06em;margin-bottom:14px}
+.skseal.bad{border-color:var(--sk-bad);color:var(--sk-bad)}
+.skbrand{margin:0;font-size:24px;font-weight:600;letter-spacing:.04em;color:var(--sk-ink);line-height:1.35}
+.skbrand small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;letter-spacing:.12em;color:var(--sk-sub)}
+.skrule{width:36px;height:2px;margin:16px auto 18px;border-radius:2px;background:var(--sk-sakura)}
+.skh{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--sk-ink)}
+.skp{margin:0 0 18px;font-size:14.5px;line-height:1.7;color:var(--sk-sub)}
+.skbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;box-sizing:border-box;padding:10px 18px;border:1px solid var(--sk-ind);border-radius:8px;background:var(--sk-ind);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;text-decoration:none}
+.skbtn:hover{background:var(--sk-ind-ink)}
+.skbtn:disabled{opacity:.6;cursor:progress}
+.skbtn.ghost{background:transparent;color:var(--sk-ind);margin-top:10px}
+.skbtn.ghost:hover{background:var(--sk-ind-soft)}
+.skbtn:focus-visible{outline:2px solid var(--sk-ind);outline-offset:2px}
+.skms{display:grid;grid-template-columns:repeat(2,8px);gap:2px;flex:none}.skms i{width:8px;height:8px;background:#fff;opacity:.92}
+.sknote{margin:16px 0 0;font-size:13px;line-height:1.65;color:var(--sk-sub)}
+.skmail{display:inline-block;max-width:100%;margin:2px 0 16px;padding:6px 12px;border-radius:999px;background:var(--sk-bad-soft);color:var(--sk-bad);font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
+.skerr{margin:0 0 16px;padding:10px 12px;border-radius:8px;background:var(--sk-bad-soft);color:var(--sk-bad);font-size:13.5px;text-align:left;overflow-wrap:anywhere}
+.skspin{width:28px;height:28px;margin:6px auto 12px;border-radius:50%;border:2.5px solid var(--sk-line);border-top-color:var(--sk-ind);animation:skspin .9s linear infinite}
+@keyframes skspin{to{transform:rotate(360deg)}}
+/* user chip in the sidebar footer */
+.nvside .nvfoot{margin-top:auto;padding-top:14px}
+.nvfoot[hidden]{display:none!important}
+.nvme{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 10px;border:1px solid var(--sk-line);border-radius:10px;background:var(--sk-card);min-width:0}
+.nvav{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--sk-ind-soft);color:var(--sk-ind);font-weight:700;font-size:15px}
+.nvwho{flex:1;min-width:0;line-height:1.35}
+.nvwho b{display:block;font-size:14px;font-weight:600;color:var(--sk-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvrole{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--sk-ind-soft);color:var(--sk-ind-ink)}
+.nvrole.r-admin{background:var(--sk-sakura-soft);color:#8f4a53}.nvrole.r-viewer{background:#efebe3;color:var(--sk-sub)}.nvrole.r-sale{background:var(--sk-matcha-soft);color:var(--sk-matcha)}
+.nvout{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--sk-sub);cursor:pointer;-webkit-appearance:none;appearance:none}
+.nvout:hover{background:var(--sk-bad-soft);color:var(--sk-bad)}
+.nvout:focus-visible{outline:2px solid var(--nvacc);outline-offset:2px}
+.nvadm[hidden]{display:none!important}
+@media (min-width:760px){
+ html.nvcol .nvme{flex-direction:column;padding:6px 0;border:0;background:none;gap:4px}
+ html.nvcol .nvwho{display:none}
+}
+/* "access list not set up yet" notice (shown to everyone until an admin creates it) */
+.sknotice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;margin:0;padding:10px 16px;background:#f6eddb;color:#6f4a0e;border-bottom:1px solid #eadcbf;font-size:14px;line-height:1.5}
+.sknotice[hidden]{display:none!important}
+.sknotice b{font-weight:600}
+.sknotice button{margin-left:auto;min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+/* demo-only role switcher (?demo) */
+.skdemo{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:47;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border:1px dashed var(--sk-sakura);border-radius:999px;background:var(--sk-card);color:var(--sk-sub);font-size:12.5px;box-shadow:0 4px 14px rgba(43,40,32,.12)}
+.skdemo select{min-height:44px;border:0;border-radius:999px;padding:0 10px;background:var(--sk-sakura-soft);color:var(--sk-ink);font:inherit;font-size:14px;font-weight:600}
+@media (min-width:760px){.skdemo{bottom:16px}}
+body:has(.nvside.open) .skdemo{display:none}
+/* read-only (viewer): write controls are hidden; the code also refuses writes */
+body.skro .sk-w{display:none!important}
+body .toast{z-index:80!important}
 </style>
 <link rel="stylesheet" href="./popup.css?v=2026-11-29.23">
 <script src="./popup.js?v=2026-11-29.23"></script>
@@ -363,6 +419,10 @@ body.hasnav main{padding-bottom:calc(var(--safe-b,0px) + 112px)!important}
 @media print{#sheet .irc .irw{box-shadow:none}}
 </style>
 <link rel="stylesheet" href="./apple.css?v=2026-11-29.62">
+<style id="sk-access">
+/* ===== Access (page part, SK_BUILD 2026-11-30.3): viewer hides write controls ===== */
+body.skro :is(#addBtn,#e_save,#e_delbtn,#s_save,#s_del,#s_nt_send,#readPdfBtn,#pdfbar,#dropcover){display:none!important}
+</style>
 <style id="washi-nav">
 /* ===== Washi theme · navigation (identical in index.html and so.html) ===== */
 .nvside,.nvbar{--nvacc:#3a5a80;--nvsoft:#e9eef4;--nvsub:#6a655e;color:#2b2b2b}
@@ -469,6 +529,7 @@ function setSync(state,txt){$('dot').className='dot '+(state||'');$('syncTxt').t
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS_KEY)||'{}');return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{...v,id:k}]))}catch(e){return{}}}
 function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(items))}catch(e){}}
 async function writeItem(id,data){
+  if(!skCan())return;
   data.updatedAt=new Date().toISOString();
   items[id]={...data,id};
   render();
@@ -481,6 +542,7 @@ async function writeItem(id,data){
   } else saveLocal();
 }
 async function removeItem(id){
+  if(!skCan())return;
   delete items[id];render();
   if(mode==='db'){try{await db.collection('items').doc(id).delete()}catch(e){toast('ลบไม่สำเร็จ')}}
   else saveLocal();
@@ -489,6 +551,7 @@ async function removeItem(id){
 function loadLocalSO(){try{const o=JSON.parse(localStorage.getItem(LS_SO)||'{}');return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{...v,id:k}]))}catch(e){return{}}}
 function saveLocalSO(){try{localStorage.setItem(LS_SO,JSON.stringify(soItems))}catch(e){}}
 async function writeSO(id,data){
+  if(!skCan())return;
   data={...data};delete data.id;data.updatedAt=new Date().toISOString();
   soItems[id]={...data,id};render();
   if(mode==='db'){
@@ -500,6 +563,7 @@ async function writeSO(id,data){
   } else saveLocalSO();
 }
 async function removeSO(id){
+  if(!skCan())return;
   delete soItems[id];render();
   if(mode==='db'){try{await db.collection('so').doc(id).delete()}catch(e){toast('ลบไม่สำเร็จ')}}
   else saveLocalSO();
@@ -509,12 +573,13 @@ async function removeSO(id){
 const CFG={clientId:'73241ae0-9aa1-49fe-b2c7-caa2449a0091',tenantId:'410b700e-bb2a-46d2-b4c0-449aec007d0e',siteUrl:'https://unboffice.sharepoint.com/sites/ITPortal'};
 const SCOPES=['User.Read','Sites.ReadWrite.All'],SP_LIST='Sale KPI',SP_DIR='Check list SO';
 let msalApp=null,account=null,siteId='',listId='',driveId='',me='',errMsg='',spFolderUrl='';
-const spIds={},spChain={};
+const spIds={},spChain={};let aclRecs=[];
 async function token(sc){
   sc=sc||SCOPES;
   try{return (await msalApp.acquireTokenSilent({scopes:sc,account})).accessToken}
   catch(e){await msalApp.acquireTokenRedirect({scopes:sc,account});throw e}}
 async function g(path,opt={}){
+  if(opt.method&&opt.method!=='GET'&&!opt.skRO&&!SKACL.canWrite())throw SKACL.roError();
   const t=await token(opt.sc);const headers={Authorization:'Bearer '+t,...(opt.headers||{})};let body=opt.body;
   if(opt.json!==undefined){headers['Content-Type']='application/json';body=JSON.stringify(opt.json)}
   let r;
@@ -544,11 +609,12 @@ async function spDel(c,k){
 }
 const db={collection:c=>({doc:k=>({set:b=>spSet(c,k,b),delete:()=>spDel(c,k)})})};
 async function spLoad(){
-  const ni={},ns={},best={};notifyGroups=[];
+  const ni={},ns={},best={};notifyGroups=[];aclRecs=[];
   let next=`/sites/${siteId}/lists/${listId}/items?$expand=fields($select=Title,Data)&$top=999`;
   while(next){const r=await g(next);
     r.value.forEach(it=>{let d=null;try{d=JSON.parse(it.fields.Data||'')}catch(_){}
       if(d&&d.type==='cmcfg'&&Array.isArray(d.groups)){notifyGroups=d.groups.filter(x=>x&&x.id);return}
+      if(d&&d.type==='acl'){aclRecs.push({...d,_id:it.id});return}
       if(!d||(d.type!=='so'&&d.type!=='del')||!d.key||!d.v)return;
       const c=d.type==='so'?'so':'items',key=c+'/'+d.key,u=String(d.v.updatedAt||'');
       if(best[key]!=null&&best[key]>u)return;best[key]=u;spIds[key]=it.id;
@@ -572,27 +638,64 @@ async function spUpload(file,name){
 async function spFetch(id){return g(`/drives/${driveId}/items/${id}/content`,{raw:true})}
 const fileRecOf=id=>{for(const s of [...Object.values(soItems),...Object.values(items)])for(const f of (s.files||[]))if(f.id===id)return f;return null};
 function makeAssets(){return {
-  upload:async(file,o)=>{if(file.size>20*1048576)throw{code:'too_large'};
+  upload:async(file,o)=>{if(!skCan())throw{code:'read_only'};if(file.size>20*1048576)throw{code:'too_large'};
     const so=attachCtx&&attachCtx.kind==='so'&&soItems[attachCtx.id]?soItems[attachCtx.id].so:(o&&o.so)||'';
     const name=(so&&!String(file.name).toUpperCase().includes(String(so).toUpperCase())?so+' - ':'')+file.name;
     try{const it=await spUpload(file,name);return {id:it.id,sizeBytes:it.size,url:it.webUrl,name:it.name}}catch(e){throw {code:e&&e.code||'error'}}},
   delete:id=>g(`/drives/${driveId}/items/${id}`,{method:'DELETE'})}}
-function showSignin(){mode='signin';setSync('warn','ยังไม่ได้เข้าสู่ระบบ');render()}
+/* ---------- access: sign-in → allowed-user list → role (shared rules live in SKACL, in the navigation script) ---------- */
+const DEMO=new URLSearchParams(location.search).has('demo');
+let skMe={email:'',name:''};
+const skCan=()=>!!window.SKACL&&SKACL.canWrite();
+const SK_DEMO_OPTS=[['admin','ผู้ดูแลระบบ'],['sale','Sale'],['viewer','ดูอย่างเดียว'],['denied','ไม่มีสิทธิ์'],['unset','ยังไม่ตั้งค่าสิทธิ์'],['signin','หน้าเข้าสู่ระบบ']];
+const SK_DEMO_WHO={admin:{email:'Surawat@unboffice.onmicrosoft.com',name:'Surawat Suktachai'},sale:{email:'sale.demo@unboffice.onmicrosoft.com',name:'ทดลอง ฝ่ายขาย'},viewer:{email:'viewer.demo@unboffice.onmicrosoft.com',name:'ทดลอง ดูอย่างเดียว'},denied:{email:'guest.demo@example.com',name:'บุคคลภายนอก (ทดลอง)'},unset:{email:'sale.demo@unboffice.onmicrosoft.com',name:'ทดลอง ฝ่ายขาย'}};
+function skShowGate(){if(!window.SKACL)return;
+  if(mode==='signin')SKACL.gate('signin',{onLogin:()=>{if(DEMO){toast('โหมดทดลอง: ไม่ได้เชื่อม Microsoft จริง');skShowGate();return}return msalApp.loginRedirect({scopes:SCOPES})}});
+  else if(mode==='denied')SKACL.gate('denied',{email:skMe.email,onLogout:skLogout,onRetry:()=>location.reload()});
+  else if(mode==='err')SKACL.gate('err',{msg:errMsg,onRetry:()=>location.reload(),onLogout:account?skLogout:null});
+  else if(mode==='loading')SKACL.gate('loading')}
+function skLogout(){if(!confirm('ออกจากระบบ Sale Center?'))return;
+  if(DEMO){const u=new URL(location.href);u.searchParams.set('role','signin');location.replace(u.toString());return}
+  if(msalApp)msalApp.logoutRedirect({account,postLogoutRedirectUri:location.origin+location.pathname})}
+/* same rules as index.html: see SKACL.resolve (bootstrap for Surawat, explicit 'unset' fallback for everyone else) */
+async function skAuth(acl){
+  let r=SKACL.resolve(acl,skMe.email);
+  if(r.state==='bootstrap'){SKACL.user({...skMe,role:'admin'},skLogout);
+    if(!DEMO){const d={type:'acl',users:[{email:skMe.email,name:skMe.name,role:'admin'}],updatedAt:new Date().toISOString(),by:SKACL.norm(skMe.email)};
+      try{await g(`/sites/${siteId}/lists/${listId}/items`,{method:'POST',json:{fields:{Title:'ACL · สิทธิ์ผู้ใช้ Sale Center',Data:JSON.stringify(d)}}});setTimeout(()=>toast('เริ่มใช้ระบบสิทธิ์แล้ว · คุณเป็นผู้ดูแลระบบคนแรก'),300)}
+      catch(e){SKACL.notice('<b>สร้างรายชื่อผู้ใช้ไม่สำเร็จ</b> · '+esc(e.message))}}
+    r={state:'ok',role:'admin'}}
+  if(r.state==='denied'){SKACL.user(null);mode='denied';setSync('warn','ไม่มีสิทธิ์เข้าใช้');render();return false}
+  SKACL.user({...skMe,role:r.role},skLogout);
+  /* FALLBACK (no access list yet): everyone is let in as before, with this notice */
+  if(r.state==='unset')SKACL.notice('<b>ระบบยังไม่ได้ตั้งค่าสิทธิ์</b> · ตอนนี้ทุกคนในบริษัทเข้าใช้ได้ตามปกติ จนกว่าผู้ดูแลระบบจะเพิ่มรายชื่อผู้ใช้');
+  return true}
+const skDom=()=>document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
 async function init(){
   render();
+  await skDom(); /* the shared SKACL helpers are defined by the navigation script, which runs after this one */
+  if(DEMO){ /* ?demo: no Microsoft sign-in; data stays in this browser; role picked with the switcher */
+    const q=new URLSearchParams(location.search);let dr=q.get('role')||(q.get('gate')==='signin'?'signin':'admin');if(!SK_DEMO_OPTS.some(o=>o[0]===dr))dr='admin';
+    SKACL.demo(dr,SK_DEMO_OPTS,v=>{const u=new URL(location.href);u.searchParams.delete('gate');u.searchParams.set('role',v);location.replace(u.toString())});
+    if(dr==='signin'){mode='signin';render();return}
+    skMe={...SK_DEMO_WHO[dr]};me=skMe.name+' (demo)';
+    const W=SK_DEMO_WHO,acl=dr==='unset'?null:{type:'acl',users:[{...W.admin,role:'admin'},{...W.sale,role:'sale'},{...W.viewer,role:'viewer'}]};
+    if(!await skAuth(acl))return;
+    items=loadLocal();soItems=loadLocalSO();mode='local';setSync('warn','โหมดทดลอง · เก็บในเครื่องนี้');render();return}
   try{
     msalApp=new window.msal.PublicClientApplication({auth:{clientId:CFG.clientId,authority:'https://login.microsoftonline.com/'+CFG.tenantId,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
     await msalApp.handleRedirectPromise().catch(()=>{});
     account=msalApp.getActiveAccount()||msalApp.getAllAccounts()[0]||null;
-    if(!account){showSignin();return}
-    msalApp.setActiveAccount(account);me=account.name||account.username;
-    setSync('','กำลังโหลดจาก SharePoint…');
+    if(!account){mode='signin';setSync('warn','ยังไม่ได้เข้าสู่ระบบ');render();return}
+    msalApp.setActiveAccount(account);me=account.name||account.username;skMe={email:account.username||'',name:account.name||''};
+    skShowGate();setSync('','กำลังโหลดจาก SharePoint…');
     const u=new URL(CFG.siteUrl);siteId=(await g(`/sites/${u.hostname}:${u.pathname}?$select=id`)).id;
     let next=`/sites/${siteId}/lists?$select=id,displayName&$top=200`;
     while(next&&!listId){const r=await g(next);const l=r.value.find(x=>x.displayName===SP_LIST);if(l)listId=l.id;next=r['@odata.nextLink']}
     if(!listId)throw new Error('ไม่พบ list "'+SP_LIST+'" ใน SharePoint');
-    const d=await g(`/sites/${siteId}/drive?$select=id,webUrl`);driveId=d.id;spFolderUrl=d.webUrl+'/'+encodeURIComponent(SP_DIR);
     await spLoad();
+    if(!await skAuth(SKACL.pick(aclRecs))){items={};soItems={};return}
+    const d=await g(`/sites/${siteId}/drive?$select=id,webUrl`);driveId=d.id;spFolderUrl=d.webUrl+'/'+encodeURIComponent(SP_DIR);
     mode='db';assetsApi=makeAssets();sampleApi={};
     setSync('ok','เชื่อม SharePoint แล้ว · '+me);render();
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
@@ -619,10 +722,9 @@ function render(){
   $('title').textContent='Check list SO';
   $('q').placeholder=view==='so'?'ค้นหา SO, P/O, QT':'ค้นหา P/O, รหัส, สเปก, SO, INV';
   $('fabTxt').textContent=view==='so'?'วางรายการ SO':'เพิ่มรายการ';
-  $('addBtn').style.display=mode==='db'?'':'none';
-  if(mode==='signin'||mode==='err'){$('stats').innerHTML='';$('pdfbar').style.display='none';$('notice').innerHTML='';$('typebar').style.display='none';
-    $('list').innerHTML=mode==='signin'?`<div class="empty"><div class="big">🔐</div><b>เข้าสู่ระบบด้วยบัญชีบริษัท</b><br><span class="hint">ใช้อีเมลและรหัสผ่าน Microsoft 365 · ข้อมูลเก็บใน SharePoint ของบริษัท</span><br><br><button class="btn pri" id="loginBtn" style="flex:none;padding:12px 22px">เข้าสู่ระบบ Microsoft 365</button></div>`:`<div class="empty"><div class="big">⚠️</div><b>เชื่อม SharePoint ไม่สำเร็จ</b><br><span class="hint">${esc(errMsg)}</span><br><br><button class="btn pri" onclick="location.reload()" style="flex:none;padding:10px 18px">ลองใหม่</button></div>`;
-    if($('loginBtn'))$('loginBtn').onclick=()=>msalApp.loginRedirect({scopes:SCOPES});return}
+  $('addBtn').style.display=(mode==='db'||mode==='local')&&window.SKACL&&SKACL.canWrite(true)?'':'none';
+  if(mode==='signin'||mode==='err'||mode==='denied'){$('stats').innerHTML='';$('pdfbar').style.display='none';$('notice').innerHTML='';$('typebar').style.display='none';$('list').innerHTML='';skShowGate();return}
+  if(window.SKACL&&$('skgate')&&!$('skgate').hidden)SKACL.gate(null);
   $('typebar').style.display='';
   $('notice').innerHTML=false?`<div class="notice">เปิดหน้านี้นอก claude.ai จึงบันทึกไว้ในเครื่องนี้เท่านั้น เปิดผ่านลิงก์ claude.ai เพื่อซิงก์ข้อมูลทุกเครื่อง</div>`:'';
   $('pdfbar').style.display=view==='so'&&sampleApi?'':'none';
@@ -767,10 +869,15 @@ function openCatalogSheet(){
   #sheet .irc .irnote{font-size:12px;color:var(--muted);margin-top:8px}
   #sheet .irc .irpdfbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
   #sheet .irc .irpb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+  #sheet .irbrands{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  #sheet .irbrand{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:default}
+  #sheet a.irbrand{color:var(--acc);cursor:pointer}
+  #sheet .irbrand.on{background:var(--acc-soft,#e9eef4);color:var(--acc);border-color:var(--acc)}
   @media(max-width:600px){#sheet .irc .irw table{min-width:560px}}
   </style>`;
   openSheet(css+`<div class="irhead"><h2>Catalog Roller · Interroll</h2><button class="irclose" id="irc_x" type="button">ปิด</button></div>
   <div class="irmeta">คลังความรู้ · ข้อมูลอ้างอิงสำหรับทีมขาย/ฝ่ายปฏิบัติการ</div>
+  <div class="irbrands"><span class="irbrand on" aria-current="page">Interroll</span><a class="irbrand" href="./rulmeca.html">Rulmeca Carrier Roller</a></div>
   <div class="irc">
   <h3>📄 ลิงก์ Catalog PDF</h3>${table(['รายการ'],pdfRows)}
   <h3>⚖️ กลุ่มผลิตภัณฑ์ (Weight Class)</h3>${table(['น้ำหนัก','Series','Max Load','เส้นผ่านศูนย์กลาง (mm)'],CLASSES)}
@@ -873,8 +980,8 @@ function openMenu(){
   openSheet(`<h2>เมนู</h2><div class="meta">${Object.keys(soItems).length} SO</div>
   <div class="menu">
     <button class="btn" id="m_imp" style="display:none"></button>
-    <button class="btn" id="m_so">🏭 วางรายการ SO ที่กำลังผลิต (คัดลอกจากโปรแกรม)</button>
-    <button class="btn" id="m_pdf">📄 อ่านใบ SO จาก PDF แล้วกรอกให้อัตโนมัติ</button>
+    <button class="btn sk-w" id="m_so">🏭 วางรายการ SO ที่กำลังผลิต (คัดลอกจากโปรแกรม)</button>
+    <button class="btn sk-w" id="m_pdf">📄 อ่านใบ SO จาก PDF แล้วกรอกให้อัตโนมัติ</button>
     <a class="btn" href="${esc(spFolderUrl||'#')}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">☁️ เปิดโฟลเดอร์ SharePoint (Check list SO)</a>
     <button class="btn" id="m_copy">📋 คัดลอกรายการ SO เป็นตาราง (วางใน Excel/LINE ได้)</button>
     <button class="btn" id="m_expand" style="display:none"></button>
@@ -883,7 +990,7 @@ function openMenu(){
   <div class="hint" style="margin:0 2px 12px">ติดตั้งบน iPhone: เปิดลิงก์ใน Safari → ปุ่มแชร์ → “เพิ่มไปยังหน้าจอโฮม”</div>
   <button class="btn" id="m_close" style="width:100%">ปิด</button>`);
   $('m_close').onclick=closeSheet;
-  $('m_out').onclick=()=>{if(msalApp)msalApp.logoutRedirect({account})};
+  $('m_out').onclick=()=>{closeSheet();skLogout()};
   $('m_imp').onclick=()=>{closeSheet();$('file').click()};
   $('m_copy').onclick=copySOTable;
   $('m_so').onclick=openSOPaste;
@@ -1535,8 +1642,8 @@ $('menuBtn').onclick=openMenu;
 init();
 
 /* ===== auto-update: reload once when a newer build is online ===== */
-const SK_BUILD='2026-11-30.1';
-async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
+const SK_BUILD='2026-11-30.4';
+async function skCheckUpdate(){try{if(document.querySelector('#sheet.on,.sheet.on,#viewer.on,#skgate:not([hidden])'))return;const r=await fetch(location.pathname.replace(/[^/]*$/,'')+'so.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/SK_BUILD='([^']+)'/);
   if(m&&m[1]!==SK_BUILD){const k='sk-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.toString())}}catch(_){}}
 skCheckUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')skCheckUpdate()});
 </script>
@@ -1549,18 +1656,24 @@ const I={kpi:'<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><pat
  so:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
  meet:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
  jd:'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+ files:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 10v6m-2-2 2 2 2-2"/>',
  portal:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
  more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  menu:'<path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/>',
  pclose:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
  popen:'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>'};
 const svg=k=>`<svg class="nvi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${I[k]}</svg>`;
 const M=[{k:'salekpi',href:'./',t:'KPI',s:'KPI',ic:'kpi',g:1},{k:'cm',href:'./#cmail',t:'Mail Sale Center',s:'Mail',ic:'mail',g:1},
  {k:'orders',href:'./ordertrack.html',t:'Order (SO)',s:'Order',ic:'so',g:1},
  {k:'req',href:'./#req',t:'ใบคำขอพัฒนาระบบ',s:'ใบคำขอ',ic:'req',g:1},{k:'so',href:'./so.html',t:'Check list SO',s:'SO',ic:'so',g:1},{k:'pcs',href:'../pcs/index.html',t:'PCS Pricing',s:'PCS',ic:'portal',g:1},
  {k:'meet',href:'./#meet',t:'นัดประชุม',s:'นัดประชุม',ic:'meet',g:2},{k:'jd',href:'./#jd',t:'หน้าที่งาน (JD)',s:'JD',ic:'jd',g:2},
- {k:'catalog',href:'#catalog',t:'Catalog Roller',s:'Catalog',ic:'req',g:3}];
+
+ {k:'forms',href:'./#forms',t:'Form Format',s:'Form Format',ic:'files',g:2},
+ {k:'catalog',href:'#catalog',t:'Catalog Roller',s:'Catalog',ic:'req',g:3},
+ {k:'users',href:'./#users',t:'จัดการผู้ใช้',s:'ผู้ใช้',ic:'users',g:4}];
 /* layout state: one class on <html> (nvcol) drives --nvw; the choice is remembered on desktop only */
 const H=document.documentElement,KEY='sk.nav.collapsed',WIDE=760,DESK=1200;
 const ls={get(){try{return localStorage.getItem(KEY)}catch(_){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(_){}}};
@@ -1572,7 +1685,9 @@ const html=`<nav class="nvside" id="nvside" aria-label="เมนูหลัก
 <button type="button" class="nvtog" id="nvtog" aria-controls="nvside"></button><button type="button" class="nvx" id="nvclose" aria-label="ปิดเมนู">${svg('x')}</button></div>
 <div class="nvgh" id="nvg1">งานหลัก</div><ul aria-labelledby="nvg1">${M.filter(m=>m.g===1).map(it).join('')}</ul>
 <div class="nvgh" id="nvg2">เอกสารแผนก</div><ul aria-labelledby="nvg2">${M.filter(m=>m.g===2).map(it).join('')}</ul>
-<div class="nvgh" id="nvg3">คลังความรู้</div><ul aria-labelledby="nvg3">${M.filter(m=>m.g===3).map(it).join('')}</ul></nav>
+<div class="nvgh" id="nvg3">คลังความรู้</div><ul aria-labelledby="nvg3">${M.filter(m=>m.g===3).map(it).join('')}</ul>
+<div class="nvadm" id="nvadm" hidden><div class="nvgh" id="nvg4">ผู้ดูแลระบบ</div><ul aria-labelledby="nvg4">${M.filter(m=>m.g===4).map(it).join('')}</ul></div>
+<div class="nvfoot" id="nvfoot" hidden></div></nav>
 <nav class="nvbar" aria-label="เมนูด่วน">${M.filter(m=>m.g===1).map(m=>`<a class="nvtab" href="${m.href}" data-nv="${m.k}">${svg(m.ic)}<span>${m.s}</span></a>`).join('')}<button type="button" class="nvtab" id="nvmore" aria-haspopup="dialog" aria-expanded="false" aria-controls="nvside">${svg('menu')}<span>เมนู</span></button></nav>
 <div class="nvscrim" id="nvscrim" hidden></div><div class="nvtip" id="nvtip" role="tooltip" hidden></div>`;
 document.body.insertAdjacentHTML('beforeend',html);document.body.classList.add('hasnav');
@@ -1601,8 +1716,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(isOpen()){
 side.addEventListener('keydown',e=>{if(e.key!=='Tab'||!isOpen())return;const F=[...side.querySelectorAll('a,button')].filter(x=>x.offsetParent);const f=F[0],l=F[F.length-1];
   if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}});
 const cur=()=>window.SKNAV&&SKNAV.current?SKNAV.current():'so';
-function sync(){const c=cur();document.body.dataset.nvpage=c;document.querySelectorAll('[data-nv]').forEach(a=>{if(a.dataset.nv===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const inMore=M.some(m=>m.g===2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
+function sync(){const key=cur(),c=key;document.body.dataset.nvpage=key;document.querySelectorAll('[data-nv]').forEach(a=>{if(a.dataset.nv===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const inMore=M.some(m=>m.g>=2&&m.k===c);more.classList.toggle('on',inMore);more.setAttribute('aria-label',inMore?'เมนู (หน้าปัจจุบันอยู่ในเมนูนี้)':'เมนู')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!a)return;const k=a.dataset.nv;hideTip();
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
   if(k==='catalog'){e.preventDefault();close(false);openCatalogSheet();return}
@@ -1610,6 +1725,68 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-nv]');if(!
 let lastW=mq(WIDE),lastD=mq(DESK);window.addEventListener('resize',()=>{const w=mq(WIDE),d=mq(DESK);if(w&&isOpen())close(false);if(w!==lastW||d!==lastD){lastW=w;lastD=d;apply()}});
 window.skNavSync=sync;window.skNavBadge=(k,n)=>document.querySelectorAll(`[data-nv="${k}"]`).forEach(a=>{let b=a.querySelector('.nvbadge');if(!n){if(b)b.remove();a.removeAttribute('aria-description');return}
   if(!b){b=document.createElement('span');b.className='nvbadge';b.setAttribute('aria-hidden','true');a.appendChild(b)}b.textContent=n>99?'99+':n;a.setAttribute('aria-description',`มีเมลใหม่ ${n} ฉบับ`)});
+/* ===== Sale Center access (shared by index.html and so.html): allowed users + roles + sign-in gate ===== */
+const ADMIN0='surawat@unboffice.onmicrosoft.com',RO_MSG='สิทธิ์ดูอย่างเดียว';
+const ROLES={admin:'ผู้ดูแลระบบ',sale:'Sale',viewer:'ดูอย่างเดียว'};
+const norm=e=>String(e||'').trim().toLowerCase();
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let role=null,gateOff=[];
+const ACL={ADMIN0,ROLES,RO_MSG,norm,
+  /* the access list is a record {type:'acl',users:[{email,name,role}],updatedAt,by} in list "Sale KPI"; newest wins */
+  pick:recs=>(recs||[]).filter(r=>r&&r.type==='acl'&&Array.isArray(r.users)).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0]||null,
+  /* What may this signed-in email do?
+     - acl record exists: on the list → its role; not on the list → 'denied'.
+     - FALLBACK while NO acl record exists yet (system not set up):
+         Surawat (ADMIN0)   → 'bootstrap' : becomes admin; the page creates the acl record.
+         anyone else        → 'unset'     : allowed in exactly as before (role 'sale') + a notice.  */
+  resolve(acl,email){const e=norm(email);
+    if(!acl)return e===ADMIN0?{state:'bootstrap',role:'admin'}:{state:'unset',role:'sale'};
+    const u=acl.users.find(x=>norm(x.email)===e);
+    return u?{state:'ok',role:ROLES[u.role]?u.role:'viewer',name:u.name||''}:{state:'denied',role:null}},
+  role:()=>role,
+  /* client-side guard for every write (save, delete, send mail, Teams post, upload) */
+  canWrite(quiet){if(role==='admin'||role==='sale')return true;if(!quiet&&typeof toast==='function')toast(RO_MSG);return false},
+  roError(){const e=new Error(RO_MSG);e.status=403;e.readOnly=true;return e},
+  initial(n,e){const s=String(n||'').trim();const m=s.match(/[A-Za-z0-9ก-ฮ]/)||String(e||'?').match(/[A-Za-z0-9]/);return (m?m[0]:'?').toUpperCase()},
+  /* full-screen gate: 'loading' | 'signin' | 'denied' | 'err' | null (hide) */
+  gate(state,o={}){const g=$('skgate');
+    gateOff.forEach(n=>n.inert=false);gateOff=[];
+    if(!state){g.hidden=true;g.innerHTML='';return}
+    const brand=`<p class="skbrand">Sale Center<small>Union Belt · UNB</small></p><div class="skrule"></div>`;
+    const ms='<span class="skms" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+    const contact=`<a href="mailto:${ADMIN0}?subject=${encodeURIComponent('ขอสิทธิ์ใช้งาน Sale Center')}">ติดต่อผู้ดูแลระบบ</a>`;
+    g.innerHTML=`<div class="skcard">${
+      state==='loading'?`<div class="skseal" aria-hidden="true">SC</div>${brand}<div class="skspin" role="status" aria-label="กำลังโหลด"></div><p class="skp" id="skgh">${h(o.text||'กำลังตรวจสอบสิทธิ์การเข้าใช้…')}</p>`
+      :state==='signin'?`<div class="skseal" aria-hidden="true">SC</div>${brand}<h1 class="skh" id="skgh">เข้าสู่ระบบ</h1><p class="skp">ใช้บัญชี Microsoft 365 ของบริษัท<br>อีเมลและรหัสผ่านเดียวกับ Outlook / Teams</p>${o.error?`<div class="skerr" role="alert">${h(o.error)}</div>`:''}<button type="button" class="skbtn" id="sk_login">${ms}<span>เข้าสู่ระบบด้วยบัญชี Microsoft</span></button><p class="sknote">ระบบจะพากลับมาหน้านี้หลังเข้าสู่ระบบ<br>ใช้ได้เฉพาะผู้ที่ได้รับสิทธิ์ · ${contact}</p>`
+      :state==='denied'?`<div class="skseal bad" aria-hidden="true">!</div>${brand}<h1 class="skh" id="skgh">ไม่มีสิทธิ์เข้าใช้</h1><p class="skp" style="margin-bottom:8px">บัญชีนี้ยังไม่อยู่ในรายชื่อผู้ใช้ Sale Center</p><div class="skmail">${h(o.email||'')}</div><p class="skp">กรุณา${contact}เพื่อขอสิทธิ์ แล้วกด “ลองอีกครั้ง”<br>หรือออกจากระบบเพื่อใช้บัญชีอื่น</p><button type="button" class="skbtn" id="sk_out">ออกจากระบบ</button><button type="button" class="skbtn ghost" id="sk_retry">ลองอีกครั้ง</button>`
+      :`<div class="skseal bad" aria-hidden="true">!</div>${brand}<h1 class="skh" id="skgh">เชื่อมต่อไม่สำเร็จ</h1><div class="skerr" role="alert">${h(o.msg||'เกิดข้อผิดพลาด')}</div><button type="button" class="skbtn" id="sk_retry">ลองใหม่</button>${o.onLogout?'<button type="button" class="skbtn ghost" id="sk_out">ออกจากระบบ</button>':''}`
+    }</div>`;
+    g.hidden=false;
+    gateOff=[...document.body.children].filter(n=>n!==g&&!n.inert&&!/^(SCRIPT|STYLE)$/.test(n.tagName)&&!n.classList.contains('toast')&&!n.classList.contains('skdemo'));gateOff.forEach(n=>n.inert=true);
+    const lb=$('sk_login');if(lb)lb.onclick=async()=>{lb.disabled=true;lb.querySelector('span:last-child').textContent='กำลังไปหน้า Microsoft…';
+      try{await o.onLogin()}catch(e){ACL.gate('signin',{...o,error:'เข้าสู่ระบบไม่สำเร็จ: '+(e&&e.message||e)})}};
+    if($('sk_out'))$('sk_out').onclick=()=>o.onLogout&&o.onLogout();
+    if($('sk_retry'))$('sk_retry').onclick=()=>o.onRetry?o.onRetry():location.reload();
+    setTimeout(()=>{const f=g.querySelector('button');if(f&&!g.hidden)f.focus({preventScroll:true})},30)},
+  /* who is signed in: avatar initial, name, role badge, sign-out; admin menu; read-only body class */
+  user(u,onLogout){role=u&&u.role||null;
+    document.body.classList.toggle('skro',role==='viewer');document.body.dataset.skrole=role||'';
+    $('nvadm').hidden=role!=='admin';
+    const f=$('nvfoot');if(!u){f.hidden=true;f.innerHTML='';return}
+    const nm=u.name||u.email||'';
+    f.innerHTML=`<div class="nvme" title="${h(nm)}${u.email?' · '+h(u.email):''}"><span class="nvav" aria-hidden="true">${h(ACL.initial(u.name,u.email))}</span><span class="nvwho"><b>${h(nm)}</b><span class="nvrole r-${h(role)}">${h(ROLES[role]||role)}</span></span><button type="button" class="nvout" id="nvout" aria-label="ออกจากระบบ" data-tip="ออกจากระบบ">${svg('logout')}</button></div>`;
+    f.hidden=false;$('nvout').onclick=()=>{close(false);onLogout&&onLogout()};sync()},
+  /* thin notice under the page top; null hides it */
+  notice(html){let n=$('sknotice');if(!html){if(n)n.hidden=true;return}
+    if(!n){n=document.createElement('div');n.className='sknotice';n.id='sknotice';n.setAttribute('role','status');document.body.insertBefore(n,document.body.firstChild)}
+    n.innerHTML=`<span>${html}</span><button type="button" aria-label="ปิดข้อความนี้">ปิด</button>`;n.hidden=false;n.querySelector('button').onclick=()=>{n.hidden=true}},
+  /* ?demo only: pick a role to see each state */
+  demo(cur,opts,onChange){let d=$('skdemo');if(!d){d=document.createElement('label');d.className='skdemo';d.id='skdemo';document.body.appendChild(d)}
+    d.innerHTML=`<span>ทดลองสิทธิ์</span><select id="skdemo_sel" aria-label="ทดลองสิทธิ์ (โหมดทดลอง)">${opts.map(([k,t])=>`<option value="${k}"${k===cur?' selected':''}>${t}</option>`).join('')}</select>`;
+    $('skdemo_sel').onchange=e=>onChange(e.target.value)}
+};
+const gt=document.createElement('div');gt.className='skgate';gt.id='skgate';gt.hidden=true;gt.setAttribute('role','dialog');gt.setAttribute('aria-modal','true');gt.setAttribute('aria-labelledby','skgh');document.body.appendChild(gt);
+window.SKACL=ACL;
 paintTog();sync();
 })();
 </script>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog Roller · Rulmeca Carrier Roller · UNB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --card:#fffefb; --k2:#f3f0ea; --fill:#efebe3;
+  --ink:#2b2b2b; --sub:#5f5a53; --muted:#5f5a53; --faint:#77716a;
+  --line:#e6e1d7; --line2:#d6cfc2;
+  --acc:#3a5a80; --acc-ink:#2f4a6b; --acc-soft:#e9eef4; --blue:#3a5a80;
+  --sakura:#d9a5ac; --sakura-soft:#f8ecec;
+  --r1:6px; --r2:8px; --r3:10px;
+  --f:"Noto Sans Thai","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:var(--f);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-underline-offset:3px}
+a:hover{color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px}
+h1{font-size:22px;margin:0;font-weight:600;letter-spacing:.03em;line-height:1.35;padding-bottom:10px;background:linear-gradient(var(--sakura),var(--sakura)) left bottom/28px 2px no-repeat}
+.sub{color:var(--sub);font-size:13px;margin-top:8px}
+.sub a{margin-right:.2em}
+.cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cat-tabs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--line2);border-radius:var(--r2);text-decoration:none;font-weight:600;color:var(--ink);background:var(--card)}
+.cat-tabs a[aria-current="page"]{background:var(--acc-soft);color:var(--acc-ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--sakura)}
+main{padding:20px 16px 72px;max-width:1100px;margin:0 auto}
+section{margin:28px 0}
+h2{font-size:17px;margin:0 0 12px;font-weight:600;letter-spacing:.02em;padding-bottom:8px;background:linear-gradient(var(--sakura),var(--sakura)) left bottom/24px 2px no-repeat}
+.card{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:16px 18px}
+.overview p{margin:0}
+.lead{font-size:15.5px}
+.toolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.search{position:relative}
+.search input{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:var(--r2);padding:10px 14px 10px 40px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.search input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(58,90,128,.12)}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc-soft);color:var(--acc-ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--sakura)}
+.count{font-size:13px;color:var(--sub);margin:0 0 10px}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r3);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--k2);font-size:12px;font-weight:500;color:var(--sub);letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(58,90,128,.04)}
+.series-cards{display:none;flex-direction:column;gap:10px}
+.scard{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:14px 16px}
+.scard h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.scard .use{color:var(--sub);font-size:13.5px;margin-bottom:10px}
+.scard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:13.5px}
+.scard dt{color:var(--sub);font-weight:500}
+.scard dd{margin:0}
+.empty{border:1px dashed var(--line2);border-radius:var(--r3);padding:20px 16px;color:var(--sub);text-align:center}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.set{min-height:44px;display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:10px 14px;font-weight:500}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+.contact .name{font-size:16.5px;font-weight:600;margin:0 0 8px}
+.contact address{font-style:normal;margin:0 0 12px;color:var(--ink)}
+.contact .acts{display:flex;flex-wrap:wrap;gap:8px}
+.contact .acts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line2);border-radius:var(--r2);text-decoration:none;font-weight:600;color:var(--acc-ink);background:var(--acc-soft)}
+.sources{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:hidden}
+.sources li{border-bottom:1px solid var(--line)}
+.sources li:last-child{border-bottom:0}
+.sources a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:10px 16px;text-decoration:none;color:var(--ink)}
+.sources a:hover{background:rgba(58,90,128,.04)}
+.sources .sl{font-weight:600;color:var(--acc)}
+.sources .su{font-size:12px;color:var(--sub);word-break:break-all}
+.foot{font-size:12px;color:var(--faint);margin-top:8px}
+@media(max-width:800px){
+  .table-only{display:none}
+  .series-cards{display:flex}
+}
+@media(min-width:801px){
+  table{min-width:760px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="./apple.css?v=2026-11-29.62">
+<style>
+/* Keep washi tokens after apple.css */
+:root:root{
+  --bg:#f7f5f0; --card:#fffefb; --ink:#2b2b2b; --muted:#5f5a53; --sub:#5f5a53;
+  --acc:#3a5a80; --acc-soft:#e9eef4; --blue:#3a5a80; --line:#e6e1d7;
+  --ap-radius:10px; --ap-shadow:none; --ap-blur:none;
+}
+body{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--f)!important;letter-spacing:.01em!important}
+header{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:var(--line)!important}
+h1,h2,h3{font-weight:600!important;letter-spacing:.02em!important}
+a{color:var(--acc)!important}
+.card,.scard,.wrap,.set,.sources,.empty{box-shadow:none!important;border-radius:var(--r3)!important}
+.cat-tabs a,.chips button,.contact .acts a{border-radius:var(--r2)!important}
+table thead th{background:var(--k2)!important;color:var(--sub)!important;text-transform:none!important;letter-spacing:.04em!important;font-weight:500!important}
+tbody tr:hover{background:rgba(58,90,128,.04)!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Catalog Roller · Rulmeca Carrier Roller</h1>
+  <div class="sub">ข้อมูลอ้างอิงสำหรับทีมขาย/ฝ่ายปฏิบัติการ · <a href="./">← กลับ Sale Center</a> · <a href="./interroll.html">Catalog Roller · Interroll</a></div>
+  <nav class="cat-tabs" aria-label="เลือกแค็ตตาล็อกลูกกลิ้ง">
+    <a href="./interroll.html">Interroll</a>
+    <a href="./rulmeca.html" aria-current="page">Rulmeca Carrier Roller</a>
+  </nav>
+</header>
+<main>
+<section>
+  <h2>ภาพรวมสินค้า</h2>
+  <div class="card overview">
+    <p class="lead">Rulmeca Carrier Roller (ลูกกลิ้งรับสายพานฝั่งบรรทุก, carrying/troughing idler) สำหรับสายพานลำเลียงวัสดุเทกอง ขนาดมาตรฐานตาม DIN 15207 / ISO 1537 และสั่งผลิตตาม CEMA, JIS ได้ ค่าโหลดในแคตตาล็อกอ้างอายุ 30,000 ชม. (PSV) และ 10,000 ชม. (PL/PLF, MPR)</p>
+  </div>
+</section>
+
+<section>
+  <h2>เปรียบเทียบซีรีส์</h2>
+  <div class="toolbar">
+    <div class="search">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <label class="visually-hidden" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">ค้นหาซีรีส์</label>
+      <input id="q" type="search" placeholder="ค้นหาซีรีส์ ท่อ เพลา แบริ่ง หรือการใช้งาน" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="กรองซีรีส์"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="wrap table-only">
+    <table>
+      <thead>
+        <tr>
+          <th>ซีรีส์</th>
+          <th>ท่อ Ø</th>
+          <th>เพลา Ø</th>
+          <th>แบริ่ง</th>
+          <th>อุณหภูมิ</th>
+          <th>การใช้งาน</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="series-cards" id="cards"></div>
+  <div class="empty" id="empty" hidden>ไม่พบซีรีส์ที่ตรงกับคำค้น</div>
+</section>
+
+<section>
+  <h2>ชุดขาตั้งฝั่งบรรทุก</h2>
+  <div class="sets" id="sets"></div>
+  <p class="note">โครงชุบกัลวาไนซ์จุ่มร้อนหรือทาสี</p>
+</section>
+
+<section>
+  <h2>ผู้ผลิต/ขายในไทย</h2>
+  <div class="card contact">
+    <p class="name">Rulmeca (Thailand) Co., Ltd.</p>
+    <address>55/12 หมู่ 15 Bangkok Free Trade Zone บางเสาธง สมุทรปราการ 10570</address>
+    <div class="acts">
+      <a href="tel:+6621825280">โทร +66 2 182 5280-85</a>
+      <a href="mailto:sales-th@rulmeca.com">sales-th@rulmeca.com</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>แหล่งอ้างอิง</h2>
+  <ul class="sources" id="sources"></ul>
+  <p class="foot">ข้อมูลสรุปจากงานวิจัยที่ส่งเข้า Sale Center · ไม่เพิ่มสเปกนอกเหนือจากแหล่งอ้างอิง · build 2026-11-30.2</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SERIES=[
+  {id:'psv',name:'PSV',pipe:'ท่อเหล็ก S235JR Ø63–219 มม.',shaft:'Ø20–50 มม.',bearing:'C3 6204/6205/6305/6206/6306/6308 ตามรุ่น PSV/1–PSV/7',temp:'−20 ถึง +100°C',use:'งานหนัก (เหมือง ปูน ท่าเรือ โรงไฟฟ้า)'},
+  {id:'mps',name:'MPS',pipe:'Ø50–102 มม.',shaft:'Ø15 มม.',bearing:'6202',temp:'—',use:'งานเบา–กลาง ความเร็วปานกลางถึงสูง'},
+  {id:'mpr',name:'MPR',pipe:'Ø60/76/89 มม.',shaft:'Ø15 มม.',bearing:'6202',temp:'—',use:'งานกลาง ราคาประหยัด ขึ้นรูปปลายท่อ (ไม่เชื่อม) เหมาะสภาพไม่เปียกมาก'},
+  {id:'pl',name:'PL',pipe:'ท่อ PVC บ้านแบริ่งโพลีโพรพิลีนเสริมไฟเบอร์ Ø90/110/140 มม.',shaft:'Ø20 มม.',bearing:'6204',temp:'−10 ถึง +50°C',use:'งานกัดกร่อน (เกลือ สารเคมี ปุ๋ย ทะเล)'},
+  {id:'plf',name:'PLF',pipe:'ท่อเหล็ก Ø89/108/133 มม.',shaft:'Ø20 มม.',bearing:'6204',temp:'—',use:'ซีลแบบ PL'},
+  {id:'top',name:'TOP',pipe:'ท่อ HDPE Ø89–159 มม.',shaft:'Ø20–30 มม.',bearing:'6204/6205/6305/6306',temp:'—',use:'ท่อ HDPE น้ำหนักประมาณ 50% ของเหล็ก เสียงต่ำ ทนกัดกร่อน'},
+  {id:'supreme',name:'SUPREME',pipe:'ท่อ HDPE Ø102–178 มม.',shaft:'Ø25–40 มม.',bearing:'—',temp:'—',use:'ท่อ HDPE น้ำหนักประมาณ 50% ของเหล็ก เสียงต่ำ ทนกัดกร่อน'},
+  {id:'impact',name:'Impact roller',pipe:'แกน PSV/MPS',shaft:'—',bearing:'—',temp:'—',use:'หุ้มวงยาง ติดที่จุดโหลด ดูดซับแรงกระแทก'}
+];
+const SETS=['แบบแบน','ราง 2–3 ลูก','Impact','Self-aligning','Transition','Garland 3/5 ลูก'];
+const SOURCES=[
+  ['Rulmeca (Thailand) Co., Ltd.','https://www.rulmeca.com/en/rulmeca-thailand-coltd/16/cc'],
+  ['Steel rollers — PSV','https://www.rulmeca.com/en/steel-rollers---psv/11/p'],
+  ['Upper carrying / troughing','https://www.rulmeca.com/en/upper-carrying-troughing/202/p'],
+  ['Complete Idler Roller Catalog (PDF)','https://rulmecacorp.com/Conveyor_Idler_Roller_catalog/Complete_Idler_Roller_Catalog.pdf'],
+  ['BULK EN 2025 (PDF)','https://www.rulmeca.fi/Rulmeca_download/BULK_EN_2025.pdf']
+];
+let chip='all';
+const hay=s=>SERIES.filter(x=>{
+  if(chip!=='all'&&x.id!==chip)return false;
+  const q=($('q').value||'').trim().toLowerCase();
+  if(!q)return true;
+  return [x.name,x.pipe,x.shaft,x.bearing,x.temp,x.use].join(' ').toLowerCase().includes(q);
+});
+function render(){
+  const rows=hay();
+  $('count').textContent=rows.length?`แสดง ${rows.length} จาก ${SERIES.length} ซีรีส์`:'ไม่พบซีรีส์ที่ตรงกับคำค้น';
+  $('tbody').innerHTML=rows.map(x=>`<tr>
+    <td><strong>${esc(x.name)}</strong></td>
+    <td>${esc(x.pipe)}</td>
+    <td>${esc(x.shaft)}</td>
+    <td>${esc(x.bearing)}</td>
+    <td>${esc(x.temp)}</td>
+    <td>${esc(x.use)}</td>
+  </tr>`).join('');
+  $('cards').innerHTML=rows.map(x=>`<article class="scard">
+    <h3>${esc(x.name)}</h3>
+    <div class="use">${esc(x.use)}</div>
+    <dl>
+      <dt>ท่อ Ø</dt><dd>${esc(x.pipe)}</dd>
+      <dt>เพลา Ø</dt><dd>${esc(x.shaft)}</dd>
+      <dt>แบริ่ง</dt><dd>${esc(x.bearing)}</dd>
+      <dt>อุณหภูมิ</dt><dd>${esc(x.temp)}</dd>
+    </dl>
+  </article>`).join('');
+  $('empty').hidden=rows.length>0;
+  $('tbody').parentElement.parentElement.hidden=rows.length===0;
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===chip?'true':'false'));
+}
+const CHIPS=[{id:'all',name:'ทั้งหมด'},...SERIES.map(s=>({id:s.id,name:s.name}))];
+$('chips').innerHTML=CHIPS.map(c=>`<button type="button" data-id="${esc(c.id)}" aria-pressed="${c.id==='all'?'true':'empty'}">${esc(c.name)}</button>`.replace('empty','false')).join('');
+$('chips').onclick=e=>{
+  const b=e.target.closest('button[data-id]');
+  if(!b)return;
+  chip=b.dataset.id;
+  render();
+};
+$('q').addEventListener('input',render);
+$('sets').innerHTML=SETS.map(s=>`<div class="set">${esc(s)}</div>`).join('');
+$('sources').innerHTML=SOURCES.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${`<span class="sl">${esc(t)}</span><span class="su">${esc(u)}</span>`}</a></li>`).join('');
+render();
+const SK_BUILD='2026-11-30.2';
+</script>
+</body>
+</html>
